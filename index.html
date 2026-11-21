@@ -683,6 +683,7 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .club-done-nota{margin:var(--e-3) 0 var(--e-2);font-size:var(--t-sm);line-height:1.55;color:var(--bf-suave)}
 .club-done-nota .club-aviso{color:var(--crema-rosa)}
 
+.club-oferta-m{display:none}
 /* --- Celular y tableta vertical: portada arriba, Circulo abajo -------- */
 @media(max-width:759px){
   .club-modal{width:min(460px,100%)}
@@ -705,6 +706,20 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
   .club-content{padding:var(--e-5) var(--e-5) var(--e-4)}
   .club-h{font-size:var(--t-2xl)}
   .club-intro{margin-bottom:var(--e-4)}
+  /* CELULAR: un solo recuadro compacto, sin foto y sin deslizar. Queda el
+     descuento, Google, nombre, correo y el boton. */
+  .club-modal{width:min(360px,100%);max-height:none}
+  .club-scroll{overflow:visible}
+  .club-photo{display:none}
+  .club-zone{margin-top:0}
+  .club-content{padding:var(--e-6) var(--e-5) var(--e-3)}
+  .club-kicker{display:block;margin-bottom:var(--e-1)}
+  .club-oferta-m{display:block;margin:0 0 var(--e-4);padding-right:var(--e-7);font-family:'Cormorant Garamond',serif;font-weight:500;font-size:var(--t-2xl);line-height:1.1;color:var(--crema)}
+  .club-oferta-m b{font-weight:500;font-size:1.5em}
+  .club-h,.club-intro,.club-mini{display:none}
+  .club-success .club-h,.club-success .club-intro,.club-success .club-mini{display:block}
+  .club-google{margin-bottom:var(--e-2)}
+  .club-skip{min-height:40px;margin-top:0}
 }
 /* Pantallas bajas (390x664, 320x640, horizontal): la foto se ve completa
    igual; se aprieta la letra y el resto se recorre con el scroll interno
@@ -2029,6 +2044,7 @@ p.hc-title{margin-bottom:0}
     <div class="club-zone">
     <div class="club-content" id="clubBody">
       <p class="club-kicker">Círculo Felipe Vergel</p>
+      <p class="club-oferta-m"><span class="bf-solo"><b>15&#8239;%</b> de descuento en toda la tienda</span><span class="bf-no"><b>10&#8239;%</b> de descuento al unirte</span></p>
       <h3 class="club-h">Entérate antes que nadie</h3>
       <p class="club-intro" id="clubIntro"><span class="bf-solo">El 15&#8239;% ya es tuyo, sin registrarte. Si quieres, únete al Círculo y recibe primero los lanzamientos, el acceso anticipado a piezas únicas, los eventos privados con Felipe y los avisos de ofertas.</span><span class="bf-no">Únete al Círculo y recibe un código del 10&#8239;% de descuento, y primero los lanzamientos, el acceso anticipado a piezas únicas y las invitaciones a los eventos privados con Felipe.</span></p>
       <button type="button" class="club-google" id="clubGoogle">
