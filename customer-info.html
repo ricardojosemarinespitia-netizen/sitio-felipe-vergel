@@ -71,7 +71,7 @@ window.fvImg=(function(){
      entero en la fuente del sistema. Ademas pedia Lora, que no se usa en
      ningun font-family del sitio, y repetia display=swap tres veces. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<script src="perfil.js?v=20261127vip" defer></script>
+<script src="perfil.js?v=20261128vip" defer></script>
 <link rel="stylesheet" href="tokens.css?v=4">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
@@ -715,9 +715,9 @@ function aplicarCodigo(){
   const aplicar=()=>{
     activeDiscount={code,tipo,amount:0};renderSummary();listo(true);
     if(tipo==="vip"){
-      decir(true,fvBFActivo()?"Código VIP 20 % aplicado, reemplaza el descuento de Black Friday.":"Código VIP 20 % aplicado sobre el precio de lista.");
+      decir(true,fvBFActivo()?"Código del 20 % aplicado, reemplaza el descuento de Black Friday.":"Código del 20 % aplicado sobre el precio de lista.");
     }else if(tipo==="circulo"&&fvBFActivo()){
-      decir(true,"Código del Círculo (10 %) aceptado. Durante Black Friday ya tienes el 15 % en todos los precios, así que este código no suma y no se gasta: lo conservas para tus compras después de la campaña.");
+      decir(true,"Código del Círculo (10 %) aceptado. Durante Black Friday ya tienes el 15 % en todos los precios, así que este código no suma y no se gasta: lo conservas para tus compras después de la campaña. Para tener el 20 % de Black Friday, regístrate en la tienda con tu nombre y correo.");
     }else if(tipo==="circulo"){
       decir(true,"Código del Círculo aplicado: 10 % de descuento sobre el precio de lista.");
     }else if(fvBFActivo()&&!window.FV_BF.acumulaCodigo){
@@ -802,7 +802,7 @@ function renderSummary(){
   const discRow=document.getElementById("sumDiscountRow");
   if(discountAmt>0||R.codigoIgualQueBF||R.codigoMenorQueBF){
     document.getElementById("sumDiscountLbl").textContent=
-      R.tipo==="vip"?`Código VIP 20 % (${activeDiscount.code})`:
+      R.tipo==="vip"?`Código personal 20 % (${activeDiscount.code})`:
       R.tipo==="circulo"?`Código del Círculo 10 % (${activeDiscount.code})`:
       R.codigoMenorQueBF?`Código del Círculo 10 % (${activeDiscount.code}) · no suma con Black Friday`:
       R.codigoIgualQueBF?`Código aplicado: 15 % (${activeDiscount.code})`:`Código del Círculo 15 % (${activeDiscount.code})`;

@@ -163,7 +163,7 @@ window.fvImg=(function(){
 <!-- Google Sign-In (para login del Club, opcional) -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- Perfiles de usuario -->
-<script src="perfil.js?v=20261127vip" defer></script>
+<script src="perfil.js?v=20261128vip" defer></script>
 <!-- Sistema de diseno: paleta, escala tipografica, espacio, radios, foco.
      Una sola fuente de verdad para los 4 HTML (antes: 4 :root divergentes). -->
 <link rel="stylesheet" href="tokens.css?v=4">
@@ -684,6 +684,7 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .club-done-nota .club-aviso{color:var(--crema-rosa)}
 
 .club-oferta-m{display:none}
+.club-oferta-m small{display:block;margin-top:var(--e-2);font-family:Jost,-apple-system,sans-serif;font-size:var(--t-sm);font-weight:300;line-height:1.45}
 /* --- Celular y tableta vertical: portada arriba, Circulo abajo -------- */
 @media(max-width:759px){
   .club-modal{width:min(460px,100%)}
@@ -1972,7 +1973,7 @@ p.hc-title{margin-bottom:0}
   <div class="container">
     <span class="eyebrow">Círculo Felipe Vergel</span>
     <h2 class="h-display">Sé el primero <span class="acc">en saberlo</span></h2>
-    <p class="circulo-sub"><span class="bf-solo">El <strong>15&#8239;% de Black Friday</strong> ya está en todos los precios, te registres o no. </span><span class="bf-no">Al unirte recibes un código del <strong>10&#8239;% de descuento</strong> para una compra. </span>Al Círculo le llegan primero los lanzamientos privados, las piezas únicas y las invitaciones a eventos con Felipe.</p>
+    <p class="circulo-sub"><span class="bf-solo">Black Friday: toda la tienda tiene <strong>15&#8239;% de descuento</strong>. Si dejas tu nombre y correo, recibes <strong>20&#8239;%</strong> para una compra (no se acumulan). </span><span class="bf-no">Al unirte recibes un código del <strong>10&#8239;% de descuento</strong> para una compra. </span>Al Círculo le llegan primero los lanzamientos privados, las piezas únicas y las invitaciones a eventos con Felipe.</p>
     <form id="circuloForm" novalidate>
       <input type="text" id="circuloNombre" placeholder="Tu nombre" autocomplete="given-name">
       <input type="email" id="circuloEmail" placeholder="Tu correo electrónico" required autocomplete="email">
@@ -2035,26 +2036,26 @@ p.hc-title{margin-bottom:0}
           <span class="club-cover-nota">Lanzamientos, piezas únicas y eventos, antes que nadie</span>
         </span>
         <span class="club-cover-oferta bf-solo">
-          <span class="club-cover-num">15<span class="club-cover-pct">&#8239;%</span></span>
-          <span class="club-cover-linea">de descuento en toda la tienda</span>
-          <span class="club-cover-nota">Todas las piezas y obras de arte</span>
+          <span class="club-cover-num">20<span class="club-cover-pct">&#8239;%</span></span>
+          <span class="club-cover-linea">de descuento si te unes</span>
+          <span class="club-cover-nota">Toda la tienda ya tiene 15&#8239;%. No se acumulan</span>
         </span>
       </h2>
     </div>
     <div class="club-zone">
     <div class="club-content" id="clubBody">
       <p class="club-kicker">Círculo Felipe Vergel</p>
-      <p class="club-oferta-m"><span class="bf-solo"><b>15&#8239;%</b> de descuento en toda la tienda</span><span class="bf-no"><b>10&#8239;%</b> de descuento al unirte</span></p>
+      <p class="club-oferta-m"><span class="bf-solo"><b>20&#8239;%</b> de descuento al unirte<small>Black Friday: toda la tienda tiene 15&#8239;%. No se acumulan.</small></span><span class="bf-no"><b>10&#8239;%</b> de descuento al unirte</span></p>
       <h3 class="club-h">Entérate antes que nadie</h3>
-      <p class="club-intro" id="clubIntro"><span class="bf-solo">El 15&#8239;% ya es tuyo, sin registrarte. Si quieres, únete al Círculo y recibe primero los lanzamientos, el acceso anticipado a piezas únicas, los eventos privados con Felipe y los avisos de ofertas.</span><span class="bf-no">Únete al Círculo y recibe un código del 10&#8239;% de descuento, y primero los lanzamientos, el acceso anticipado a piezas únicas y las invitaciones a los eventos privados con Felipe.</span></p>
+      <p class="club-intro" id="clubIntro"><span class="bf-solo">Deja tu nombre y correo y recibe un código del 20&#8239;% de descuento para una compra durante Black Friday. Reemplaza el 15&#8239;% de la tienda: no se acumulan.</span><span class="bf-no">Únete al Círculo y recibe un código del 10&#8239;% de descuento, y primero los lanzamientos, el acceso anticipado a piezas únicas y las invitaciones a los eventos privados con Felipe.</span></p>
       <button type="button" class="club-google" id="clubGoogle">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6 8-11.3 8a12 12 0 1 1 0-24c3 0 5.8 1.1 8 3l5.7-5.7C33.6 5.7 29 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15 18.9 12 24 12c3 0 5.8 1.1 8 3l5.7-5.7C33.6 5.7 29 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5 0 9.5-1.9 13-5l-6-5c-2 1.4-4.4 2-7 2-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.5 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4 5.7l6.1 5C42.1 35.9 44 30.4 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
         Continuar con Google
       </button>
       <p class="club-divider">o con tu correo</p>
       <form class="club-form" id="clubForm">
-        <label class="club-label" for="clubNombre">Tu nombre <span>(opcional)</span></label>
-        <input type="text" id="clubNombre" placeholder="Cómo te llamas" autocomplete="given-name">
+        <label class="club-label" for="clubNombre">Tu nombre</label>
+        <input type="text" id="clubNombre" placeholder="Cómo te llamas" required autocomplete="given-name">
         <label class="club-label" for="clubEmail">Tu correo</label>
         <input type="email" id="clubEmail" placeholder="tu@correo.com" required autocomplete="email" inputmode="email">
         <button type="submit" id="clubSubmit">Unirme al Círculo</button>
@@ -2065,9 +2066,9 @@ p.hc-title{margin-bottom:0}
     <div class="club-content club-success" id="clubDone" style="display:none">
       <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h3 class="club-h">¡Bienvenido al Círculo!</h3>
-      <p class="club-intro" id="clubDoneIntro"><span class="bf-solo">El 15&#8239;% de Black Friday ya está en toda la tienda. Tu código personal del 10&#8239;% no se suma a la campaña: lo conservas para tus compras después de Black Friday.</span><span class="bf-no">Este es tu código personal: 10&#8239;% de descuento en una compra, en cualquier pieza.</span></p>
-      <p class="club-code-label" id="clubCodeLabel">Tu código personal del 10&#8239;%</p>
-      <div class="code-box" id="clubCodeBox">FV10-·······</div>
+      <p class="club-intro" id="clubDoneIntro"><span class="bf-solo">Este es tu código personal: 20&#8239;% de descuento en una compra, en lugar del 15&#8239;% de la tienda.</span><span class="bf-no">Este es tu código personal: 10&#8239;% de descuento en una compra, en cualquier pieza.</span></p>
+      <p class="club-code-label" id="clubCodeLabel">Tu código personal</p>
+      <div class="code-box" id="clubCodeBox">·······</div>
       <p class="club-done-nota" id="clubDoneNota">Te enviamos una copia al correo.</p>
       <button type="button" class="club-ver" id="clubDoneVer">Ver la tienda</button>
     </div>
@@ -2272,6 +2273,7 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
       nota.innerHTML=res.correo
         ? "También te lo enviamos al correo. Escríbelo al pagar: es de <b>un solo uso</b> y no se suma a otros descuentos."
         : "<b>Guarda este código.</b> No pudimos enviarte el correo, pero el código ya funciona: escríbelo al pagar.";
+      if(res.soloBF)nota.innerHTML+=" Vale solo mientras dure Black Friday.";
     }else if(res&&res.guardado){
       box.style.display="none";lbl.style.display="none";
       nota.innerHTML='<span class="club-aviso">Guardamos tu correo, pero no pudimos crear tu código en este momento.</span> Vuelve a intentarlo en unos minutos o escríbenos por WhatsApp y te lo damos.';
@@ -2343,13 +2345,17 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
   // Lista de emails ya registrados (en este dispositivo)
   const getRegistrados=()=>{try{return JSON.parse(localStorage.getItem("fv_club_registrados")||"[]")}catch(e){return[]}};
   const yaRegistrado=email=>getRegistrados().includes(email.toLowerCase().trim());
+  // Durante Black Friday quien ya estaba registrado puede pedir su 20 %: se le
+  // pregunta siempre al servidor (no duplica códigos).
+  const enBF=()=>typeof fvBFActivo==="function"&&fvBFActivo();
+  const tiene20=()=>getRegistrados().some(e=>{try{return /^FV20-/.test(localStorage.getItem("fv_club_codigo_"+e)||"")}catch(x){return false}});
 
   // No AUTO-mostrar si ya hay alguien registrado en este dispositivo o ya se vio
   // esta sesión. OJO: solo se salta el auto-popup; los handlers del botón de
   // Google y del formulario SIEMPRE se conectan (el modal puede abrirse a mano).
   let _clubAutoShow=true;
   try{
-    if(getRegistrados().length>0)_clubAutoShow=false;
+    if(getRegistrados().length>0&&(!enBF()||tiene20()))_clubAutoShow=false;
     if(sessionStorage.getItem("fv_club_seen"))_clubAutoShow=false;
   }catch(e){}
   if(_clubAutoShow){
@@ -2503,8 +2509,8 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
       }
     };
     // ANTI-DUPLICADO local + nube (cualquier dispositivo)
-    if(yaRegistrado(email)){ yaEsta(); return; }
-    if(await yaRegistradoRemoto(email)){ marcarLocal(email,CODE); yaEsta(); return; }
+    if(!enBF()&&yaRegistrado(email)){ yaEsta(); return; }
+    if(!enBF()&&await yaRegistradoRemoto(email)){ marcarLocal(email,CODE); yaEsta(); return; }
     let res=null;
     try{ res=await clubPedirCodigo(nombre,email,metodoLogin||"google"); }catch(err){console.error("Club código:",err);res={guardado:!!err.guardado}}
     const CODIGO=res&&res.codigo||"";
@@ -2625,7 +2631,8 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
     const emailRaw=document.getElementById("clubEmail").value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)){showError("Ingresa un correo válido.");return}
     const email=emailRaw.toLowerCase();
-    const nombre=document.getElementById("clubNombre")?.value.trim()||"Coleccionista";
+    const nombre=document.getElementById("clubNombre")?.value.trim()||"";
+    if(!nombre){showError("Escribe tu nombre.");document.getElementById("clubNombre")?.focus();return}
 
     const CODE=codigoPara(email);
     const yaEsta=()=>{
@@ -2638,12 +2645,12 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
       }
     };
     // ANTI-DUPLICADO local (este navegador)
-    if(yaRegistrado(email)){ yaEsta(); return; }
+    if(!enBF()&&yaRegistrado(email)){ yaEsta(); return; }
 
     const btn=document.getElementById("clubSubmit");
     btn.disabled=true;btn.textContent="Verificando...";
     // ANTI-DUPLICADO en la nube (cualquier dispositivo)
-    if(await yaRegistradoRemoto(email)){
+    if(!enBF()&&await yaRegistradoRemoto(email)){
       marcarLocal(email,CODE);
       btn.disabled=false;btn.textContent="Unirme al Círculo";
       yaEsta();
@@ -3234,6 +3241,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeC
     var no=(document.getElementById("circuloNombre").value||"").trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){emEl.focus();emEl.style.borderColor="#b91c1c";return;}
     emEl.style.borderColor="";
+    var noEl=document.getElementById("circuloNombre");
+    if(!no){noEl.focus();noEl.style.borderColor="#b91c1c";return;}
+    noEl.style.borderColor="";
     var me=document.getElementById("clubEmail");
     var mn=document.getElementById("clubNombre");
     if(me)me.value=em;
@@ -3356,7 +3366,7 @@ document.addEventListener("click",function(e){
   var formaDe=function(p){for(var i=0;i<FORMAS.length;i++)if(FORMAS[i][2](p))return FORMAS[i];return null};
   // Seleccion de la portada de la seccion: una pieza por forma y textura.
   // Nueva colección: solo estas 4 piezas se muestran en la home (el resto sigue en el catálogo).
-  var DESTACADOS=["batea-pliegues","centro-mesa-folia","centro-mesa-huella-xl","centro-mesa-huella"];
+  var DESTACADOS=["batea-pliegues","bandeja-folia-hoja","centro-mesa-huella-xl","centro-mesa-huella"];
   var porId={};todos.forEach(function(p){porId[p.id]=p});
   var destacados=DESTACADOS.map(function(id){return porId[id]}).filter(Boolean);
   // "desde": el precio que de verdad se cobra (final de la campana si esta activa).

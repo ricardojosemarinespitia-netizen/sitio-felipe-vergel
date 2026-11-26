@@ -72,7 +72,7 @@ window.fvImg=(function(){
      font-family del sitio, y repetia display=swap tres veces. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 <!-- Correos (factura a Felipe + confirmación al comprador): los envía el servidor (función enviar-correo + Resend). Ya no se carga ningún script de terceros ni hay claves en el navegador. -->
-<script src="perfil.js?v=20261127vip" defer></script>
+<script src="perfil.js?v=20261128vip" defer></script>
 <link rel="stylesheet" href="tokens.css?v=4">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
@@ -791,7 +791,7 @@ function renderSummary(){
   const discRow=document.getElementById("sumDiscountRow");
   if(discountAmt>0||R.codigoIgualQueBF||R.codigoMenorQueBF){
     document.getElementById("sumDiscountLbl").textContent=
-      R.tipo==="vip"?`Código VIP 20 % (${COD_INFO.code})`:
+      R.tipo==="vip"?`Código personal 20 % (${COD_INFO.code})`:
       R.tipo==="circulo"?`Código del Círculo 10 % (${COD_INFO.code})`:
       R.codigoMenorQueBF?`Código del Círculo 10 % (${COD_INFO.code}) · no suma con Black Friday`:
       R.codigoIgualQueBF?`Código aplicado: 15 % (${COD_INFO.code})`:`Código del Círculo 15 % (${COD_INFO.code})`;
