@@ -1488,7 +1488,7 @@ const SILHOUETTES={"lamparas": "img/silhouettes/lamparas.png", "bandejas": "img/
 //  Ley 1480: el precio tachado es el precio de lista REAL que rige fuera de la
 //  campana (el mismo p.price de siempre). No es un precio inflado.
 // ============================================================================
-window.FV_BF={activo:true,pct:15,etiqueta:"Black Friday",desde:"2026-11-27T01:00:00-05:00",hasta:null,acumulaCodigo:false};
+window.FV_BF={activo:false,pct:15,etiqueta:"Black Friday",desde:"2026-11-27T01:00:00-05:00",hasta:null,acumulaCodigo:false};
 
 function fvBFActivo(){
   var bf=window.FV_BF;
