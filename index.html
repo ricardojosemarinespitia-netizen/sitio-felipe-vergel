@@ -707,15 +707,21 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
   .club-content{padding:var(--e-5) var(--e-5) var(--e-4)}
   .club-h{font-size:var(--t-2xl)}
   .club-intro{margin-bottom:var(--e-4)}
-  /* CELULAR: un solo recuadro compacto, sin foto y sin deslizar. Queda el
+  /* CELULAR: un solo recuadro compacto y sin deslizar. Queda la foto, el
      descuento, Google, nombre, correo y el boton. */
   .club-modal{width:min(360px,100%);max-height:none}
   .club-scroll{overflow:visible}
-  .club-photo{display:none}
+  /* La foto vuelve en celular (orden de Ricardo), como franja que se achica
+     en pantallas bajas para que el recuadro siga cabiendo sin deslizar. */
+  .club-photo{height:clamp(96px,calc(100vh - 590px),230px);height:clamp(96px,calc(100dvh - 590px),230px)}
+  .club-photo picture{height:100%;aspect-ratio:auto}
+  .club-photo img{object-position:50% 50%}
+  .club-photo::after{background:linear-gradient(to bottom,rgba(43,33,27,0) 62%,var(--bf-noche) 100%)}
+  .club-cover{display:none}
   .club-zone{margin-top:0}
-  .club-content{padding:var(--e-6) var(--e-5) var(--e-3)}
+  .club-content{padding:var(--e-3) var(--e-5) var(--e-3)}
   .club-kicker{display:block;margin-bottom:var(--e-1)}
-  .club-oferta-m{display:block;margin:0 0 var(--e-4);padding-right:var(--e-7);font-family:'Cormorant Garamond',serif;font-weight:500;font-size:var(--t-2xl);line-height:1.1;color:var(--crema)}
+  .club-oferta-m{display:block;margin:0 0 var(--e-4);font-family:'Cormorant Garamond',serif;font-weight:500;font-size:var(--t-2xl);line-height:1.1;color:var(--crema)}
   .club-oferta-m b{font-weight:500;font-size:1.5em}
   .club-h,.club-intro,.club-mini{display:none}
   .club-success .club-h,.club-success .club-intro,.club-success .club-mini{display:block}
@@ -2203,7 +2209,7 @@ p.hc-title{margin-bottom:0}
   <button class="btn-admin" id="btnExitAdmin">Salir</button>
 </div>
 
-<script src="products.js?v=20261126off"></script>
+<script src="products.js?v=20261126on"></script>
 <script>
 const WOMPI_KEY="pub_prod_Nic5INHYDJiWHxDscG9g8OcPYElRjPYi";
 const WA_NUMBER="573116214726";
