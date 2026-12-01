@@ -1887,71 +1887,69 @@ p.hc-title{margin-bottom:0}
 })();
 </script>
 <template id="heroArco">
+<section class="hc" id="heroCandelabro" aria-labelledby="hcTitulo">
+  <span class="hc-esp hc-esp-i" aria-hidden="true"></span><span class="hc-esp hc-esp-d" aria-hidden="true"></span><span class="hc-esp hc-esp-a" aria-hidden="true"></span><span class="hc-esp hc-esp-b" aria-hidden="true"></span>
+  <div class="hc-escena">
+    <picture class="hc-fondo">
+      <source media="(max-aspect-ratio: 23/20)" type="image/webp" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-720.webp 720w, img/candelabro-arco/candelabro-arco-hero-vertical.webp 1080w" sizes="100vw">
+      <source media="(max-aspect-ratio: 23/20)" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-720.jpg 720w, img/candelabro-arco/candelabro-arco-hero-vertical.jpg 1080w" sizes="100vw">
+      <source type="image/webp" srcset="img/candelabro-arco/candelabro-arco-04-hero-800.webp 800w, img/candelabro-arco/candelabro-arco-04-hero.webp 1536w" sizes="100vw">
+      <img src="img/candelabro-arco/candelabro-arco-04-hero.jpg" srcset="img/candelabro-arco/candelabro-arco-04-hero-800.jpg 800w, img/candelabro-arco/candelabro-arco-04-hero.jpg 1536w" sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="Dos Candelabros Arco en vidrio ámbar, cada uno con una vela de pilar encendida, sobre una mesa de mármol claro con sombras de hojas">
+    </picture>
+    <span class="hc-velo" aria-hidden="true"></span>
+    <h1 class="hc-title hc-capa hc-capa-atras" id="hcTitulo"><span class="sr-only">Candelabro Arco · nuevo producto de Felipe Vergel Arte en Vidrio, vitrofusión artesanal en Floridablanca, Colombia</span><span class="hc-letras" aria-hidden="true"><i>C</i><i>a</i><i>n</i><i>d</i><i>e</i><i>l</i><i>a</i><i>b</i><i>r</i><i>o</i></span></h1>
+    <picture class="hc-vidrio" aria-hidden="true">
+      <source media="(max-aspect-ratio: 23/20)" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-vidrio-720.webp 669w, img/candelabro-arco/candelabro-arco-hero-vertical-vidrio.webp 1003w" sizes="93vw">
+      <img src="img/candelabro-arco/candelabro-arco-04-vidrio.webp" srcset="img/candelabro-arco/candelabro-arco-04-vidrio-800.webp 724w, img/candelabro-arco/candelabro-arco-04-vidrio.webp 1390w" sizes="91vw" width="1390" height="399" alt="" decoding="async">
+    </picture>
+    <p class="hc-title hc-capa hc-capa-medio" aria-hidden="true"><span class="hc-letras" aria-hidden="true"><i>C</i><i>a</i><i>n</i><i>d</i><i>e</i><i>l</i><i>a</i><i>b</i><i>r</i><i>o</i></span></p>
+    <picture class="hc-velas" aria-hidden="true">
+      <source media="(max-aspect-ratio: 23/20)" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-velas-720.webp 469w, img/candelabro-arco/candelabro-arco-hero-vertical-velas.webp 704w" sizes="66vw">
+      <img src="img/candelabro-arco/candelabro-arco-04-velas.webp" srcset="img/candelabro-arco/candelabro-arco-04-velas-800.webp 524w, img/candelabro-arco/candelabro-arco-04-velas.webp 1006w" sizes="66vw" width="1006" height="277" alt="" decoding="async">
+    </picture>
+    <p class="hc-title hc-capa hc-capa-frente" aria-hidden="true"><span class="hc-letras" aria-hidden="true"><i>C</i><i>a</i><i>n</i><i>d</i><i>e</i><i>l</i><i>a</i><i>b</i><i>r</i><i>o</i></span></p>
+  </div>
+  <div class="hc-pie">
+    <div class="hc-nombre" aria-hidden="true">
+      <p class="hc-arco">Arco</p>
+      <p class="hc-label">Nuevo producto</p>
+    </div>
+    <div class="hc-acciones">
+      <a href="product.html?id=candelabro-arco" class="hc-cta">Ver candelabro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a href="#catalogo" class="hc-link">Ver el catálogo completo</a>
+    </div>
+  </div>
+</section>
+<script>
+// HERO Candelabro Arco: reparte cada letra del nombre en su capa segun donde
+// caen las velas y las llamas de la foto activa (horizontal o vertical).
+// Llama encima de la letra -> capa media (la vela la corta, la llama queda
+// delante); letra sobre el cuerpo de una vela -> capa frontal; resto -> atras.
+// Sin JS todas las letras quedan en la capa de atras y el nombre se lee igual.
+(function(){
+  var esc=document.querySelector(".hc-escena");if(!esc)return;
+  var H={velas:[[16.6,32.2],[67.7,82.1]],llamas:[[22.9,25.3],[73.8,76.2]]};
+  var V={velas:[[16.8,32.2],[66.7,81.9]],llamas:[[22.9,25.9],[73.3,76.3]]};
+  var mq=window.matchMedia("(max-aspect-ratio: 23/20)");
+  var corta=function(a,b,r){return a<r[1]&&b>r[0]};
+  function repartir(){
+    var g=mq.matches?V:H,e=esc.getBoundingClientRect();if(!e.width)return;
+    var base=esc.querySelectorAll(".hc-capa-atras .hc-letras i");
+    base.forEach(function(l,n){
+      var r=l.getBoundingClientRect(),x0=(r.left-e.left)/e.width*100,x1=(r.right-e.left)/e.width*100;
+      // margen: el borde de la letra suele tener aire
+      var a=x0+(x1-x0)*.12,b=x1-(x1-x0)*.12,c="c-at";
+      if(g.llamas.some(function(z){return corta(a,b,z)}))c="c-me";
+      else if(g.velas.some(function(z){return corta(a,b,z)}))c="c-fr";
+      esc.querySelectorAll(".hc-letras").forEach(function(s){var i=s.children[n];if(i)i.className=c});
+    });
+  }
+  repartir();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(repartir);
+  var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(repartir,120)});
+})();
+</script>
 </template>
-<template id="heroAnterior">
-     justo debajo y en hero-anterior.html: para volver, se saca de ahi y se borra este bloque. -->
-<section class="hc" id="heroCandelabro" aria-labelledby="hcTitulo">
-  <span class="hc-esp hc-esp-i" aria-hidden="true"></span><span class="hc-esp hc-esp-d" aria-hidden="true"></span><span class="hc-esp hc-esp-a" aria-hidden="true"></span><span class="hc-esp hc-esp-b" aria-hidden="true"></span>
-  <div class="hc-escena">
-    <picture class="hc-fondo">
-      <source media="(max-aspect-ratio: 23/20)" type="image/webp" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-720.webp 720w, img/candelabro-arco/candelabro-arco-hero-vertical.webp 1080w" sizes="100vw">
-      <source media="(max-aspect-ratio: 23/20)" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-720.jpg 720w, img/candelabro-arco/candelabro-arco-hero-vertical.jpg 1080w" sizes="100vw">
-      <source type="image/webp" srcset="img/candelabro-arco/candelabro-arco-04-hero-800.webp 800w, img/candelabro-arco/candelabro-arco-04-hero.webp 1536w" sizes="100vw">
-      <img src="img/candelabro-arco/candelabro-arco-04-hero.jpg" srcset="img/candelabro-arco/candelabro-arco-04-hero-800.jpg 800w, img/candelabro-arco/candelabro-arco-04-hero.jpg 1536w" sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="Dos Candelabros Arco en vidrio ámbar, cada uno con una vela de pilar encendida, sobre una mesa de mármol claro con sombras de hojas">
-    </picture>
-    <span class="hc-velo" aria-hidden="true"></span>
-    <h1 class="hc-title hc-capa hc-capa-atras" id="hcTitulo"><span class="sr-only">Candelabro Arco · nuevo producto de Felipe Vergel Arte en Vidrio, vitrofusión artesanal en Floridablanca, Colombia</span><span class="hc-letras" aria-hidden="true"><i>C</i><i>a</i><i>n</i><i>d</i><i>e</i><i>l</i><i>a</i><i>b</i><i>r</i><i>o</i></span></h1>
-    <picture class="hc-vidrio" aria-hidden="true">
-      <source media="(max-aspect-ratio: 23/20)" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-vidrio-720.webp 669w, img/candelabro-arco/candelabro-arco-hero-vertical-vidrio.webp 1003w" sizes="93vw">
-      <img src="img/candelabro-arco/candelabro-arco-04-vidrio.webp" srcset="img/candelabro-arco/candelabro-arco-04-vidrio-800.webp 724w, img/candelabro-arco/candelabro-arco-04-vidrio.webp 1390w" sizes="91vw" width="1390" height="399" alt="" decoding="async">
-    </picture>
-    <p class="hc-title hc-capa hc-capa-medio" aria-hidden="true"><span class="hc-letras" aria-hidden="true"><i>C</i><i>a</i><i>n</i><i>d</i><i>e</i><i>l</i><i>a</i><i>b</i><i>r</i><i>o</i></span></p>
-    <picture class="hc-velas" aria-hidden="true">
-      <source media="(max-aspect-ratio: 23/20)" srcset="img/candelabro-arco/candelabro-arco-hero-vertical-velas-720.webp 469w, img/candelabro-arco/candelabro-arco-hero-vertical-velas.webp 704w" sizes="66vw">
-      <img src="img/candelabro-arco/candelabro-arco-04-velas.webp" srcset="img/candelabro-arco/candelabro-arco-04-velas-800.webp 524w, img/candelabro-arco/candelabro-arco-04-velas.webp 1006w" sizes="66vw" width="1006" height="277" alt="" decoding="async">
-    </picture>
-    <p class="hc-title hc-capa hc-capa-frente" aria-hidden="true"><span class="hc-letras" aria-hidden="true"><i>C</i><i>a</i><i>n</i><i>d</i><i>e</i><i>l</i><i>a</i><i>b</i><i>r</i><i>o</i></span></p>
-  </div>
-  <div class="hc-pie">
-    <div class="hc-nombre" aria-hidden="true">
-      <p class="hc-arco">Arco</p>
-      <p class="hc-label">Nuevo producto</p>
-    </div>
-    <div class="hc-acciones">
-      <a href="product.html?id=candelabro-arco" class="hc-cta">Ver candelabro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-      <a href="#catalogo" class="hc-link">Ver el catálogo completo</a>
-    </div>
-  </div>
-</section>
-<script>
-// HERO Candelabro Arco: reparte cada letra del nombre en su capa segun donde
-// caen las velas y las llamas de la foto activa (horizontal o vertical).
-// Llama encima de la letra -> capa media (la vela la corta, la llama queda
-// delante); letra sobre el cuerpo de una vela -> capa frontal; resto -> atras.
-// Sin JS todas las letras quedan en la capa de atras y el nombre se lee igual.
-(function(){
-  var esc=document.querySelector(".hc-escena");if(!esc)return;
-  var H={velas:[[16.6,32.2],[67.7,82.1]],llamas:[[22.9,25.3],[73.8,76.2]]};
-  var V={velas:[[16.8,32.2],[66.7,81.9]],llamas:[[22.9,25.9],[73.3,76.3]]};
-  var mq=window.matchMedia("(max-aspect-ratio: 23/20)");
-  var corta=function(a,b,r){return a<r[1]&&b>r[0]};
-  function repartir(){
-    var g=mq.matches?V:H,e=esc.getBoundingClientRect();if(!e.width)return;
-    var base=esc.querySelectorAll(".hc-capa-atras .hc-letras i");
-    base.forEach(function(l,n){
-      var r=l.getBoundingClientRect(),x0=(r.left-e.left)/e.width*100,x1=(r.right-e.left)/e.width*100;
-      // margen: el borde de la letra suele tener aire
-      var a=x0+(x1-x0)*.12,b=x1-(x1-x0)*.12,c="c-at";
-      if(g.llamas.some(function(z){return corta(a,b,z)}))c="c-me";
-      else if(g.velas.some(function(z){return corta(a,b,z)}))c="c-fr";
-      esc.querySelectorAll(".hc-letras").forEach(function(s){var i=s.children[n];if(i)i.className=c});
-    });
-  }
-  repartir();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(repartir);
-  var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(repartir,120)});
-})();
-</script>
 <template id="heroAnterior">
 <section class="pmh pmh-cm" aria-label="Centros de mesa en vidrio, la línea de la semana">
   <div class="pmh-collage">
