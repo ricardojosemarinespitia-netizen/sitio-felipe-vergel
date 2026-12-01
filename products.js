@@ -1428,7 +1428,7 @@ const PRODUCTS=[
     "sku": "CAN-001",
     "cat": "candelabros",
     "name": "Candelabro Arco",
-    "price": 98000,
+    "price": 118000,
     "size": "28 cm largo × 9 cm alto × 14 cm fondo",
     "materials": "Vidrio — vitrofusión",
     "colors": [
@@ -1452,7 +1452,7 @@ const PRODUCTS=[
     "cat": "candelabros",
     "name": "Candelabro Manta",
     "price": 98000,
-    "size": "14 cm ancho × 9 cm alto × 16 cm fondo",
+    "size": "14 cm ancho × 16 cm fondo × 9 cm alto",
     "materials": "Vidrio · vitrofusión",
     "colors": ["Transparente", "Ámbar", "Verde agua"],
     "uses": "Porta vela para la mesa o un rincón especial. Precio por unidad.",
@@ -1464,6 +1464,41 @@ const PRODUCTS=[
       "img/candelabro-manta/candelabro-manta-05.jpg"
     ],
     "colorImages": {"Transparente": 0, "Ámbar": 1, "Verde agua": 2}
+  },
+  {
+    "id": "bandeja-folia-hoja-xl",
+    "sku": "CEN-018",
+    "cat": "centros-mesa",
+    "name": "Folia XL",
+    "price": 480000,
+    "size": "90 cm largo × 40 cm ancho",
+    "materials": "Vidrio · vitrofusión",
+    "colors": ["Ámbar", "Gris"],
+    "uses": "Bandeja en forma de hoja para el centro de una mesa larga: frutas, quesos o flores.",
+    "images": [
+      "img/bandeja-folia-hoja-xl/bandeja-folia-hoja-xl-01.jpg",
+      "img/bandeja-folia-hoja-xl/bandeja-folia-hoja-xl-02.jpg",
+      "img/bandeja-folia-hoja-xl/bandeja-folia-hoja-xl-03.jpg",
+      "img/bandeja-folia-hoja-xl/bandeja-folia-hoja-xl-04.jpg"
+    ],
+    "colorImages": {"Ámbar": 0, "Gris": 2}
+  },
+  {
+    "id": "centro-mesa-esfera",
+    "sku": "CEN-019",
+    "cat": "centros-mesa",
+    "name": "Centro de Mesa Esfera",
+    "price": 350000,
+    "size": "Diámetro 48 cm × 12 cm alto",
+    "materials": "Vidrio · vitrofusión",
+    "colors": ["Azul", "Verde agua"],
+    "uses": "Centro de mesa redondo para frutas o piezas de la mesa. Cada pieza es única.",
+    "images": [
+      "img/centro-mesa-esfera/centro-mesa-esfera-01.jpg",
+      "img/centro-mesa-esfera/centro-mesa-esfera-02.jpg",
+      "img/centro-mesa-esfera/centro-mesa-esfera-03.jpg"
+    ],
+    "colorImages": {"Azul": 0, "Verde agua": 1}
   }
 ];
 

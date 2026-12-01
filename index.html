@@ -1991,23 +1991,14 @@ p.hc-title{margin-bottom:0}
   <div class="hero-scroll">↓ Desliza</div>
 </section>
 
-<section class="colecciones" id="novedades">
-  <div class="container">
-    <div class="nov-head">
-      <span class="eyebrow">Colección principal</span>
-      <h2 class="h-display">Pensados <span class="acc">para reunir</span></h2>
-      <p>Un almuerzo largo, un cumpleaños, la cena con amigos o un regalo para una casa nueva: el centro de mesa se queda en la casa y se usa todos los días.</p>
-    </div>
-  </div>
-  <div id="novGrid"></div>
-</section>
+
 
 <section class="cmx" id="centros" aria-labelledby="cmxT">
   <div class="container">
     <header class="cmx-head">
-      <p class="cmx-eyebrow" id="cmxResumen">Centros de mesa · hechos a mano</p>
-      <h2 class="cmx-title" id="cmxT">Nueva colección <em>de centros de mesa</em></h2>
-      <p class="cmx-copy">Cuatro piezas, cada una con su propia textura. Toca una para ver medidas, colores y precio.</p>
+      <p class="cmx-eyebrow" id="cmxResumen">Nueva colección · hecha a mano</p>
+      <h2 class="cmx-title" id="cmxT">Nueva colección <em>en vidrio</em></h2>
+      <p class="cmx-copy">Tres piezas recién llegadas, cada una con su propia textura. Toca una para ver medidas, colores y precio.</p>
     </header>
     <div class="cmx-formas" id="cmxFormas" role="group" aria-label="Filtrar por forma"></div>
     <div class="cmx-grid" id="cmxGrid"></div>
@@ -2096,7 +2087,7 @@ p.hc-title{margin-bottom:0}
       </div>
       <div class="fvf-col">
         <h4>Explora</h4>
-        <a href="#novedades">Colecciones</a>
+        <a href="#centros">Colecciones</a>
         <a href="#catalogo">Piezas de autor</a>
         <a href="#sobre">Manifiesto</a>
         <a href="#circulo">Únete al Círculo</a>
@@ -3038,9 +3029,9 @@ function renderNovedades(){
       <button class="btn-descubrir" aria-label="Descubrir ${c.title}">${c.novedad?"Quiero esta pieza":"Descubrir"}</button>
     </div>
   </article>`});
-  novGrid.innerHTML=html[0];
+  if(novGrid)novGrid.innerHTML=html[0];
   const otras=document.getElementById("novOtras");
-  if(otras)otras.innerHTML=html.slice(1).join("");else novGrid.innerHTML=html.join("");
+  if(otras)otras.innerHTML=html.slice(1).join("");else if(novGrid)novGrid.innerHTML=html.join("");
   $$(".col-panel").forEach(c=>c.onclick=()=>{
     if(c.dataset.cat==="centros-mesa"){const t=document.getElementById("centros");if(t){t.scrollIntoView({behavior:"smooth"});return;}}
     abrirColeccion(c.dataset.cat);
@@ -3458,28 +3449,30 @@ document.addEventListener("click",function(e){
   var FORMAS=[
     ["conica","Cónicos",function(p){return /conico/.test(p.id)}],
     ["oval","Ovalados",function(p){return /ovalado|batea/.test(p.id)}],
-    ["redonda","Redondos",function(p){return /redondo|marea|centro-mesa-folia|huella/.test(p.id)}],
+    ["redonda","Redondos",function(p){return /redondo|marea|centro-mesa-folia|huella|esfera/.test(p.id)}],
     ["cuadrada","Cuadrado",function(p){return /cuadrado/.test(p.id)}],
     ["hoja","Hojas",function(p){return /hoja/.test(p.id)}]
   ];
   var formaDe=function(p){for(var i=0;i<FORMAS.length;i++)if(FORMAS[i][2](p))return FORMAS[i];return null};
   // Seleccion de la portada de la seccion: una pieza por forma y textura.
   // Nueva colección: solo estas 4 piezas se muestran en la home (el resto sigue en el catálogo).
-  var DESTACADOS=["batea-pliegues","bandeja-folia-hoja","centro-mesa-huella-xl","centro-mesa-huella"];
-  var porId={};todos.forEach(function(p){porId[p.id]=p});
+  var DESTACADOS=["bandeja-folia-hoja-xl","centro-mesa-esfera","candelabro-manta"];
+  var porId={};PRODUCTS.forEach(function(p){if(!p.hidden)porId[p.id]=p});
   var destacados=DESTACADOS.map(function(id){return porId[id]}).filter(Boolean);
   // "desde": el precio que de verdad se cobra (final de la campana si esta activa).
   var minimo=function(l){return Math.min.apply(null,l.map(function(p){return fvPrecio(p).final}))};
   var vendidos={};try{vendidos=JSON.parse(localStorage.getItem("fv_sold_out")||"{}")||{}}catch(e){}
 
   var resumen=document.getElementById("cmxResumen");
-  if(resumen&&destacados.length)resumen.textContent="Nueva colección · "+destacados.length+" modelos · desde "+precio(minimo(destacados))+(fvBFActivo()?" con "+fvBFEtiqueta():"");
+  if(resumen&&destacados.length)resumen.textContent="Nueva colección · "+destacados.length+" piezas · desde "+precio(minimo(destacados))+(fvBFActivo()?" con "+fvBFEtiqueta():"");
 
   // Medida corta para la tarjeta (la completa queda en la ficha).
   function medida(s){
     s=s.replace(/\s*\(aprox\)/i,"");
     var m=s.match(/Di[aá]metro(?: sup\.)? (\d+) cm.*?(\d+) cm alto/i);
     if(m)return "Ø "+m[1]+" cm · "+m[2]+" cm alto";
+    m=s.match(/^(\d+) cm ancho × (\d+) cm fondo × (\d+) cm alto/);
+    if(m)return m[1]+" × "+m[2]+" cm · "+m[3]+" cm alto";
     m=s.match(/^(\d+)(?: cm largo)? × (\d+) cm(?: ancho)?(?: × (\d+) cm alto)?/);
     if(m)return m[1]+" × "+m[2]+" cm"+(m[3]?" · "+m[3]+" cm alto":"");
     return s;
@@ -3490,7 +3483,7 @@ document.addEventListener("click",function(e){
     return '<a class="cmx-card" href="product.html?id='+encodeURIComponent(p.id)+'" data-id="'+p.id+'">'+
       '<span class="cmx-foto"><img src="'+img(src)+'" alt="'+p.name+'" width="800" height="1200" loading="lazy" decoding="async"></span>'+
       '<span class="cmx-info">'+
-        '<span class="cmx-forma">'+(f?f[1].replace(/s$/,"").replace(/le$/,"l"):"")+(p.size?' · '+medida(p.size):"")+'</span>'+
+        '<span class="cmx-forma">'+[(f?f[1].replace(/s$/,"").replace(/le$/,"l"):(p.cat==="candelabros"?"Candelabro":"")),(p.size?medida(p.size):"")].filter(Boolean).join(" · ")+'</span>'+
         '<span class="cmx-nombre">'+p.name.replace(/^Centro de Mesa /,"")+(vista?' <i>· '+vista.color+'</i>':'')+'</span>'+
         (c.length?'<span class="cmx-colores">'+(c.length===1?"1 color: ":c.length+" colores: ")+c.join(", ")+'</span>':'')+
         '<span class="cmx-pie"><span class="cmx-precio">'+(agotado?"Agotado":fvPrecioHTML(p))+'</span><span class="cmx-ver">Ver la pieza</span></span>'+
