@@ -1445,6 +1445,25 @@ const PRODUCTS=[
     "colorImages": {
       "Ámbar": 0
     }
+  },
+  {
+    "id": "candelabro-manta",
+    "sku": "CAN-002",
+    "cat": "candelabros",
+    "name": "Candelabro Manta",
+    "price": 98000,
+    "size": "14 cm ancho × 9 cm alto × 16 cm fondo",
+    "materials": "Vidrio · vitrofusión",
+    "colors": ["Transparente", "Ámbar", "Verde agua"],
+    "uses": "Porta vela para la mesa o un rincón especial. Precio por unidad.",
+    "images": [
+      "img/candelabro-manta/candelabro-manta-01.jpg",
+      "img/candelabro-manta/candelabro-manta-02.jpg",
+      "img/candelabro-manta/candelabro-manta-03.jpg",
+      "img/candelabro-manta/candelabro-manta-04.jpg",
+      "img/candelabro-manta/candelabro-manta-05.jpg"
+    ],
+    "colorImages": {"Transparente": 0, "Ámbar": 1, "Verde agua": 2}
   }
 ];
 
