@@ -140,7 +140,7 @@
   Llama.prototype.estado = function (t) {
     var s = this.s, r = this.rafaga, e = 0;
     if (t > r.ini + r.dur) { // programa la proxima rafaga
-      r.ini = t + 5 + 9 * (0.5 + 0.5 * ruido(t * 0.37 + s));
+      r.ini = t + 3.5 + 6.5 * (0.5 + 0.5 * ruido(t * 0.37 + s));
       r.dur = 0.9 + 0.8 * (0.5 + 0.5 * ruido(t * 0.71 + s * 2));
       r.dir = ruido(t * 1.3 + s) > 0 ? 1 : -1;
       r.fuerza = 0.6 + 0.4 * Math.abs(ruido(t * 2.1 + s * 3));
@@ -150,14 +150,14 @@
     return {
       e: e,
       // inclinacion de la punta (fraccion de la altura)
-      lean: 0.035 * fbm(t * 0.23 + s) + 0.01 * ruido(t * 1.7 + s * 3) + e * r.dir * (0.08 + 0.04 * ruido(t * 6 + s)),
+      lean: 0.058 * fbm(t * 0.3 + s) + 0.016 * ruido(t * 1.9 + s * 3) + e * r.dir * (0.11 + 0.05 * ruido(t * 6 + s)),
       // respiracion de altura
-      hs: 1 + 0.045 * fbm(t * 0.55 + s * 1.7) + 0.014 * temblor + e * (0.1 * Math.sin(t * 23 + s) - 0.05),
+      hs: 1 + 0.07 * fbm(t * 0.65 + s * 1.7) + 0.022 * temblor + e * (0.12 * Math.sin(t * 23 + s) - 0.06),
       // lengueteo de la punta (amplitud) y su fase
-      flut: 0.03 + 0.05 * Math.max(0, ruido(t * 0.45 + s * 4)) + e * 0.22,
-      fase: t * (2.1 + 0.4 * ruido(t * 0.2 + s)) + s,
+      flut: 0.045 + 0.07 * Math.max(0, ruido(t * 0.5 + s * 4)) + e * 0.26,
+      fase: t * (2.5 + 0.5 * ruido(t * 0.2 + s)) + s,
       // brillo
-      ib: 1 + 0.035 * temblor + 0.03 * fbm(t * 0.8 + s * 9) - e * 0.1
+      ib: 1 + 0.045 * temblor + 0.04 * fbm(t * 0.9 + s * 9) - e * 0.1
     };
   };
   Llama.prototype.pintar = function (t) {

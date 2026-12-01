@@ -1283,7 +1283,10 @@ const PRODUCTS=[
       "img/bandeja-vetas/bandeja-vetas-04.jpg?v=3",
       "img/bandeja-vetas/bandeja-vetas-05.jpg?v=3",
       "img/bandeja-vetas/bandeja-vetas-06.jpg?v=3",
-      "img/bandeja-vetas/bandeja-vetas-07.jpg?v=3"
+      "img/bandeja-vetas/bandeja-vetas-07.jpg?v=3",
+      "img/bandeja-vetas/bandeja-vetas-08.jpg",
+      "img/bandeja-vetas/bandeja-vetas-09.jpg",
+      "img/bandeja-vetas/bandeja-vetas-10.jpg"
     ],
     "colorImages": {
       "Transparente": 0,
@@ -1317,7 +1320,9 @@ const PRODUCTS=[
       "img/bandeja-folia-hoja/bandeja-folia-hoja-06.jpg?v=2",
       "img/bandeja-folia-hoja/bandeja-folia-hoja-07.jpg?v=2",
       "img/bandeja-folia-hoja/bandeja-folia-hoja-08.jpg?v=2",
-      "img/bandeja-folia-hoja/bandeja-folia-hoja-09.jpg?v=2"
+      "img/bandeja-folia-hoja/bandeja-folia-hoja-09.jpg?v=2",
+      "img/bandeja-folia-hoja/bandeja-folia-hoja-10.jpg",
+      "img/bandeja-folia-hoja/bandeja-folia-hoja-11.jpg"
     ],
     "colorImages": {
       "Azul": 7,
