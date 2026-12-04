@@ -1442,7 +1442,7 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .cmx-nombre i{font-style:italic;font-weight:400;color:var(--verde)}
 .cmx-colores{font-size:var(--t-sm);font-weight:300;line-height:1.5;color:var(--tinta-soft)}
 .cmx-pie{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;padding-top:12px;border-top:1px solid rgba(43,33,27,.14)}
-.cmx-precio{font-size:var(--t-lg);font-weight:400;letter-spacing:.02em;color:var(--tinta)}
+.cmx-precio{font-size:var(--t-2xs);font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--verde)}
 .cmx-ver{font-size:var(--t-2xs);letter-spacing:.2em;text-transform:uppercase;color:var(--verde);text-decoration:underline;text-decoration-color:rgba(156,74,47,.35);text-underline-offset:6px}
 .cmx-card:focus-visible{outline:2px solid var(--verde);outline-offset:6px}
 @media(hover:hover){.cmx-card:hover .cmx-foto img{transform:scale(1.04)}.cmx-card:hover .cmx-ver{text-decoration-color:currentColor}}
@@ -1479,7 +1479,6 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
   .cmx-nombre{font-size:22px}
   .cmx-colores{font-size:12px}
   .cmx-pie{flex-direction:column;gap:4px}
-  .cmx-precio{font-size:15px}
 }
 
 /* ---- Otras colecciones: mosaico discreto debajo ---- */
@@ -3512,7 +3511,7 @@ document.addEventListener("click",function(e){
         '<span class="cmx-forma">'+[(f?f[1].replace(/s$/,"").replace(/le$/,"l"):(p.cat==="candelabros"?"Candelabro":"")),(p.size?medida(p.size):"")].filter(Boolean).join(" · ")+'</span>'+
         '<span class="cmx-nombre">'+p.name.replace(/^Centro de Mesa /,"")+(vista?' <i>· '+vista.color+'</i>':'')+'</span>'+
         (c.length?'<span class="cmx-colores">'+(c.length===1?"1 color: ":c.length+" colores: ")+c.join(", ")+'</span>':'')+
-        '<span class="cmx-pie"><span class="cmx-precio">'+(agotado?"Agotado":fvPrecioHTML(p))+'</span><span class="cmx-ver">Ver la pieza</span></span>'+
+        '<span class="cmx-pie"><span class="cmx-precio">'+(agotado?"Agotado":fvPrecioHTML(p).replace(/\$/g,""))+'</span><span class="cmx-ver">Ver la pieza</span></span>'+
       '</span></a>';
   }
   var actual="destacados";
