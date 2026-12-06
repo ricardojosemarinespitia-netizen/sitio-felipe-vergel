@@ -41,6 +41,7 @@
    +'</ul>'
    +'<p class="envio-tuyo" hidden></p>'
    +'<p>Cada pieza se elabora a mano después de tu compra y se envía en <strong>8 días hábiles</strong>.</p>'
+   +'<p>¿Llegó dañada? Mira la <a href="devoluciones/" target="_blank" rel="noopener" style="color:var(--verde)">política de devoluciones</a>.</p>'
    +'<button type="button" class="envio-ok">Entendido</button>';
   document.body.appendChild(dlg);
 
