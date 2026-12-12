@@ -745,6 +745,8 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 /* Movimiento reducido: tokens.css ya lleva las duraciones a .01ms; aqui
    ademas se para el pase de fotos (ver JS) y queda la primera fija. */
 
+/* La autorizacion de datos (Ley 1581) se ve siempre, tambien en celular y pantallas bajas */
+.club-overlay .club-mini{display:block!important;font-size:11px;line-height:1.45;margin-top:6px}
 /* BANNER COOKIES · misma forma que el aviso de Bella: tarjeta baja de vidrio oscuro, una frase y un solo boton */
 .cookie-banner{position:fixed;z-index:300;box-sizing:border-box;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;font-size:.75rem;font-weight:300;line-height:1.45;color:var(--crema);
@@ -2090,7 +2092,7 @@ p.hc-title{margin-bottom:0}
       <input type="email" id="circuloEmail" placeholder="Tu correo electrónico" required autocomplete="email">
       <button type="submit" class="circulo-btn">Unirme al Círculo</button>
     </form>
-    <p class="circulo-note">Sin spam. Solo arte, luz y vidrio.</p>
+    <p class="circulo-note">Tu nombre y correo solo se usan para enviarte novedades (Ley 1581 de 2012). Consultas o borrado: <a href="mailto:felipevergelarteenvidrio@gmail.com" style="color:inherit;text-decoration:underline;overflow-wrap:anywhere">felipevergelarteenvidrio@gmail.com</a></p>
   </div>
 </section>
 
@@ -2173,7 +2175,7 @@ p.hc-title{margin-bottom:0}
         <button type="submit" id="clubSubmit">Unirme al Círculo</button>
       </form>
       <button type="button" class="club-skip" id="clubNo">Ahora no, solo quiero ver la tienda</button>
-      <p class="club-mini">Sin spam. Solo arte, luz y vidrio.</p>
+      <p class="club-mini">Tu nombre y correo solo se usan para enviarte novedades (Ley 1581 de 2012). Consultas o borrado: <a href="mailto:felipevergelarteenvidrio@gmail.com" style="color:inherit;text-decoration:underline;overflow-wrap:anywhere">felipevergelarteenvidrio@gmail.com</a></p>
     </div>
     <div class="club-content club-success" id="clubDone" style="display:none">
       <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -2191,8 +2193,8 @@ p.hc-title{margin-bottom:0}
 
 <!-- Banner de cookies -->
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
-  <p class="ck-text">Usamos cookies en este sitio.</p>
-  <button type="button" class="ck-accept" id="ckAccept">Entendido</button>
+  <p class="ck-text">Usamos cookies para mejorar tu experiencia.</p>
+  <button type="button" class="ck-accept" id="ckAccept">Aceptar</button>
 </div>
 
 <!-- Botón volver arriba -->
