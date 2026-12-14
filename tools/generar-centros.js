@@ -69,6 +69,8 @@ ul.piezas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:
 .piezas h3{font-size:20px;margin-top:8px}.piezas p{margin:2px 0;font-size:12.5px;color:var(--tinta-soft)}
 .precio{margin-top:auto;padding-top:6px;font-size:17px;font-weight:500}.ver{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);text-decoration:underline;text-underline-offset:5px}
 .lista{padding-left:18px}main a{color:var(--verde)}
+.texto{padding-left:62px;padding-right:62px}.texto .btn{padding:0 12px;letter-spacing:.08em;white-space:nowrap}@media(min-width:900px){.texto{padding-left:16px;padding-right:16px}.texto .btn{padding:0 18px;letter-spacing:.14em}}
+${require('./flotantes').css}
 </style>
 ${clarity}
 </head>
@@ -107,6 +109,7 @@ c.addEventListener('scroll',function(){var n=Math.round(c.scrollLeft/c.clientWid
 if(typeof fbq==='function')fbq('track','ViewContent',{content_ids:${JSON.stringify(todas.map(p => p.sku || p.id))},content_type:'product',content_category:'centros-mesa',currency:'COP'});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a&&typeof fbq==='function')fbq('track','Contact',{source:'centros_pagina',content_name:'Centros de mesa'})},true);
 </script>
+${require('./flotantes').html}
 <script src="/origen.js?v=2" defer></script>
 </body>
 </html>

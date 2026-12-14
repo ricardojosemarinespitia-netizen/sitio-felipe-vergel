@@ -92,6 +92,7 @@ ul.piezas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:
 .precio{margin-top:auto;padding-top:6px;font-size:17px;font-weight:500}.ver{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);text-decoration:underline;text-underline-offset:5px}
 .lista{padding-left:18px}.lista li{margin:4px 0}main a{color:var(--verde)}
 ${heroCss}
+${require('./flotantes').css}
 </style>
 ${clarity}
 </head>
@@ -118,6 +119,7 @@ if(typeof fbq==='function')fbq('track','ViewContent',{content_ids:${JSON.stringi
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a&&typeof fbq==='function')fbq('track','Contact',{source:'lamparas_pagina',content_name:'Lámparas de vidrio'})},true);
 </script>
 ${heroJs}
+${require('./flotantes').html}
 <script src="/origen.js?v=2" defer></script>
 </body>
 </html>

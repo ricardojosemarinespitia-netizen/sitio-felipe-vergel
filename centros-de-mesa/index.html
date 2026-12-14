@@ -64,6 +64,20 @@ ul.piezas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:
 .piezas h3{font-size:20px;margin-top:8px}.piezas p{margin:2px 0;font-size:12.5px;color:var(--tinta-soft)}
 .precio{margin-top:auto;padding-top:6px;font-size:17px;font-weight:500}.ver{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);text-decoration:underline;text-underline-offset:5px}
 .lista{padding-left:18px}main a{color:var(--verde)}
+.texto{padding-left:62px;padding-right:62px}.texto .btn{padding:0 12px;letter-spacing:.08em;white-space:nowrap}@media(min-width:900px){.texto{padding-left:16px;padding-right:16px}.texto .btn{padding:0 18px;letter-spacing:.14em}}
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:90;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 4px 18px -4px rgba(37,211,102,.45),0 2px 6px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);text-decoration:none}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.45);animation:wapulse 2.6s ease-in-out infinite;pointer-events:none}
+.wa-float:hover{transform:scale(1.08) translateY(-2px);background:#1fb655;box-shadow:0 8px 24px -4px rgba(37,211,102,.55),0 4px 10px rgba(0,0,0,.15)}
+.wa-float svg{width:24px;height:24px;stroke-width:1.7;position:relative;z-index:1}
+@keyframes wapulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:640px){.wa-float{width:44px;height:44px;bottom:18px;right:18px}.wa-float svg{width:22px;height:22px}}
+.call-float{position:fixed;bottom:88px;right:26px;z-index:90;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(87,41,50,.92);color:#fff;display:inline-flex;align-items:center;gap:10px;font-size:var(--t-2xs);letter-spacing:.16em;text-transform:uppercase;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px -4px rgba(87,41,50,.45),0 1px 3px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1)}
+.call-float:hover{background:var(--verde-dark);transform:translateY(-3px);box-shadow:0 10px 24px -6px rgba(43,33,27,.5),0 2px 6px rgba(0,0,0,.12),inset 0 0 0 1px rgba(255,255,255,.14)}
+.call-float:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.call-float svg{width:18px;height:18px;stroke-width:1.7;flex:none;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.call-float:hover svg{transform:rotate(-12deg)}
+.call-float{width:48px;padding:0;gap:0;justify-content:center}.call-float svg{width:22px;height:22px}
+@media(max-width:640px){.call-float{width:44px;height:44px;bottom:76px;right:18px}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -146,6 +160,17 @@ c.addEventListener('scroll',function(){var n=Math.round(c.scrollLeft/c.clientWid
 if(typeof fbq==='function')fbq('track','ViewContent',{content_ids:["CEN-017","CEN-021","CEN-018","CEN-019","CEN-020","CEN-012","CAN-002","CAN-001"],content_type:'product',content_category:'centros-mesa',currency:'COP'});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a&&typeof fbq==='function')fbq('track','Contact',{source:'centros_pagina',content_name:'Centros de mesa'})},true);
 </script>
+<!-- Botón flotante Llamar ahora (apilado encima de WhatsApp) -->
+<a href="tel:+573116214726" class="call-float" aria-label="Llamar ahora al +57 311 621 4726">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+<!-- Botón flotante WhatsApp -->
+<a href="https://wa.me/573116214726?text=Hola%20Felipe!%20Me%20interesa%20una%20pieza%20en%20vidrio." target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</a>
 <script src="/origen.js?v=2" defer></script>
 </body>
 </html>
