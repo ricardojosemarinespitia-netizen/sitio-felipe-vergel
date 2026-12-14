@@ -1472,7 +1472,7 @@ const PRODUCTS=[
   },
   {
     "id": "bandeja-folia-hoja-xl",
-    "sku": "CEN-018",
+    "sku": "CEN-021",
     "cat": "centros-mesa",
     "name": "Folia XL",
     "price": 480000,
@@ -1490,7 +1490,7 @@ const PRODUCTS=[
   },
   {
     "id": "centro-mesa-esfera",
-    "sku": "CEN-019",
+    "sku": "CEN-022",
     "cat": "centros-mesa",
     "name": "Centro de Mesa Esfera",
     "price": 350000,
