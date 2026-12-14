@@ -757,6 +757,25 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .autor-nombre{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.05;margin-bottom:8px}
 .autor-card .btn-descubrir{margin:0;padding:7px 12px;font-size:9px;opacity:1;transform:none;border:1px solid rgba(255,255,255,.6);color:#fff;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 @media(hover:hover){.autor-card:hover img{transform:scale(1.04)}}
+/* Nueva colección: textos más juntos y letra con más cuerpo (solo esta sección) */
+#centros.cmx{padding:clamp(30px,4vw,52px) 0 clamp(34px,4.5vw,56px)}
+#centros .cmx-head{margin-bottom:14px;row-gap:2px}
+#centros .cmx-eyebrow{display:none}
+#centros .cmx-eyebrow{margin-bottom:6px;font-weight:600}
+#centros .cmx-title{font-weight:500;line-height:.92}
+#centros .cmx-title em{font-weight:500}
+#centros .cmx-copy{margin:0;font-weight:400;line-height:1.45;color:var(--tinta)}
+#centros .cmx-card{gap:6px}
+#centros .cmx-info{gap:1px}
+#centros .cmx-grid{row-gap:22px;padding-bottom:0}
+#centros .cmx-foot{margin-top:20px;gap:8px}
+#centros .cmx-nombre{line-height:1}
+#centros .cmx-info{gap:2px}
+#centros .cmx-forma{font-weight:500;line-height:1.35}
+#centros .cmx-nombre{font-weight:600}
+#centros .cmx-colores{font-weight:400;line-height:1.35;color:var(--tinta)}
+#centros .cmx-pie{flex-direction:row;margin-top:2px;padding-top:5px;gap:8px}
+#centros .cmx-precio,#centros .cmx-ver{font-weight:600}
 /* BANNER COOKIES · lenguaje propio del sitio: papel crema, esquinas rectas, Cormorant + Jost y el boton terracota de la tienda */
 .cookie-banner{position:fixed;z-index:300;box-sizing:border-box;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;background:var(--crema);color:var(--tinta);
@@ -2031,13 +2050,13 @@ p.hc-title{margin-bottom:0}
     <header class="cmx-head">
       <p class="cmx-eyebrow" id="cmxResumen">Nueva colección · hecha a mano</p>
       <h2 class="cmx-title" id="cmxT">Nueva colección <em>en vidrio</em></h2>
-      <p class="cmx-copy">Tres piezas recién llegadas, cada una con su propia textura. Toca una para ver medidas, colores y precio.</p>
+      <p class="cmx-copy">Toca una pieza para ver medidas y colores.</p>
     </header>
     <div class="cmx-formas" id="cmxFormas" role="group" aria-label="Filtrar por forma"></div>
     <div class="cmx-grid" id="cmxGrid"></div>
     <div class="cmx-foot">
-      <a href="#catalogo" class="cmx-todo" id="cmxCatalogo">Ver todos en el catálogo</a>
-      <p class="cmx-nota">¿Lo quieres de regalo o en otro color? Escríbenos por WhatsApp desde la ficha de cada pieza.</p>
+      <a href="#catalogo" class="cmx-todo" id="cmxCatalogo">Ver todas</a>
+      <p class="cmx-nota">¿Otro color? Escríbenos.</p>
     </div>
   </div>
 </section>
@@ -3525,8 +3544,8 @@ document.addEventListener("click",function(e){
       '<span class="cmx-info">'+
         '<span class="cmx-forma">'+[(f?f[1].replace(/s$/,"").replace(/le$/,"l"):(p.cat==="candelabros"?"Candelabro":"")),(p.size?medida(p.size):"")].filter(Boolean).join(" · ")+'</span>'+
         '<span class="cmx-nombre">'+p.name.replace(/^Centro de Mesa /,"")+(vista?' <i>· '+vista.color+'</i>':'')+'</span>'+
-        (c.length?'<span class="cmx-colores">'+(c.length===1?"1 color: ":c.length+" colores: ")+c.join(", ")+'</span>':'')+
-        '<span class="cmx-pie"><span class="cmx-precio">'+(agotado?"Agotado":fvPrecioHTML(p).replace(/\$/g,""))+'</span><span class="cmx-ver">Ver la pieza</span></span>'+
+        (c.length?'<span class="cmx-colores">'+c.join(", ")+'</span>':'')+
+        '<span class="cmx-pie"><span class="cmx-precio">'+(agotado?"Agotado":fvPrecioHTML(p).replace(/\$/g,""))+'</span><span class="cmx-ver">Ver</span></span>'+
       '</span></a>';
   }
   var actual="destacados";
