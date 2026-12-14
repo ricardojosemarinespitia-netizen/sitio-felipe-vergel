@@ -536,6 +536,8 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
     <p>Te abrimos la pasarela de pago en otra ventana. <strong>Completa el pago</strong> para confirmar tu pedido.</p>
     <p style="font-size:12px;color:var(--tinta-soft);margin-top:14px">Tu pedido aún <b>no se ha registrado</b>. Solo lo procesaremos cuando el pago sea aprobado.</p>
     <div class="success-actions">
+      <a class="btn btn-primary" id="btnCompletarPago" href="checkout.html">Completar el pago</a>
+      <a class="btn btn-secondary" href="https://wa.me/573116214726?text=Hola%20Felipe!%20Tuve%20un%20problema%20al%20pagar%20en%20la%20p%C3%A1gina%20y%20quiero%20terminar%20mi%20compra." target="_blank" rel="noopener">Terminar por WhatsApp</a>
       <a href="customer-info.html" class="btn btn-secondary">← Volver a mis datos</a>
     </div>
   </div>
@@ -937,7 +939,9 @@ $("#btnPay").onclick=async()=>{
   }else{
     // PSE - Wompi (con firma de integridad SHA256 requerida por Wompi)
     // Abrimos la ventana ANTES del await para que Safari no la bloquee como popup
-    const wompiWin=window.open("","_blank");
+    // Dentro de Instagram/Facebook las ventanas nuevas no responden: se paga en la misma pestaña.
+    const enApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger|; wv\)/i.test(navigator.userAgent);
+    const wompiWin=enApp?null:window.open("","_blank");
     // Si el guardado falla, guardarPendiente ya lo deja avisado en consola y
     // marcado en localStorage. NO se bloquea el pago: perder la venta seria
     // peor que perder el registro, que aun se rescata desde el panel de Wompi
@@ -1033,7 +1037,8 @@ $("#btnPay").onclick=async()=>{
       // El pedido se recupera de localStorage (fv_pending_order).
       "redirect-url":window.location.origin+window.location.pathname
     });
-    if(wompiWin){wompiWin.location.href=wompiURL;}else{window.open(wompiURL,"_blank");}
+    $("#btnCompletarPago").href=wompiURL;
+    if(wompiWin){wompiWin.location.href=wompiURL;}else{window.location.href=wompiURL;}
     // PSE: mostrar pantalla "esperando pago" (NO "pedido registrado") hasta que Wompi confirme
     setTimeout(()=>{
       $("#checkoutView").style.display="none";
@@ -1246,6 +1251,7 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="envio-politicas.js?v=1"></script>
-<script src="/origen.js" defer></script>
+<script src="/pago-movil.js?v=1" defer></script>
+<script src="/origen.js?v=2" defer></script>
 </body>
 </html>

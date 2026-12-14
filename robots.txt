@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /customer-info.html
+
+Sitemap: https://felipevergel.com/sitemap.xml

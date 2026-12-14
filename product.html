@@ -597,6 +597,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 
 <script src="products.js?v=20261126fin"></script>
 <script>
+var curImg=0; // galeria: global, para que nunca quede sin definir (Clarity)
 const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const fmt=n=>"$"+(n||0).toLocaleString("es-CO");
@@ -613,7 +614,7 @@ if(typeof fvPrecio!=="function"){
 
 // GET PRODUCT FROM URL
 const params=new URLSearchParams(window.location.search);
-const productId=params.get("id");
+const productId=params.get("id")||window.FV_PID||null;
 
 let product=null;
 // 1) Buscar en el catálogo completo (products.js) — funciona con links directos, Instagram, WhatsApp
@@ -646,6 +647,8 @@ if(!product){
   try{soldOutPieza=!!(JSON.parse(localStorage.getItem("fv_sold_out")||"{}")||{})[product.id]}catch(e){}
   const pr=soldOutPieza?{lista:product.price,final:product.price,ahorro:0,pct:0,activo:false}:fvPrecio(product);
   window.FV_PIECE={name:product.name,price:pr.final,id:product.sku||product.id};
+  if(typeof fbq==="function")fbq('track','ViewContent',{content_ids:[product.sku||product.id],content_type:'product',content_name:product.name,value:pr.final,currency:'COP'});
+  if(!product.hidden&&!document.querySelector('link[rel="canonical"]')){const l=document.createElement("link");l.rel="canonical";l.href="https://felipevergel.com/pieza/"+product.id+"/";document.head.appendChild(l)}
   $("#crumbName").textContent=product.name;
   $("#pName").textContent=product.name;
   if(pr.activo)$("#pPrice").innerHTML=fvPrecioHTML(product);
@@ -675,7 +678,7 @@ if(!product){
   // porque antes vivia mas abajo, junto a la seccion "Gallery": si el click
   // de color corria antes de que el script terminara de inicializar esa
   // parte, lanzaba "can't find variable: curImg" (visto en Clarity).
-  let curImg=0;
+  curImg=0;
   $("#pColors").innerHTML=product.colors.map((c,i)=>
     `<button class="color-pick${i===0?' active':''}" data-c="${c}">${c}</button>`
   ).join("");

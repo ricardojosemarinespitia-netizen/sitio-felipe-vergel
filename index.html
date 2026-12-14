@@ -2122,6 +2122,7 @@ p.hc-title{margin-bottom:0}
         <a href="https://instagram.com/felipevergel.arteenvidrio" target="_blank" rel="noopener">Instagram</a>
         <a href="https://maps.app.goo.gl/qh56xu8Usv7sHigi8" target="_blank" rel="noopener">Taller · Finca Vegas del Verde</a>
         <a href="devoluciones/">Política de devoluciones</a>
+        <a href="lamparas-de-vidrio/">Lámparas de vidrio</a>
       </div>
     </div>
     <div class="fvf-bottom">
@@ -3150,7 +3151,7 @@ function initFotoFocus(){
 renderNovedades();
 
 // MODAL
-const modal=$("#modal");let current=null,curImg=0,curQty=1,curColor=null;
+var curImg=0;const modal=$("#modal");let current=null,curQty=1,curColor=null;
 function openModal(id){
   current=PRODUCTS.find(p=>p.id===id);curImg=0;curQty=1;curColor=current.colors[0];
   const isSold=soldOut[current.id];

@@ -709,7 +709,7 @@ function aplicarCodigo(){
   const code=(input.value||"").trim().toUpperCase();
   const decir=(ok,texto)=>{msg.style.color=ok?"#15803d":"#b91c1c";msg.textContent=texto;input.style.borderColor=ok?"#15803d":"#b91c1c"};
   const quitar=()=>{activeDiscount={code:"",tipo:"",amount:0};renderSummary()};
-  const listo=(aplicado)=>{btn.disabled=false;btn.textContent=aplicado?"✓ Aplicado":"Aplicar";btn.style.background=aplicado?"var(--verde-dark)":""};
+  const listo=(aplicado)=>{btn.disabled=false;btn.textContent=aplicado?"✓ Aplicado":"Aplicar";btn.style.background=aplicado?"var(--verde-dark)":"var(--verde)"};
   if(!code){decir(false,"Escribe tu código.");return}
   const tipo=fvTipoCodigo(code);
   if(!tipo){quitar();listo(false);decir(false,"Ese código no existe. Revísalo: tiene la forma FV20-XXXXXXX, FV10-XXXXXXX o FV15-XXXXXXX.");return}
@@ -1074,6 +1074,7 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="envio-politicas.js?v=1"></script>
-<script src="/origen.js" defer></script>
+<script src="/pago-movil.js?v=1" defer></script>
+<script src="/origen.js?v=2" defer></script>
 </body>
 </html>

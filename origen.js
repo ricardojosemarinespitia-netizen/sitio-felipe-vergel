@@ -38,3 +38,20 @@
     return abrir.apply(window, arguments);
   };
 })();
+
+// Conserva utm_*, gclid y fbclid al pasar de una pagina a otra del sitio.
+(function () {
+  var q = new URLSearchParams(location.search), guarda = [];
+  q.forEach(function (v, k) { if (/^(utm_|gclid$|gbraid$|wbraid$|fbclid$)/.test(k)) guarda.push([k, v]); });
+  if (!guarda.length) return;
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#') return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return;
+    guarda.forEach(function (p) { if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
+    a.href = u.toString();
+  }, true);
+})();
