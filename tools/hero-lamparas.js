@@ -17,7 +17,6 @@ module.exports = function ({ pesos, wa, triada }) {
       </div>`;
 
   const html = `<section class="ht" id="heroTriada" aria-roledescription="carrusel" aria-label="Lámpara Triada en fotos">
-  <header class="ht-cab"><a href="/"><img src="/img/logo/logo_fv_ladrillo.png" alt="Felipe Vergel · Arte en Vidrio" width="160" height="40"></a></header>
   <div class="ht-pista" id="htPista" tabindex="0" aria-label="Fotos de la Lámpara Triada. Cambia de foto con las flechas">
     <div class="ht-diapo ht-d1" role="group" aria-roledescription="foto" aria-label="1 de 3: encendida" data-nombre="Encendida">${escena('encendida', 'Lámpara Triada encendida: tres anillos de lajas de vidrio ámbar texturizado colgados de una barra dorada', true)}
     </div>
@@ -123,6 +122,11 @@ module.exports = function ({ pesos, wa, triada }) {
 .ht .btn.lleno{flex:0 0 auto;padding:0 28px}
 .ht-texto{padding-right:56px}
 @media(min-aspect-ratio:2301/2000){.ht-texto{padding-right:0}.ht-mando{margin-right:72px}}
+/* la cabecera es la de la principal (fija, encima de la foto) */
+@media(min-aspect-ratio:2301/2000){.ht-foto{top:74px;width:calc((var(--vh) - 74px)*.7111)}}
+.ht h1{font-family:'Cormorant Garamond',serif;font-weight:400}
+.ht .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:2px;border-style:solid;border-width:1px;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.ht .botones{display:flex;gap:8px}
 `;
 
   const js = `<script>
