@@ -14,9 +14,7 @@ module.exports = function ({ pesos, wa, triada }) {
       <div class="ht-foto">
         <img class="ht-fondo" src="${D}hero-${n}-fondo.webp" width="1400" height="1000" alt="" aria-hidden="true" decoding="async"${prioridad ? ' fetchpriority="low"' : ' loading="lazy"'} draggable="false">
         <img class="ht-img" src="${D}hero-${n}-1080.webp" srcset="${D}hero-${n}-720.webp 720w, ${D}hero-${n}-1080.webp 1080w, ${D}hero-${n}-1600.webp 1600w" sizes="(max-aspect-ratio: 23/20) min(100vw, 53vh), 72vh" width="1600" height="2250" alt="${alt}"${prioridad ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" draggable="false">
-        <span class="ht-palabra" aria-hidden="true">TRIADA</span>
-        <img class="ht-vidrio" src="${D}hero-${n}-vidrio.webp" width="760" height="210" alt="" aria-hidden="true" decoding="async"${prioridad ? ' fetchpriority="low"' : ' loading="lazy"'} draggable="false">
-        <span class="ht-fantasma ht-f-${n}" aria-hidden="true"><span class="ht-palabra">TRIADA</span></span>
+        <span class="ht-palabra" aria-hidden="true"><i>T</i><i>R</i><i>I</i><i>A</i><i>D</i><i>A</i></span>
       </div>`;
 
   const html = `<section class="ht" id="heroTriada" aria-roledescription="carrusel" aria-label="Lámpara Triada en fotos">
@@ -123,6 +121,12 @@ module.exports = function ({ pesos, wa, triada }) {
 @media(prefers-reduced-motion:reduce){
   .ht *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
+/* TRIADA de lado a lado: ámbar quemado que se funde con el vidrio (multiplicar), letras separadas y más altas */
+.ht-palabra{left:calc(50% - 50vw);width:100vw;box-sizing:border-box;padding:0 3.5vw;display:flex;justify-content:space-between;transform:scaleY(1.75);transform-origin:50% 0;
+  --fs:min(18.5vw,26vh);font-size:var(--fs);letter-spacing:0;text-indent:0;color:#9A4F08;mix-blend-mode:multiply;opacity:.9;text-shadow:none;animation:htFunde var(--d-5) var(--c-autor) .15s both}
+.ht-palabra i{font-style:normal}
+@keyframes htFunde{from{opacity:0}to{opacity:.9}}
+@media(min-aspect-ratio:2301/2000){.ht-palabra{--fs:min(17vw,34vh);padding:0 3vw;top:calc(var(--ty) - 6vh);transform:scaleY(1.32)}}
 `;
 
   const js = `<script>
