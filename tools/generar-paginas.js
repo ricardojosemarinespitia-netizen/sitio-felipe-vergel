@@ -40,6 +40,8 @@ const wa = 'https://wa.me/573116214726?text=' + encodeURIComponent('Hola Felipe!
 const hf = require('./hero-fotos');
 const lamp = id => lamparas.find(p => p.id === id);
 const heroLamparas = hf.html({ aria: 'Lámparas destacadas', h1: 'Lámparas colgantes de vidrio hechas a mano', boton: 'Ver lámparas',
+  wa: 'https://wa.me/573116214726?text=' + encodeURIComponent('Hola Felipe! Estoy viendo las lámparas de vidrio de tu página y quiero comprar una.'),
+  datos: `Desde ${pesos(lamparas[0].price)} · Se envía en 8 días hábiles · Gratis en el área metropolitana de Bucaramanga`,
   slides: [['triada', lamp('lampara-triada'), 'Triada'], ['coral', lamp('lampara-caribe-coral'), 'Coral'], ['brisa', lamp('lampara-caribe-brisa'), 'Brisa']]
     .map(([f, pieza, rotulo]) => ({ base: '/img/lamparas-hero/' + f, pieza, rotulo, precio: pesos(pieza.price) })) });
 escribe('lamparas-de-vidrio/index.html', sitio.pagina({
@@ -52,9 +54,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>`
 }));
 
+require('./generar-categorias.js')({ piezas, pesos, foto, escribe, WEB });
 require('./generar-centros.js')({ piezas, tpl, esc, pesos, foto, escribe, WEB });
 
-const urls = ['/', '/lamparas-de-vidrio/', '/centros-de-mesa/', '/devoluciones/', ...piezas.map(p => `/pieza/${p.id}/`)];
+const urls = ['/', '/lamparas-de-vidrio/', '/centros-de-mesa/', ...require('./categorias').filter(c => c.slides).map(c => `/${c.url}/`), '/devoluciones/', ...piezas.map(p => `/pieza/${p.id}/`)];
 escribe('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => `  <url><loc>${WEB}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 escribe('robots.txt', `User-agent: *\nAllow: /\nDisallow: /checkout.html\nDisallow: /customer-info.html\n\nSitemap: ${WEB}/sitemap.xml\n`);
 console.log(piezas.length, 'piezas,', lamparas.length, 'lámparas,', urls.length, 'URLs');

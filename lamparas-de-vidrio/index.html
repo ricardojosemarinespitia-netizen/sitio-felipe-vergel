@@ -623,6 +623,16 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 
 /* La autorizacion de datos (Ley 1581) se ve siempre, tambien en celular y pantallas bajas */
 .club-overlay .club-mini{display:block!important;font-size:11px;line-height:1.45;margin-top:6px}
+/* «Piezas de autor»: portaditas cuadradas con dos piezas; cada una abre la página de su categoría */
+.autor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.autor-grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:0 28px}}
+.autor-card{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;color:#fff;text-decoration:none;background:var(--crema-2)}
+.autor-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--c-autor)}
+.autor-card .col-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 12px 12px;background:linear-gradient(to bottom,rgba(43,33,27,0) 35%,rgba(43,33,27,.82) 100%);opacity:1;transform:none}
+.autor-card .col-eyebrow{margin:0 0 4px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--crema-rosa);opacity:1;transform:none}
+.autor-nombre{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.05;margin-bottom:8px}
+.autor-card .btn-descubrir{margin:0;padding:7px 12px;font-size:9px;opacity:1;transform:none;border:1px solid rgba(255,255,255,.6);color:#fff;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+@media(hover:hover){.autor-card:hover img{transform:scale(1.04)}}
 /* BANNER COOKIES · lenguaje propio del sitio: papel crema, esquinas rectas, Cormorant + Jost y el boton terracota de la tienda */
 .cookie-banner{position:fixed;z-index:300;box-sizing:border-box;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;background:var(--crema);color:var(--tinta);
@@ -1719,8 +1729,8 @@ p.hc-title{margin-bottom:0}
   </div>
   <div class="texto">
     <h1>Lámparas colgantes de vidrio hechas a mano</h1>
-    
-    <div class="botones"><a class="btn lleno" href="#piezas">Ver lámparas</a></div>
+    <p>Desde $160.000 · Se envía en 8 días hábiles · Gratis en el área metropolitana de Bucaramanga</p>
+    <div class="botones"><a class="btn lleno" href="#piezas">Ver lámparas</a><a class="btn" href="https://wa.me/573116214726?text=Hola%20Felipe!%20Estoy%20viendo%20las%20l%C3%A1mparas%20de%20vidrio%20de%20tu%20p%C3%A1gina%20y%20quiero%20comprar%20una." target="_blank" rel="noopener">WhatsApp</a></div>
     <div class="puntos"><button type="button" aria-label="Ver Triada" aria-current="true"></button><button type="button" aria-label="Ver Coral" aria-current="false"></button><button type="button" aria-label="Ver Brisa" aria-current="false"></button></div>
   </div>
 </section>

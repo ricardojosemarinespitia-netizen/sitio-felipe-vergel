@@ -747,6 +747,16 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 
 /* La autorizacion de datos (Ley 1581) se ve siempre, tambien en celular y pantallas bajas */
 .club-overlay .club-mini{display:block!important;font-size:11px;line-height:1.45;margin-top:6px}
+/* «Piezas de autor»: portaditas cuadradas con dos piezas; cada una abre la página de su categoría */
+.autor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.autor-grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:0 28px}}
+.autor-card{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;color:#fff;text-decoration:none;background:var(--crema-2)}
+.autor-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--c-autor)}
+.autor-card .col-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 12px 12px;background:linear-gradient(to bottom,rgba(43,33,27,0) 35%,rgba(43,33,27,.82) 100%);opacity:1;transform:none}
+.autor-card .col-eyebrow{margin:0 0 4px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--crema-rosa);opacity:1;transform:none}
+.autor-nombre{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.05;margin-bottom:8px}
+.autor-card .btn-descubrir{margin:0;padding:7px 12px;font-size:9px;opacity:1;transform:none;border:1px solid rgba(255,255,255,.6);color:#fff;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+@media(hover:hover){.autor-card:hover img{transform:scale(1.04)}}
 /* BANNER COOKIES · lenguaje propio del sitio: papel crema, esquinas rectas, Cormorant + Jost y el boton terracota de la tienda */
 .cookie-banner{position:fixed;z-index:300;box-sizing:border-box;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;background:var(--crema);color:var(--tinta);
@@ -2032,17 +2042,28 @@ p.hc-title{margin-bottom:0}
   </div>
 </section>
 
-<section class="col-otras" aria-labelledby="otrasT">
+<section class="col-otras" id="catalogo" aria-labelledby="otrasT">
   <div class="container">
     <div class="otras-head">
-      <h2 id="otrasT">Más piezas <span>en vidrio</span></h2>
-      <p>Lámparas, porta plantas, floreros, bandejas y pedestales.</p>
+      <h2 id="otrasT">Piezas de <span>autor</span></h2>
+      <p>Obras en vidrio creadas a mano en vitrofusión. Cada una es única.</p>
     </div>
   </div>
-  <div id="novOtras"></div>
+  <div class="autor-grid">
+    <a class="autor-card" href="centros-de-mesa/"><img src="img/cat-portadas/centros.webp" alt="Centros de mesa de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">22 piezas</span><span class="autor-nombre">Centros de mesa</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="lamparas-de-vidrio/"><img src="img/cat-portadas/lamparas.webp" alt="Lámparas de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">4 piezas</span><span class="autor-nombre">Lámparas</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="bandejas/"><img src="img/cat-portadas/bandejas.webp" alt="Bandejas de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">2 piezas</span><span class="autor-nombre">Bandejas</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="floreros/"><img src="img/cat-portadas/floreros.webp" alt="Floreros de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">9 piezas</span><span class="autor-nombre">Floreros</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="solitarios/"><img src="img/cat-portadas/solitarios.webp" alt="Solitarios de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">3 piezas</span><span class="autor-nombre">Solitarios</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="porta-plantas/"><img src="img/cat-portadas/porta-plantas.webp" alt="Porta plantas de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">4 piezas</span><span class="autor-nombre">Porta plantas</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="vajilla/"><img src="img/cat-portadas/vajilla.webp" alt="Vajilla de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">3 piezas</span><span class="autor-nombre">Vajilla</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="pedestales/"><img src="img/cat-portadas/pedestales.webp" alt="Pedestales de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">2 piezas</span><span class="autor-nombre">Pedestales</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="candelabros/"><img src="img/cat-portadas/candelabros.webp" alt="Candelabros de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">2 piezas</span><span class="autor-nombre">Candelabros</span><span class="btn-descubrir">Descubrir</span></span></a>
+    <a class="autor-card" href="portavasos/"><img src="img/cat-portadas/portavasos.webp" alt="Portavasos de vidrio, dos piezas" width="700" height="700" loading="lazy" decoding="async"><span class="col-overlay"><span class="col-eyebrow">1 pieza</span><span class="autor-nombre">Portavasos</span><span class="btn-descubrir">Descubrir</span></span></a>
+  </div>
 </section>
 
-<section class="catalogo" id="catalogo">
+<section class="catalogo" id="catalogoViejo" hidden>
   <div class="container">
     <div class="cat-head">
       <h2 class="h-display">Piezas de <span class="acc">Autor</span></h2>
@@ -3058,6 +3079,7 @@ function renderNovedades(){
 }
 // Abre la categoría en el catálogo (reutiliza la lógica de los círculos)
 function abrirColeccion(cat){
+  var pagina={"centros-mesa": "centros-de-mesa", "lamparas": "lamparas-de-vidrio", "bandejas": "bandejas", "floreros": "floreros", "solitarios": "solitarios", "porta-plantas": "porta-plantas", "vajilla": "vajilla", "pedestales": "pedestales", "candelabros": "candelabros", "portavasos": "portavasos"}[cat];if(pagina){location.href=pagina+'/';return;}
   if(!CATEGORIES.some(c=>c[0]===cat))return;
   activeCat=cat;
   fvSesion.activeCat=cat;
