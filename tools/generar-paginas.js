@@ -85,16 +85,26 @@ ul.piezas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:
 .piezas h3{font-size:20px;margin-top:8px}.piezas p{margin:2px 0;font-size:12.5px;color:var(--tinta-soft)}
 .precio{margin-top:auto;padding-top:6px;font-size:17px;font-weight:500}.ver{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);text-decoration:underline;text-underline-offset:5px}
 .lista{padding-left:18px}.lista li{margin:4px 0}main a{color:var(--verde)}
+.hero{display:flex;flex-direction:column;background:var(--verde-dark);color:var(--crema)}
+.hero-foto{display:block;height:52vh;height:52svh;min-height:260px;overflow:hidden}.hero-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.hero-texto{padding:20px 16px 24px}.hero h1{color:var(--crema)}.hero .intro{margin-top:10px;font-size:15px}.hero .botones{margin:16px 0 12px}.hero .datos{margin:0;color:var(--crema);opacity:.75;font-size:12.5px}
+.hero .btn{color:var(--crema);border-color:rgba(244,238,227,.6)}.hero .btn.lleno{background:var(--verde);border-color:var(--verde);color:#fff}
+@media(min-width:900px){.hero{flex-direction:row-reverse;height:min(calc(100vh - 70px),860px);min-height:560px}.hero-foto{flex:0 0 40%;height:100%}.hero-foto img{object-position:50% 30%}.hero-texto{flex:1 1 50%;align-self:center;padding:40px 56px;max-width:none}.hero h1{font-size:clamp(40px,4.4vw,64px);max-width:12ch}.hero .intro{max-width:44ch;font-size:17px}}
 </style>
 ${clarity}
 </head>
 <body>
 <header><a href="/"><img src="/img/logo/logo_fv_ladrillo.png" alt="Felipe Vergel · Arte en Vidrio"></a></header>
+<section class="hero">
+  <picture class="hero-foto"><img src="/img/lampara-triada/hero-1200.webp" srcset="/img/lampara-triada/hero-720.webp 720w, /img/lampara-triada/hero-1200.webp 1200w" sizes="(min-width:900px) 40vw, 100vw" width="1200" height="1800" alt="Lámpara Triada, lámpara de vidrio ámbar hecha a mano por Felipe Vergel" fetchpriority="high"></picture>
+  <div class="hero-texto">
+    <h1>Lámparas colgantes de vidrio hechas a mano</h1>
+    <p class="intro">Cada lámpara se hace una por una en vitrofusión, en Floridablanca. Para comedor, cocina o sala.</p>
+    <div class="botones"><a class="btn lleno" href="#piezas">Ver las lámparas</a><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a></div>
+    <p class="datos">Desde ${pesos(lamparas[0].price)} · Se envía en 8 días hábiles · Envío gratis en el área metropolitana de Bucaramanga</p>
+  </div>
+</section>
 <main>
-  <h1>Lámparas colgantes de vidrio hechas a mano</h1>
-  <p class="intro">Cada lámpara se hace una por una en vitrofusión, en Floridablanca. Para comedor, cocina o sala.</p>
-  <p class="datos">Desde ${pesos(lamparas[0].price)} · Se envía en 8 días hábiles · Envío gratis en el área metropolitana de Bucaramanga</p>
-  <div class="botones"><a class="btn lleno" href="#piezas">Ver y comprar</a><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   <ul class="piezas" id="piezas">
 ${tarjetas}
   </ul>
