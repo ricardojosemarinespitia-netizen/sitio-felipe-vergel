@@ -623,7 +623,7 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 
 /* La autorizacion de datos (Ley 1581) se ve siempre, tambien en celular y pantallas bajas */
 .club-overlay .club-mini{display:block!important;font-size:11px;line-height:1.45;margin-top:6px}
-/* «Piezas de autor»: portaditas cuadradas con dos piezas; cada una abre la página de su categoría */
+/* «Piezas de autor»: portaditas cuadradas, una foto cada una; cada una abre la página de su categoría */
 .autor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1280px;margin:0 auto;padding:0 16px}
 @media(min-width:760px){.autor-grid{grid-template-columns:repeat(5,1fr);gap:12px;padding:0 28px}}
 .autor-card{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;color:#fff;text-decoration:none;background:var(--crema-2)}
@@ -633,6 +633,25 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .autor-nombre{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.05;margin-bottom:8px}
 .autor-card .btn-descubrir{margin:0;padding:7px 12px;font-size:9px;opacity:1;transform:none;border:1px solid rgba(255,255,255,.6);color:#fff;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
 @media(hover:hover){.autor-card:hover img{transform:scale(1.04)}}
+/* Nueva colección: textos más juntos y letra con más cuerpo (solo esta sección) */
+#centros.cmx{padding:clamp(30px,4vw,52px) 0 clamp(34px,4.5vw,56px)}
+#centros .cmx-head{margin-bottom:14px;row-gap:2px}
+#centros .cmx-eyebrow{display:none}
+#centros .cmx-eyebrow{margin-bottom:6px;font-weight:600}
+#centros .cmx-title{font-weight:500;line-height:.92}
+#centros .cmx-title em{font-weight:500}
+#centros .cmx-copy{margin:0;font-weight:400;line-height:1.45;color:var(--tinta)}
+#centros .cmx-card{gap:6px}
+#centros .cmx-info{gap:1px}
+#centros .cmx-grid{row-gap:22px;padding-bottom:0}
+#centros .cmx-foot{margin-top:20px;gap:8px}
+#centros .cmx-nombre{line-height:1}
+#centros .cmx-info{gap:2px}
+#centros .cmx-forma{font-weight:500;line-height:1.35}
+#centros .cmx-nombre{font-weight:600}
+#centros .cmx-colores{font-weight:400;line-height:1.35;color:var(--tinta)}
+#centros .cmx-pie{flex-direction:row;margin-top:2px;padding-top:5px;gap:8px}
+#centros .cmx-precio,#centros .cmx-ver{font-weight:600}
 /* BANNER COOKIES · lenguaje propio del sitio: papel crema, esquinas rectas, Cormorant + Jost y el boton terracota de la tienda */
 .cookie-banner{position:fixed;z-index:300;box-sizing:border-box;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;background:var(--crema);color:var(--tinta);
@@ -645,6 +664,9 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .cookie-banner .ck-accept:hover{background:var(--verde-dark)}
 .cookie-banner .ck-accept:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 @media(min-width:768px){.cookie-banner{left:24px;right:auto;bottom:24px;width:240px;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 18px}}
+/* el aviso deja libre la columna de los botones flotantes: WhatsApp siempre se ve */
+@media(max-width:767px){.cookie-banner{right:84px}}
+@media(max-width:640px){.cookie-banner{right:72px;gap:10px;padding:8px 8px 8px 12px}.cookie-banner .ck-text{font-size:.9375rem;line-height:1.2}.cookie-banner .ck-accept{padding:0 12px}}
 
 /* AVISO NAVEGADOR EMBEBIDO — dentro de Instagram/Facebook no hay forma de
    forzar la salida (confirmado, agosto 2026: los trucos de JS estan

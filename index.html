@@ -788,6 +788,9 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .cookie-banner .ck-accept:hover{background:var(--verde-dark)}
 .cookie-banner .ck-accept:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 @media(min-width:768px){.cookie-banner{left:24px;right:auto;bottom:24px;width:240px;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 18px}}
+/* el aviso deja libre la columna de los botones flotantes: WhatsApp siempre se ve */
+@media(max-width:767px){.cookie-banner{right:84px}}
+@media(max-width:640px){.cookie-banner{right:72px;gap:10px;padding:8px 8px 8px 12px}.cookie-banner .ck-text{font-size:.9375rem;line-height:1.2}.cookie-banner .ck-accept{padding:0 12px}}
 
 /* AVISO NAVEGADOR EMBEBIDO — dentro de Instagram/Facebook no hay forma de
    forzar la salida (confirmado, agosto 2026: los trucos de JS estan
