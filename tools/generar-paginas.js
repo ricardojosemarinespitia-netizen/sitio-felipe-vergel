@@ -125,7 +125,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </html>
 `);
 
-const urls = ['/', '/lamparas-de-vidrio/', '/devoluciones/', ...piezas.map(p => `/pieza/${p.id}/`)];
+require('./generar-centros.js')({ piezas, tpl, esc, pesos, foto, escribe, WEB });
+
+const urls = ['/', '/lamparas-de-vidrio/', '/centros-de-mesa/', '/devoluciones/', ...piezas.map(p => `/pieza/${p.id}/`)];
 escribe('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => `  <url><loc>${WEB}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 escribe('robots.txt', `User-agent: *\nAllow: /\nDisallow: /checkout.html\nDisallow: /customer-info.html\n\nSitemap: ${WEB}/sitemap.xml\n`);
 console.log(piezas.length, 'piezas,', lamparas.length, 'lámparas,', urls.length, 'URLs');
