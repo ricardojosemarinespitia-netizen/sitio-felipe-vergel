@@ -46,6 +46,7 @@ window.fvImg=(function(){
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-E2SG3MESQW');
+  gtag('config', 'AW-18585551346');
 </script>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -3254,7 +3255,7 @@ window.addEventListener("focus",()=>{
     }
   }catch(e){}
 });
-function addToCart(p,color,qty){const k=p.id+"::"+color;const ex=cart.find(i=>i.key===k);if(ex)ex.qty+=qty;else{const pr=fvPrecio(p);cart.push({key:k,id:p.id,sku:p.sku||"",name:p.name,color,qty,price:pr.final,precioLista:pr.lista,img:p.images[0]})}saveCart();renderCart()}
+function addToCart(p,color,qty){const k=p.id+"::"+color;const ex=cart.find(i=>i.key===k);if(ex)ex.qty+=qty;else{const pr=fvPrecio(p);cart.push({key:k,id:p.id,sku:p.sku||"",name:p.name,color,qty,price:pr.final,precioLista:pr.lista,img:p.images[0]})}saveCart();renderCart();try{var v=fvPrecio(p).final*qty;gtag('event','conversion',{send_to:'AW-18585551346/LzwZCMfsjc0dEPKDpJ5F',value:v,currency:'COP'});gtag('event','add_to_cart',{currency:'COP',value:v,items:[{item_id:p.sku||p.id,item_name:p.name,price:fvPrecio(p).final,quantity:qty}]})}catch(e){}}
 function renderCart(){
   const items=$("#cartItems");
   if(!cart.length){items.innerHTML=`<div class="cart-empty">Tu carrito está vacío.<br><br><small>Explora las piezas de autor.</small></div>`}

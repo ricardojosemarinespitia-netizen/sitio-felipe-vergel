@@ -47,6 +47,7 @@ window.fvImg=(function(){
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-E2SG3MESQW');
+  gtag('config', 'AW-18585551346');
 </script>
 <title>Porta Plantas Doble en vidrio hecho a mano | Felipe Vergel</title>
 <link rel="canonical" href="https://felipevergel.com/pieza/porta-plantas-doble/">
@@ -975,6 +976,7 @@ if(!product){
     else cart.push({key,id:product.id,sku:product.sku||"",name:product.name,color:curColor,qty,price:pr.final,precioLista:pr.lista,img:product.images[0]});
     saveCart(cart);
     showToast(`Agregado: ${qty}× ${product.name} (${curColor})`);
+    try{var v=pr.final*qty;gtag('event','conversion',{send_to:'AW-18585551346/LzwZCMfsjc0dEPKDpJ5F',value:v,currency:'COP'});gtag('event','add_to_cart',{currency:'COP',value:v,items:[{item_id:product.sku||product.id,item_name:product.name,price:pr.final,quantity:qty}]})}catch(e){}
     // Meta Pixel: AddToCart
     if(typeof fbq==="function"){
       fbq('track','AddToCart',{
