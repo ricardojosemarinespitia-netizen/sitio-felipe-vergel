@@ -420,6 +420,14 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 .hm-sub svg{width:18px;height:18px;flex:none}
 .hm-sub a:hover,.hm-sub button:hover{color:var(--verde)}
 @media(prefers-reduced-motion:reduce){.hm-scrim,.hm-panel,.hm-back svg{transition-duration:.01ms!important}}
+.p-sticky{display:none}
+@media(max-width:640px){
+  .p-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#FAF4ED;border-top:1px solid rgba(87,41,50,.18);box-shadow:0 -6px 18px -8px rgba(43,33,27,.25)}
+  .p-sticky button{flex:1;min-height:50px;border-radius:999px;border:0;background:#572932;color:#fff;font:inherit;font-weight:500;font-size:16px;letter-spacing:.02em;cursor:pointer}
+  .p-sticky.off{display:none}
+  .p-wrap{padding-bottom:110px}
+  .wa-float{bottom:78px}.call-float{bottom:136px}
+}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -1099,5 +1107,12 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="/origen.js" defer></script>
+<div class="p-sticky" id="pSticky"><button type="button" id="btnAddSticky">Agregar al carrito</button></div>
+<script>
+(function(){var s=document.getElementById("pSticky"),b=document.getElementById("btnAddSticky"),a=document.getElementById("btnAdd");if(!s||!b||!a)return;
+b.addEventListener("click",function(){a.click()});
+function sync(){s.classList.toggle("off",a.disabled)}sync();
+new MutationObserver(sync).observe(a,{attributes:true,attributeFilter:["disabled"]});})();
+</script>
 </body>
 </html>

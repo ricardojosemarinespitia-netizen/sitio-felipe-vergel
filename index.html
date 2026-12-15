@@ -1809,6 +1809,7 @@ p.hc-title{margin-bottom:0}
   var ua=navigator.userAgent||"";
   var esEmbebido=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(ua);
   var esAndroid=/Android/i.test(ua);
+  if(esEmbebido){try{var stg=document.createElement("style");stg.textContent=".club-google,.club-divider{display:none!important}";document.head.appendChild(stg)}catch(e){}}
   if(esEmbebido&&esAndroid){
     try{
       if(!sessionStorage.getItem("fv_webview_redirect_tried")){
