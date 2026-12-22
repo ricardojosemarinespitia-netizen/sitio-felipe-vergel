@@ -3276,6 +3276,7 @@ $("#openCart").onclick=openCart;
 $("#closeCart").onclick=closeCart;
 $("#cartOverlay").onclick=closeCart;
 renderCart();
+if(location.hash==="#carrito"){openCart();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 
 
 // CHECKOUT - FLUJO CON FORMULARIO PRIMERO

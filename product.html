@@ -955,20 +955,34 @@ if(!product){
   function getCart(){
     try{
       // Prioriza localStorage (sincronizado entre pestañas)
-      const raw=localStorage.getItem("fv_checkout_cart")||sessionStorage.getItem("cart");
+      // Lee las dos copias y usa la primera que tenga piezas ("[]" vacío no tapa a la otra).
+      let lista=[];
+      for(const fuente of [()=>localStorage.getItem("fv_checkout_cart"),()=>sessionStorage.getItem("cart")]){
+        try{
+          const raw=fuente();
+          const arr=raw?JSON.parse(raw):[];
+          if(Array.isArray(arr)&&arr.length){lista=arr;break}
+        }catch(e){}
+      }
       // Migra carritos viejos: price = final, precioLista = lista (por id).
-      return fvNormalizarCarrito(raw?JSON.parse(raw):[]);
+      return fvNormalizarCarrito(lista);
     }catch(e){return[]}
   }
   function saveCart(c){
-    sessionStorage.setItem("cart",JSON.stringify(c));
-    localStorage.setItem("fv_checkout_cart",JSON.stringify(c));
+    const txt=JSON.stringify(c);
+    // Si el navegador (p. ej. el de Instagram/Facebook) bloquea uno de los dos, el otro igual se guarda.
+    try{sessionStorage.setItem("cart",txt)}catch(e){}
+    try{localStorage.setItem("fv_checkout_cart",txt)}catch(e){}
     updateCartCount();
   }
   function updateCartCount(){
     const c=getCart();
     $("#cartCount").textContent=c.reduce((s,i)=>s+i.qty,0);
   }
+  // Carrito vacío: el ícono abre el carrito del catálogo en vez de saltar a Datos de envío.
+  $("#cartBtn").addEventListener("click",function(e){
+    if(!getCart().length){e.preventDefault();location.href="index.html#carrito"}
+  });
   function addToCart(){
     if(soldOut[product.id])return;
     const cart=getCart();
