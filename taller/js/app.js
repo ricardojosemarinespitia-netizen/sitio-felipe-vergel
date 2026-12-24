@@ -3,6 +3,7 @@ import { api, sesion, guardarSesion, cuandoVenza } from './api.js';
 import { verPedidos, verDetalle, olvidar } from './pedidos.js';
 import { verVender, verCategorias, verPiezas, verMedida, verPago, verCliente, verEditar, olvidarBorrador, modoVenta, soltarEdicion } from './venta.js';
 import { verGastos, verGastoNuevo, verResumen, olvidarGasto, olvidarMes } from './dinero.js';
+import { olvidarGuias } from './guia.js';
 import { verAvisos } from './avisos.js';
 
 const vista = $('vista'), cab = $('cab'), menu = $('menu');
@@ -86,7 +87,7 @@ function pasoCodigo(caja) {
   caja.replaceChildren(h('h1', null, 'Mira tu correo'), h('p', { class: 'suave' }, 'Si ', h('strong', null, correoEntrar), ' está autorizado, te llega un código que dura 10 minutos.'), h('form', { novalidate: true, onsubmit: e => { e.preventDefault(); b.click(); } }, c, error, b), otra, boton('Cambiar el correo', 'btn-texto', () => pasoCorreo(caja)));
   esperar(); c.entrada.focus();
 }
-function salir() { guardarSesion(null); olvidar(); olvidarBorrador(); olvidarGasto(); olvidarMes(); vencida = false; correoEntrar = ''; callar(); history.replaceState(null, '', '#/pedidos'); pintar(); }
+function salir() { guardarSesion(null); olvidar(); olvidarGuias(); olvidarBorrador(); olvidarGasto(); olvidarMes(); vencida = false; correoEntrar = ''; callar(); history.replaceState(null, '', '#/pedidos'); pintar(); }
 // La venta a medio hacer se conserva en memoria para seguir después de entrar.
 cuandoVenza(correo => { olvidar(); vencida = true; correoEntrar = correo || ''; pintar(); });
 

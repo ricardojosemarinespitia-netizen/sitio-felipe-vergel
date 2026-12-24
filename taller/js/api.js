@@ -19,9 +19,9 @@ export const cuandoVenza = f => { alVencer = f; };
 export class ErrorApi extends Error { constructor(codigo, mensaje, estado, datos) { super(mensaje); this.codigo = codigo; this.estado = estado; this.datos = datos || {}; } }
 
 const POR_ESTADO = { 400: 'Falta un dato o hay uno que no sirve. Revísalo.', 404: 'No se encontró. Puede que ya no exista.', 409: 'Esto cambió en otro celular. Ya ves lo más reciente.', 429: 'Muchos intentos seguidos. Espera unos minutos.' };
-export async function api(accion, { cuerpo, params } = {}) {
+export async function api(accion, { cuerpo, params, espera = 25000 } = {}) {
   const q = new URLSearchParams({ accion, ...(params || {}) }), s = sesion(), publica = accion === 'entrar' || accion === 'verificar';
-  const corte = new AbortController(), limite = setTimeout(() => corte.abort(), 25000);
+  const corte = new AbortController(), limite = setTimeout(() => corte.abort(), espera);
   let r, d;
   try {
     r = await fetch(BASE + '?' + q, { method: cuerpo ? 'POST' : 'GET', cache: 'no-store', credentials: 'omit', signal: corte.signal,

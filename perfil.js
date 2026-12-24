@@ -6,7 +6,7 @@ const get=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){
 const set=d=>{try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){}};
 const getHist=()=>{try{return JSON.parse(localStorage.getItem(SH)||'[]')}catch(e){return[]}};
 const fmt=n=>n!=null?new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n):'—';
-const fmtD=s=>{try{return new Date(s).toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'})}catch(e){return s||''}};
+const fmtD=s=>{try{return new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T12:00':s).toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'})}catch(e){return s||''}};
 // Escapa texto antes de meterlo en una plantilla HTML. El nombre y la foto
 // vienen de la cuenta de Google del visitante y el historial vive en
 // localStorage: son datos de fuera, no se pegan crudos en innerHTML.
@@ -26,55 +26,41 @@ function injectCSS(){
 #fvPerfilPanel.open #fvPOverlay{opacity:1}
 #fvPDrawer{position:absolute;top:0;right:0;bottom:0;width:min(390px,100%);background:var(--crema,#FAF4ED);display:flex;flex-direction:column;transform:translateX(110%);transition:transform .38s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px -16px rgba(26,35,34,.22);z-index:1}
 #fvPerfilPanel.open #fvPDrawer{transform:translateX(0)}
-#fvPHead{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 18px;border-bottom:1px solid var(--linea,#E8DDD0);flex-shrink:0}
-#fvPHead span{font-size:13px;font-weight:700;letter-spacing:calc(.12em*var(--aire,1));text-transform:uppercase;color:var(--verde,#C04C36);font-family:'Jost',sans-serif}
-#fvPClose{width:36px;height:36px;border-radius:50%;background:none;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tinta-soft,#6B5F5A);transition:background .2s;padding:0;flex-shrink:0}
-#fvPClose:hover{background:var(--crema-2,#F5E8D8)}
+#fvPClose{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(43,33,27,.55);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--crema);padding:0}
+#fvPClose:hover{background:var(--verde-dark)}
 #fvPClose svg{width:18px;height:18px}
-#fvPBody{flex:1;overflow-y:auto;padding-bottom:28px;-webkit-overflow-scrolling:touch}
-#fvPBody::-webkit-scrollbar{width:5px}
-#fvPBody::-webkit-scrollbar-thumb{background:var(--linea,#E8DDD0);border-radius:6px}
-.fvp-user{display:flex;gap:16px;padding:24px 24px 22px;border-bottom:1px solid var(--linea,#E8DDD0);align-items:center}
-.fvp-ava{position:relative;flex-shrink:0}
-.fvp-ava img,.fvp-ava-i{width:72px;height:72px;border-radius:50%;border:3px solid var(--crema-rosa,#F3CFB3);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;font-family:'Jost',sans-serif;color:#fff}
-.fvp-gbadge{position:absolute;bottom:-3px;right:-3px;width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,.15);border:1.5px solid #eee}
-.fvp-info{flex:1;min-width:0}
-.fvp-name{font-size:15px;font-weight:700;color:var(--verde-dark,#572932);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Jost',sans-serif}
-.fvp-email{font-size:max(12px,var(--minimo,0px));color:var(--tinta-soft,#6B5F5A);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:var(--fino,200)}
-.fvp-since{font-size:max(11px,var(--minimo,0px));color:var(--cobre,#C66E4E);margin-top:6px;font-family:'Cormorant Garamond',serif;font-style:italic}
-.fvp-badge{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:3px 10px;border-radius:2px;background:rgba(192,76,54,.1);border:1px solid rgba(192,76,54,.2);font-size:max(9px,var(--minimo,0px));letter-spacing:calc(.16em*var(--aire,1));text-transform:uppercase;font-weight:700;color:var(--verde,#C04C36);font-family:'Jost',sans-serif}
-.fvp-sec{padding:20px 24px;border-bottom:1px solid var(--linea,#E8DDD0)}
-.fvp-sec-t{font-size:max(10px,var(--minimo,0px));letter-spacing:calc(.2em*var(--aire,1));text-transform:uppercase;color:var(--tinta-soft,#6B5F5A);font-weight:400;margin-bottom:14px;font-family:'Jost',sans-serif}
-.fvp-code-row{display:flex;align-items:center;gap:10px}
-.fvp-code{flex:1;padding:12px 16px;border:2px dashed var(--crema-rosa,#F3CFB3);border-radius:12px;font-family:'Jost',sans-serif;font-weight:800;font-size:16px;letter-spacing:calc(.12em*var(--aire,1));color:var(--verde-dark,#572932);background:rgba(243,207,179,.14);text-align:center}
-.fvp-copy{width:40px;height:40px;border-radius:50%;background:var(--verde,#C04C36);color:#fff;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;flex-shrink:0;transition:all .2s;padding:0}
-.fvp-copy:hover{background:var(--verde-dark,#572932);transform:scale(1.06)}
-.fvp-copy svg{width:15px;height:15px;pointer-events:none}
-.fvp-code-note{font-size:max(11px,var(--minimo,0px));color:var(--tinta-soft,#6B5F5A);margin:8px 0 0;font-weight:var(--fino,200);font-family:'Jost',sans-serif}
-.fvp-empty{font-size:13px;color:var(--tinta-soft,#6B5F5A);font-weight:var(--fino,200);line-height:1.65}
-.fvp-order{padding:12px 0;border-bottom:1px solid var(--linea,#E8DDD0)}
-.fvp-order:last-child{border-bottom:none}
-.fvp-order-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
-.fvp-oref{font-size:max(11px,var(--minimo,0px));font-weight:700;letter-spacing:calc(.08em*var(--aire,1));color:var(--verde,#C04C36);font-family:'Jost',sans-serif}
-.fvp-ostate{font-size:max(9px,var(--minimo,0px));padding:3px 9px;border-radius:2px;font-weight:700;letter-spacing:calc(.07em*var(--aire,1));text-transform:uppercase}
-.fvp-s-ap{background:rgba(34,197,94,.12);color:#15803d}
-.fvp-s-wa{background:rgba(37,211,102,.12);color:#166534}
-.fvp-s-pe{background:rgba(245,158,11,.12);color:#92400e}
-.fvp-odate{font-size:max(11px,var(--minimo,0px));color:var(--tinta-soft,#6B5F5A);font-weight:var(--fino,200);margin-bottom:4px}
-.fvp-oitems{font-size:max(12px,var(--minimo,0px));color:var(--tinta,#3F4443);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fvp-ototal{font-size:13px;font-weight:700;color:var(--verde-dark,#572932);margin-top:5px}
-.fvp-logout-sec{padding:20px 24px 28px}
-.fvp-logout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:2px;border:1.5px solid var(--linea,#E8DDD0);color:var(--tinta-soft,#6B5F5A);font-size:max(11px,var(--minimo,0px));letter-spacing:calc(.14em*var(--aire,1));text-transform:uppercase;font-weight:400;cursor:pointer;transition:all .2s;background:transparent;font-family:'Jost',sans-serif}
-.fvp-logout:hover{border-color:var(--verde,#C04C36);color:var(--verde,#C04C36);background:rgba(192,76,54,.04)}
-.fvp-logout svg{width:15px;height:15px}
-.fvp-nologin{text-align:center;padding:48px 24px 36px}
-.fvp-nl-icon{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--crema-2,#F5E8D8),var(--crema-rosa,#F3CFB3));display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--cobre,#C66E4E)}
-.fvp-nl-icon svg{width:38px;height:38px}
-.fvp-nologin h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic;font-size:22px;margin:0 0 12px;color:var(--verde-dark,#572932)}
-.fvp-nologin p{font-size:13px;color:var(--tinta-soft,#6B5F5A);line-height:1.65;margin:0 0 22px;font-weight:var(--fino,200)}
-.fvp-nl-cta{display:inline-block;padding:13px 30px;border-radius:2px;background:var(--verde,#C04C36);color:#fff;font-size:max(11px,var(--minimo,0px));letter-spacing:calc(.16em*var(--aire,1));text-transform:uppercase;font-weight:700;text-decoration:none;transition:all .2s;font-family:'Jost',sans-serif;border:none;cursor:pointer}
-.fvp-nl-cta:hover{background:var(--verde-dark,#572932)}
-.fvp-nl-note{font-size:max(11px,var(--minimo,0px));color:var(--tinta-soft,#6B5F5A);margin-top:18px;font-weight:var(--fino,200)}
+#fvPBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#fvPBody::-webkit-scrollbar{display:none}
+#fvPDrawer{font-family:'Jost',sans-serif;color:var(--tinta)}
+.fvp-top{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding:72px 24px 24px;background:var(--verde-dark);color:var(--crema);overflow:hidden}
+.fvp-top>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fvp-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,33,27,.12) 0%,rgba(43,33,27,.62) 48%,rgba(43,33,27,.96) 100%)}
+.fvp-top>div{position:relative;z-index:1}
+.fvp-eti{font-size:var(--t-xs);letter-spacing:var(--track-ui);text-transform:uppercase;font-weight:500}
+.fvp-top .fvp-eti{color:var(--crema-rosa)}
+.fvp-name{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1.08;margin:6px 0 8px;overflow-wrap:anywhere}
+.fvp-email,.fvp-since{font-size:var(--t-sm);line-height:1.5;color:var(--crema-2);overflow-wrap:anywhere}
+.fvp-sec{padding:26px 24px;border-bottom:1px solid var(--linea)}
+.fvp-sec-t{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;line-height:1.1;margin:0 0 14px;color:var(--verde-dark)}
+.fvp-pct{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;line-height:1.15;color:var(--verde-dark);margin:0 0 14px}
+.fvp-pct b{font-weight:600;font-size:46px;line-height:1;color:var(--verde)}
+.fvp-code{padding:14px 16px;border:1px solid var(--linea);border-radius:var(--radius-sm);background:#fff;font-weight:600;font-size:18px;letter-spacing:.04em;color:var(--verde-dark);text-align:center;user-select:all}
+.fvp-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:12px 20px;border-radius:var(--radius-sm);border:1px solid var(--verde);background:var(--verde);color:#fff;font-family:'Jost',sans-serif;font-size:var(--t-sm);font-weight:500;letter-spacing:var(--track-ui);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.fvp-btn:hover{background:var(--verde-dark);border-color:var(--verde-dark)}
+.fvp-code+.fvp-btn{margin-top:10px}
+.fvp-btn-2{background:transparent;color:var(--verde-dark);border-color:var(--verde-dark)}
+.fvp-btn-2:hover{color:#fff}
+.fvp-nota{font-size:var(--t-sm);line-height:1.55;color:var(--tinta-soft);margin:12px 0 0}
+.fvp-nota:first-of-type{margin-top:0}
+.fvp-code~.fvp-nota{margin-top:12px}
+.fvp-order{padding:16px 0;border-top:1px solid var(--linea)}
+.fvp-order:last-child{padding-bottom:0}
+.fvp-ofila{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.fvp-oitems{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:21px;line-height:1.2;color:var(--verde-dark)}
+.fvp-ototal{font-size:var(--t-md);font-weight:500;color:var(--verde-dark);white-space:nowrap}
+.fvp-odet{font-size:var(--t-sm);line-height:1.5;color:var(--tinta-soft);margin-top:4px;overflow-wrap:anywhere}
+.fvp-odet b{font-weight:500;color:var(--verde)}
+.fvp-pie{padding:24px 24px calc(28px + env(safe-area-inset-bottom,0px))}
 /* Nav button — todas las páginas */
 #navProfile{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--linea,#E8DDD0);background:var(--crema,#FAF4ED);cursor:pointer;transition:all .25s;padding:0;flex-shrink:0;color:var(--tinta-soft,#6B5F5A)}
 #navProfile:hover{border-color:var(--cobre,#C66E4E);background:var(--crema-2,#F5E8D8)}
@@ -92,8 +78,8 @@ function injectPanel(){
   d.id='fvPerfilPanel';
   d.innerHTML=
     `<div id="fvPOverlay"></div>`+
-    `<div id="fvPDrawer">`+
-      `<div id="fvPHead"><span>Mi Perfil</span><button id="fvPClose" aria-label="Cerrar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>`+
+    `<div id="fvPDrawer" role="dialog" aria-label="Mi perfil">`+
+      `<button id="fvPClose" aria-label="Cerrar perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`+
       `<div id="fvPBody"></div>`+
     `</div>`;
   document.body.appendChild(d);
@@ -119,60 +105,50 @@ function close(){
 }
 
 // ── Build HTML: logged in ────────────────────────────────────
+const FOTO='<img src="img/lampara-triada/hero-720.webp" alt="" decoding="async">';
+function buildCodigo(p){
+  const t='<h3 class="fvp-sec-t">Tu código de descuento</h3>',c=p.codigoDescuento||'';
+  if(p.verificado&&p.usado)return t+'<p class="fvp-nota">Ya lo usaste en una compra. Gracias por tener una pieza hecha en el taller.</p>';
+  // Solo se muestra lo que confirmó el servidor. Una cuenta guardada antes se vuelve a abrir para traer lo real.
+  if(!p.verificado||!c)return t+'<p class="fvp-nota" style="margin-bottom:16px">Entra de nuevo para ver tu código y tus pedidos.</p>'+(document.getElementById('clubOverlay')||window.fvCirculo?'<button type="button" class="fvp-btn" id="fvPOpenClub">Entrar a mi cuenta</button>':'<a href="/index.html" class="fvp-btn">Ir al inicio</a>');
+  const pct=p.pct||Number((/^FV(10|15|20)-/.exec(c)||[])[1])||10;
+  return `<p class="fvp-pct"><b>${pct}&#8239;%</b> de descuento</p>
+    <div class="fvp-code" id="fvPCode">${esc(c)}</div>
+    <button type="button" class="fvp-btn" id="fvPCopy">Copiar código</button>
+    <p class="fvp-nota">${pct===10?'Para una sola compra. Se suma al 4&#8239;% por pagar con transferencia.':'Sirve para una sola compra y no se suma a otros descuentos.'}</p>`;
+}
 function buildIn(p){
-  const in2=ini(p.nombre,p.email), bg=aBg(p.email);
-  const ava=p.avatar
-    ?`<img src="${esc(p.avatar)}" alt="${esc(p.nombre||'')}">`
-    :`<div class="fvp-ava-i" style="background:${bg}">${esc(in2)}</div>`;
-  const gb=p.metodoLogin==='google'
-    ?`<span class="fvp-gbadge"><svg width="13" height="13" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6 8-11.3 8a12 12 0 1 1 0-24c3 0 5.8 1.1 8 3l5.7-5.7C33.6 5.7 29 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15 18.9 12 24 12c3 0 5.8 1.1 8 3l5.7-5.7C33.6 5.7 29 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5 0 9.5-1.9 13-5l-6-5c-2 1.4-4.4 2-7 2-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.5 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4 5.7l6.1 5C42.1 35.9 44 30.4 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>`
-    :'';
-  const hist=getHist().slice().reverse().slice(0,5);
-  const estados={'APROBADO':'fvp-s-ap','APPROVED':'fvp-s-ap','WHATSAPP':'fvp-s-wa','PENDIENTE':'fvp-s-pe','PENDING':'fvp-s-pe'};
+  // Los pedidos de la cuenta mandan; los de este navegador solo completan los que aún no llegan allá.
+  const propios=Array.isArray(p.pedidos)?p.pedidos:[];
+  const hist=propios.concat(getHist().slice().reverse().filter(o=>!propios.some(x=>x.ref===o.ref))).slice(0,5);
+  const pagado=e=>e==='APROBADO'||e==='APPROVED';
   const ordersHTML=hist.length===0
-    ?`<p class="fvp-empty">Aún no tienes pedidos. <a href="index.html#catalogo" style="color:var(--cobre-dark,#8A391B);text-decoration:underline">Explorar piezas</a></p>`
-    :hist.map(o=>`<div class="fvp-order"><div class="fvp-order-top"><span class="fvp-oref">${esc(o.ref)}</span><span class="fvp-ostate ${estados[o.estado]||'fvp-s-pe'}">${esc(o.estado)}</span></div><div class="fvp-odate">${esc(fmtD(o.fecha))}</div><div class="fvp-oitems">${(o.items||[]).map(i=>`${esc(i.qty)}× ${esc(i.name)}`).join(', ')}</div><div class="fvp-ototal">${esc(fmt(o.total))}</div></div>`).join('');
+    ?`<p class="fvp-nota" style="margin-bottom:16px">Aún no tienes pedidos.</p><a href="index.html#catalogo" class="fvp-btn fvp-btn-2" id="fvPVer">Ver las piezas</a>`
+    :hist.map(o=>`<div class="fvp-order"><div class="fvp-ofila"><span class="fvp-oitems">${(o.items||[]).map(i=>esc(i.name)+(i.qty>1?' × '+esc(i.qty):'')).join(', ')}</span><span class="fvp-ototal">${esc(fmt(o.total))}</span></div><div class="fvp-odet"><b>${propios.includes(o)?esc(o.estado):pagado(o.estado)?'Pago aprobado':'Por confirmar'}</b> · ${esc(fmtD(o.fecha))}</div><div class="fvp-odet">Pedido ${esc(o.ref)}</div></div>`).join('');
   return `
-  <div class="fvp-user">
-    <div class="fvp-ava">${ava}${gb}</div>
-    <div class="fvp-info">
-      <div class="fvp-name">${esc(p.nombre||'Coleccionista')}</div>
-      <div class="fvp-email">${esc(p.email)}</div>
-      <div class="fvp-since">Miembro desde ${esc(fmtD(p.fechaRegistro))}</div>
-      <div class="fvp-badge">✦ Círculo Felipe Vergel</div>
-    </div>
-  </div>
-  <div class="fvp-sec">
-    <div class="fvp-sec-t">Código de descuento</div>
-    <div class="fvp-code-row">
-      <div class="fvp-code" id="fvPCode">${esc(p.codigoDescuento||'—')}</div>
-      <button class="fvp-copy" id="fvPCopy" title="Copiar código"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-    </div>
-    <p class="fvp-code-note">${/^FV20-/.test(p.codigoDescuento||'')?'20&#8239;% sobre el precio de lista · un solo uso · no se suma a otros descuentos':/^FV10-/.test(p.codigoDescuento||'')?'10&#8239;% sobre el precio de lista · un solo uso · no se suma a otros descuentos':'15% OFF en tu primera compra · solo válido una vez'}</p>
-  </div>
-  <div class="fvp-sec">
-    <div class="fvp-sec-t">Mis pedidos</div>
-    ${ordersHTML}
-  </div>
-  <div class="fvp-logout-sec">
-    <button class="fvp-logout" id="fvPLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar sesión</button>
-  </div>`;
+  <div class="fvp-top">${FOTO}<div>
+    <div class="fvp-eti">Círculo Felipe Vergel</div>
+    <h2 class="fvp-name">${esc(p.nombre||'Coleccionista')}</h2>
+    <div class="fvp-email">${esc(p.email)}</div>
+    ${p.desde?`<div class="fvp-since">Miembro desde ${esc(fmtD(p.desde))}</div>`:''}
+  </div></div>
+  <div class="fvp-sec">${buildCodigo(p)}</div>
+  <div class="fvp-sec"><h3 class="fvp-sec-t">Mis pedidos</h3>${ordersHTML}</div>
+  <div class="fvp-pie"><button type="button" class="fvp-btn fvp-btn-2" id="fvPLogout">Cerrar sesión</button></div>`;
 }
 
 // ── Build HTML: not logged in ────────────────────────────────
 function buildOut(){
   const isIndex=!!document.getElementById('clubOverlay');
   return `
-  <div class="fvp-nologin">
-    <div class="fvp-nl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-    <h4>Únete al Círculo</h4>
-    <p class="bf-solo">Black Friday: toda la tienda tiene 15&#8239;%. Únete con tu nombre y correo y recibe <strong>20&#8239;% de descuento</strong> para una compra (no se acumulan).</p>
-    <p class="bf-no">Únete para tener acceso anticipado a nuevas colecciones, lanzamientos y eventos, y seguimiento de tus pedidos.</p>
-    ${isIndex
-      ?`<button class="fvp-nl-cta" id="fvPOpenClub">Unirme al Círculo</button>`
-      :`<a href="index.html" class="fvp-nl-cta">Ir al inicio</a>`
-    }
-    <p class="fvp-nl-note">¿Ya eres miembro? Tu código llegó a tu correo al registrarte.</p>
+  <div class="fvp-top">${FOTO}<div><div class="fvp-eti">Círculo Felipe Vergel</div><h2 class="fvp-name">Únete al Círculo</h2></div></div>
+  <div class="fvp-sec">
+    <p class="fvp-nota bf-solo">Black Friday: toda la tienda tiene 15&#8239;%. Únete con tu nombre y correo y recibe <strong>20&#8239;% de descuento</strong> para una compra (no se acumulan).</p>
+    <p class="fvp-nota bf-no">Recibe 10&#8239;% en tu primera compra y entérate antes que nadie de las piezas nuevas.</p>
+    <p style="margin:18px 0 0">${isIndex||window.fvCirculo
+      ?`<button type="button" class="fvp-btn" id="fvPOpenClub">Unirme al Círculo</button>`
+      :`<a href="index.html" class="fvp-btn">Ir al inicio</a>`}</p>
+    <p class="fvp-nota">¿Ya eres miembro? Tu código está en el correo que te enviamos al unirte.</p>
   </div>`;
 }
 
@@ -181,17 +157,13 @@ function wireIn(){
   const cb=document.getElementById('fvPCopy');
   if(cb) cb.addEventListener('click',function(){
     const code=document.getElementById('fvPCode').textContent;
-    if(!code||code==='—')return;
-    if(navigator.clipboard){
-      navigator.clipboard.writeText(code).then(()=>{
-        cb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><polyline points="20 6 9 17 4 12"/></svg>';
-        setTimeout(()=>{cb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'},2200);
-      }).catch(()=>{});
-    }else{
-      // Fallback para móvil sin navigator.clipboard
-      const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);
-    }
+    const listo=()=>{cb.textContent='Copiado';setTimeout(()=>{cb.textContent='Copiar código'},2200)};
+    const aMano=()=>{const ta=document.createElement('textarea');ta.value=code;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(ok)listo()};
+    if(navigator.clipboard)navigator.clipboard.writeText(code).then(listo,aMano);else aMano();
   });
+  const vr=document.getElementById('fvPVer');
+  if(vr) vr.addEventListener('click',close);
+  wireOut();
   const lb=document.getElementById('fvPLogout');
   if(lb) lb.addEventListener('click',()=>{
     if(confirm('¿Cerrar sesión? Tu historial de pedidos se conservará en este dispositivo.')){
@@ -208,6 +180,7 @@ function wireOut(){
     close();
     const co=document.getElementById('clubOverlay');
     if(co){try{sessionStorage.removeItem('fv_club_seen')}catch(e){}; setTimeout(()=>co.classList.add('show'),250);}
+    else if(window.fvCirculo&&window.fvCirculo.abrir)setTimeout(()=>window.fvCirculo.abrir(),250);
   });
 }
 
@@ -250,12 +223,18 @@ window.FVPerfil={
   save(data){
     const ex=get();
     const m=Object.assign({},ex||{},data);
-    if(!m.fechaRegistro)m.fechaRegistro=new Date().toISOString();
     if(m.email)m.email=m.email.toLowerCase().trim();
+    // Otro correo = otra cuenta: no hereda código, fecha ni pedidos del anterior.
+    if(ex&&ex.email&&m.email!==ex.email)return set(Object.assign({},data,{email:m.email})),renderBtn(get());
     if(m.email&&!m.codigoDescuento){
       try{const c=localStorage.getItem('fv_club_codigo_'+m.email);if(c)m.codigoDescuento=c;}catch(e){}
     }
     set(m);renderBtn(m);
+  },
+  // Respuesta del servidor al entrar con Google: es la información real de la cuenta.
+  desdeServidor(j){
+    set({nombre:j.nombre||'',email:String(j.email||'').toLowerCase(),avatar:j.avatar||'',metodoLogin:'google',codigoDescuento:j.codigo||'',pct:j.pct||0,usado:!!j.usado,desde:j.desde||'',pedidos:j.pedidos||null,verificado:true});
+    renderBtn(get());
   },
   get,
   addOrder(order){

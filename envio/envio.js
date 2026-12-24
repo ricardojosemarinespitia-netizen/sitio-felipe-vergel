@@ -1,4 +1,5 @@
 /* El cliente llena sus datos de entrega. Enlace: /envio/#<id>.<firma>  (servidor: datos-envio)
+   El botón «Editar mis datos» del correo agrega .<clave>: con ella el formulario abre lleno.
    Escrito sin sintaxis reciente para que abra en el navegador de Instagram de celulares viejos.
    Nada se guarda en el celular. */
 (function () {
@@ -6,9 +7,9 @@
   var REMOTO = "https://exquisite-pasca-848b8b.netlify.app";
   var URL_FN = (/^(www\.)?felipevergel\.com$/.test(location.hostname) ? REMOTO : "") + "/.netlify/functions/datos-envio";
   var $ = function (id) { return document.getElementById(id); };
-  var partes = /^#([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/i.exec(location.hash);
+  var partes = /^#([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})(?:\.([A-Za-z0-9_-]{43}))?$/i.exec(location.hash);
   var CAMPOS = ["nombre", "celular", "correo", "departamento", "municipio", "direccion"];
-  var ocupado = false;
+  var ocupado = false, GUARDAR = "Enviar mis datos";
 
   function mostrar(id) {
     ["cargando", "aviso", "forma"].forEach(function (x) { $(x).hidden = x !== id; });
@@ -45,7 +46,9 @@
   function abrir() {
     if (!partes) return cerrado({ estado: 404 });
     mostrar("cargando");
-    pedir({ accion: "consultar" }, function (r) {
+    var consulta = { accion: "consultar" };
+    if (partes[3]) consulta.clave = partes[3];
+    pedir(consulta, function (r) {
       if (cerrado(r)) return;
       if (r.estado !== 200) return aviso("No pudimos abrir tu pedido", (r.estado && r.mensaje) || "Revisa tu conexión y vuelve a intentar.", "Intentar de nuevo", abrir, true);
       $("titulo").textContent = (r.nombre ? r.nombre + ", ¿a" : "¿A") + " dónde enviamos tu pedido?";
@@ -55,7 +58,8 @@
         li.textContent = (p.cantidad > 1 ? p.cantidad + " × " : "") + p.nombre + (p.color ? ", " + p.color : "");
         lista.appendChild(li);
       });
-      if (r.completo) aviso("Ya tenemos tus datos", "No tienes que hacer nada más. Si algo cambió, los puedes llenar otra vez.", "Cambiar mis datos", function () { mostrar("forma"); $("titulo").focus(); });
+      if (r.datos) { llenar(r.datos); mostrar("forma"); }
+      else if (r.completo) aviso("Ya tenemos tus datos", "No tienes que hacer nada más. Si algo cambió, los puedes llenar otra vez.", "Cambiar mis datos", function () { mostrar("forma"); $("titulo").focus(); });
       else mostrar("forma");
     });
   }
@@ -72,6 +76,16 @@
     if (l.length === 1) m.value = l[0];
   }
   $("departamento").addEventListener("change", function () { municipios(); marcar("municipio", ""); });
+
+  function llenar(d) {
+    ["nombre", "celular", "correo", "direccion"].forEach(function (c) { $(c).value = d[c] || ""; });
+    var p = String(d.ciudad || "").split(", "), bog = /^bogot/i.test(p[0]);
+    var dep = Object.keys(LUGARES).filter(function (x) { return bog ? /^bogot/i.test(x) : x === p.slice(1).join(", "); })[0] || "";
+    $("departamento").value = dep; municipios();
+    if (!bog && dep) $("municipio").value = p[0];
+    $("titulo").textContent = "Revisa y corrige tus datos";
+    $("enviar").textContent = GUARDAR = "Guardar los cambios";
+  }
 
   function marcar(id, mensaje) {
     $(id + "E").textContent = mensaje; $(id + "E").hidden = !mensaje;
@@ -102,8 +116,8 @@
     ocupado = true; $("enviar").setAttribute("aria-busy", "true"); $("enviar").textContent = "Enviando…";
     var ciudad = /^bogot/i.test(v.departamento) ? "Bogotá, D.C." : v.municipio + ", " + v.departamento;
     pedir({ accion: "enviar", nombre: v.nombre, celular: v.celular, correo: v.correo, direccion: v.direccion, ciudad: ciudad }, function (r) {
-      ocupado = false; $("enviar").removeAttribute("aria-busy"); $("enviar").textContent = "Enviar mis datos";
-      if (r.estado === 200) { $("forma").reset(); municipios(); return aviso("Listo, recibimos tus datos", "Gracias. Ya sabemos a dónde enviar tu pedido y puedes cerrar esta página."); }
+      ocupado = false; $("enviar").removeAttribute("aria-busy"); $("enviar").textContent = GUARDAR;
+      if (r.estado === 200) { $("forma").reset(); municipios(); return aviso("Listo, recibimos tus datos", r.correo ? "Te enviamos la confirmación a " + v.correo + ". Si algo quedó mal, desde ese correo lo puedes editar." : "Gracias. Ya sabemos a dónde enviar tu pedido y puedes cerrar esta página."); }
       if (cerrado(r)) return;
       general.textContent = (r.estado && r.mensaje) || "No se enviaron. Revisa tu conexión y vuelve a intentar: lo que escribiste sigue aquí.";
       general.hidden = false; general.scrollIntoView({ block: "center" });

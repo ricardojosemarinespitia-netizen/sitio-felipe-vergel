@@ -74,7 +74,7 @@ window.fvImg=(function(){
      entero en la fuente del sistema. Ademas pedia Lora, que no se usa en
      ningun font-family del sitio, y repetia display=swap tres veces. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<script src="perfil.js?v=20261128vip" defer></script>
+<script src="perfil.js?v=20261224a" defer></script>
 <link rel="stylesheet" href="tokens.css?v=6">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
@@ -635,7 +635,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 </a>
 
 <script src="colombia.js"></script>
-<script src="products.js?v=20261224f"></script>
+<script src="products.js?v=20261224g"></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -896,7 +896,10 @@ try{
       window._fillMunicipios(saved.city||"");
     }
     if(saved.news)$("#news").checked=true;
+    if(saved.waNotif===false)$("#waNotif").checked=false;
     if(saved.deliveryMethod==="bucaramanga")selectDelivery("bucaramanga");
+    // El código vuelve con los datos, y se verifica otra vez.
+    if(saved.discountCode){$("#discountCode").value=saved.discountCode;aplicarCodigo()}
   }
 }catch(e){}
 
@@ -913,9 +916,11 @@ $("#optDomicilio").onclick=()=>selectDelivery("domicilio");
 $("#optBucaramanga").onclick=()=>selectDelivery("bucaramanga");
 
 // VALIDATION
-function validate(){
+// solo: al salir de un campo se revisa ese y no los demás. Si aparecieran todos los avisos, el botón se correría y el toque se perdería.
+function validate(solo){
   let valid=true;
   const showErr=(id,ok)=>{
+    if(solo&&id!==solo)return;
     const input=$("#"+id);
     const err=$("#err-"+id);
     if(!ok){
@@ -928,7 +933,7 @@ function validate(){
     }
   };
   const email=$("#email").value.trim();
-  showErr("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+  showErr("email",/^[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(email));
   const phone=$("#phone").value.trim().replace(/\D/g,"");
   showErr("phone",phone.length>=10);
   showErr("firstName",$("#firstName").value.trim().length>=2);
@@ -936,16 +941,30 @@ function validate(){
   showErr("docId",$("#docId").value.trim().length>=4);
   // Ambos métodos requieren dirección (los dos son envío)
   showErr("address",$("#address").value.trim().length>=5);
-  showErr("city",$("#city").value.trim().length>=2);
+  // El envío gratis es solo para la zona metropolitana (el servidor revisa lo mismo).
+  const ciudad=$("#city").value.trim(),enZona=/^(bucaramanga|floridablanca|(san juan de )?giron|piedecuesta)$/.test(ciudad.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
+  $("#err-city").textContent=ciudad.length<2?"La ciudad es requerida":"El envío gratis es solo para Bucaramanga, Floridablanca, Girón y Piedecuesta. Para otra ciudad elige envío a domicilio.";
+  showErr("city",ciudad.length>=2&&(deliveryMethod!=="bucaramanga"||enZona));
   return valid;
 }
+
+// Borrador mientras se escribe: si la persona vuelve atrás o recarga, no empieza de cero.
+let _borrador=0;
+$("#ciForm").addEventListener("input",()=>{clearTimeout(_borrador);_borrador=setTimeout(()=>{
+  try{
+    const d=JSON.parse(localStorage.getItem("fv_customer_info")||"{}")||{};
+    ["email","phone","firstName","lastName","docId","address","addressDetail","city","department","zipCode","notes"].forEach(k=>{const el=$("#"+k);if(el)d[k]=el.value.trim()});
+    d.waNotif=$("#waNotif").checked;d.deliveryMethod=deliveryMethod;d.borrador=true;
+    localStorage.setItem("fv_customer_info",JSON.stringify(d));
+  }catch(e){}
+},400)});
 
 // REAL-TIME VALIDATION
 ["email","phone","firstName","lastName","docId","address","city"].forEach(id=>{
   const el=$("#"+id);
   if(!el)return;
   el.addEventListener("blur",()=>{
-    if(el.value.trim())validate();
+    if(el.value.trim())validate(id);
   });
   el.addEventListener("input",()=>{
     if(el.classList.contains("error"))el.classList.remove("error");
@@ -963,7 +982,9 @@ $("#ciForm").addEventListener("submit",e=>{
   }
   if(!validate()){
     showAlert("Por favor completa todos los campos obligatorios correctamente.");
-    window.scrollTo({top:0,behavior:"smooth"});
+    // Al primer campo por corregir: en el celular el aviso de arriba no se alcanza a ver.
+    const mal=$("#ciForm .error");
+    if(mal){mal.scrollIntoView({block:"center",behavior:"smooth"});mal.focus({preventScroll:true})}
     return;
   }
   const R=resumenActual();
@@ -1091,7 +1112,7 @@ window.fvUsarCodigo=c=>{
 };
 window.fvAlCargarCirculo=()=>{if(cart.length&&!activeDiscount.code)fvCirculo.pendiente()};
 </script>
-<script src="/circulo.js?v=1" defer></script>
+<script src="/circulo.js?v=2" defer></script>
 <script src="/pago-movil.js?v=20261224u" defer></script>
 <script src="/origen.js?v=2" defer></script>
 </body>

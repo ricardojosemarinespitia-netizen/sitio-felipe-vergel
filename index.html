@@ -166,7 +166,7 @@ window.fvImg=(function(){
 <!-- Google Sign-In (para login del Club, opcional) -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <!-- Perfiles de usuario -->
-<script src="perfil.js?v=20261128vip" defer></script>
+<script src="perfil.js?v=20261224a" defer></script>
 <!-- Sistema de diseno: paleta, escala tipografica, espacio, radios, foco.
      Una sola fuente de verdad para los 4 HTML (antes: 4 :root divergentes). -->
 <link rel="stylesheet" href="tokens.css?v=6">
@@ -1801,7 +1801,7 @@ p.hc-title{margin-bottom:0}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y4o20z3ffx");
 </script>
-<script src="/compra.js" defer></script>
+<script src="/compra.js?v=2" defer></script>
 </head>
 <body>
 
@@ -2378,7 +2378,7 @@ p.hc-title{margin-bottom:0}
   <button class="btn-admin" id="btnExitAdmin">Salir</button>
 </div>
 
-<script src="products.js?v=20261224f"></script>
+<script src="products.js?v=20261224g"></script>
 <script>
 const WOMPI_KEY="pub_prod_Nic5INHYDJiWHxDscG9g8OcPYElRjPYi";
 const WA_NUMBER="573116214726";
@@ -2430,15 +2430,25 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
       body:JSON.stringify({accion:"solicitar",origen:"circulo",nombre:nombre||"",email,metodo:metodo==="google"?"google":"email",web:""})
     });
     let j=null;try{j=await r.json()}catch(e){}
-    if(!r.ok||!j||!j.ok||!j.codigo){const err=new Error((j&&j.error)||("HTTP "+r.status));err.guardado=!!(j&&j.guardado);throw err}
+    if(!r.ok||!j||!j.ok||!(j.codigo||j.ya)){const err=new Error((j&&j.error)||("HTTP "+r.status));err.guardado=!!(j&&j.guardado);throw err}
     return j; // {codigo, correo:true|false}
   }
   // Muestra el resultado en la pantalla de bienvenida.
   function clubMostrarCodigo(res){
     const box=document.getElementById("clubCodeBox"),lbl=document.getElementById("clubCodeLabel"),nota=document.getElementById("clubDoneNota");
+    const tit=document.querySelector("#clubDone .club-h"),intro=document.getElementById("clubDoneIntro");
+    if(res&&res.ya){
+      // Ya estaba en el Círculo: el código no se muestra (solo se sabe el correo, no quién lo escribió); va a su bandeja.
+      box.style.display="none";lbl.style.display="none";
+      tit.textContent="Ya eres parte del Círculo";
+      intro.textContent=res.usado?"Tu código ya lo usaste en una compra. Gracias por tener una pieza hecha en el taller.":res.correo?"Te enviamos tu código otra vez al correo.":"Tu código está en el correo que te enviamos cuando te uniste.";
+      nota.textContent=res.usado?"Te seguimos avisando primero cuando haya piezas nuevas.":"Búscalo como «Felipe Vergel». Si no lo ves, mira en correo no deseado.";
+      return;
+    }
+    tit.textContent="¡Bienvenido al Círculo!";
     if(res&&res.codigo){
       // 10 % (FV10, lo normal en el Círculo) o 20 % (quien ya tenía su FV20 de /vip)
-      const pct=(res.pct===20||/^FV20-/.test(res.codigo))?20:10;
+      const pct=res.pct===20||res.pct===15?res.pct:10;
       const di=document.getElementById("clubDoneIntro");
       if(di)di.innerHTML=pct===20
         ? '<span class="bf-solo">El 15&#8239;% de Black Friday ya está en toda la tienda. Con tu código personal tienes 20&#8239;% en lugar del 15&#8239;%, en una compra.</span><span class="bf-no">Este es tu código personal: 20&#8239;% de descuento en una compra, en cualquier pieza.</span>'
@@ -2458,28 +2468,20 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
     }
   }
 
-  // ¿El correo ya está en el Círculo (cualquier dispositivo)? Lo responde el
-  // servidor desde la base (Supabase): solo sí/no, nunca el código. Si no se
-  // puede consultar en 6 s, se sigue como si no estuviera (el servidor no
-  // duplica: devuelve el mismo código del correo).
-  async function yaRegistradoRemoto(email){
-    const ctl=("AbortController" in window)?new AbortController():null;
-    const to=ctl?setTimeout(()=>ctl.abort(),6000):null;
-    try{
-      const r=await fetch(VIP_API,{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({accion:"registrado",email:String(email).toLowerCase().trim()}),signal:ctl?ctl.signal:undefined});
-      const j=await r.json().catch(()=>null);
-      return !!(r.ok&&j&&j.registrado===true);
-    }catch(e){return false}
-    finally{if(to)clearTimeout(to)}
+  // Entrar con Google: el servidor le pregunta a Google de quién es la cuenta y
+  // devuelve la información real de la persona (código, pedidos, desde cuándo).
+  async function clubEntrarGoogle(token){
+    const r=await fetch(VIP_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accion:"entrar",token})});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||!j.ok){const err=new Error((j&&j.error)||("HTTP "+r.status));err.guardado=!!(j&&j.guardado);throw err}
+    return j;
   }
-  // Marca el correo como registrado también en este navegador
-  function marcarLocal(email,CODE){
+  // Recuerda en este navegador que este correo ya está en el Círculo.
+  function recordar(email,codigo){
     try{
-      const e=String(email).toLowerCase().trim();
-      const lst=getRegistrados();
-      if(!lst.includes(e)){lst.push(e);localStorage.setItem("fv_club_registrados",JSON.stringify(lst));}
-      localStorage.setItem("fv_club_codigo_"+e,CODE);
+      const e=String(email).toLowerCase().trim(),lst=getRegistrados();
+      if(!lst.includes(e)){lst.push(e);localStorage.setItem("fv_club_registrados",JSON.stringify(lst))}
+      if(codigo)localStorage.setItem("fv_club_codigo_"+e,codigo);
     }catch(err){}
   }
 
@@ -2490,36 +2492,8 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
   // / Google Forms. Ahora lo guarda el servidor en Supabase dentro de
   // clubPedirCodigo: el navegador ya no escribe en ninguna hoja.)
 
-  // Genera un código único determinista a partir del email
-  function generarCodigo(){
-    const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let c="";for(let i=0;i<7;i++)c+=chars[Math.floor(Math.random()*chars.length)];
-    return "FV15-"+c;
-  }
-  // Genera código de descuento basado en hash del email (determinístico, igual que en servidor)
-  function fnv1a7(str) {
-    let h = 0x811c9dc5;
-    for (let i = 0; i < str.length; i++) {
-      h = (Math.imul(h ^ str.charCodeAt(i), 0x01000193)) >>> 0;
-    }
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let out = "";
-    for (let j = 0; j < 7; j++) {
-      out += chars[h % chars.length];
-      h = (Math.imul(h, 16807) + 1013904223) >>> 0;
-    }
-    return out;
-  }
-  // Recupera el código guardado para este email (o genera uno nuevo basado en su hash)
-  function codigoPara(email){
-    const k="fv_codigo_"+email.toLowerCase().trim();
-    let c=localStorage.getItem(k);
-    if(!c){c="FV15-"+fnv1a7(email.toLowerCase().trim());try{localStorage.setItem(k,c)}catch(e){}}
-    return c;
-  }
   // Lista de emails ya registrados (en este dispositivo)
   const getRegistrados=()=>{try{return JSON.parse(localStorage.getItem("fv_club_registrados")||"[]")}catch(e){return[]}};
-  const yaRegistrado=email=>getRegistrados().includes(email.toLowerCase().trim());
   // Durante Black Friday quien ya estaba registrado puede pedir su 20 %: se le
   // pregunta siempre al servidor (no duplica códigos).
   const enBF=()=>typeof fvBFActivo==="function"&&fvBFActivo();
@@ -2669,39 +2643,7 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
   // ========================================================
   const GOOGLE_CLIENT_ID = "897813963659-orsrno4atrftfhfn17niedute4k32d57.apps.googleusercontent.com";
 
-  function parseJwt(t){
-    try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch(e){return null}
-  }
-  async function procesarEmail(email, nombre, avatar, metodoLogin){
-    const CODE=codigoPara(email);
-    const yaEsta=()=>{
-      if(window.FVPerfil){
-        window.FVPerfil.save({nombre:nombre||'Coleccionista',email,avatar:avatar||'',metodoLogin:metodoLogin||'email',codigoDescuento:CODE});
-        close();
-        setTimeout(()=>window.FVPerfil.open(),300);
-      }else{
-        showError("Este correo ya está en el Círculo. Tu código llegó a tu correo al registrarte.");
-      }
-    };
-    // ANTI-DUPLICADO local + nube (cualquier dispositivo)
-    if(!enBF()&&yaRegistrado(email)){ yaEsta(); return; }
-    if(!enBF()&&await yaRegistradoRemoto(email)){ marcarLocal(email,CODE); yaEsta(); return; }
-    let res=null;
-    try{ res=await clubPedirCodigo(nombre,email,metodoLogin||"google"); }catch(err){console.error("Club código:",err);res={guardado:!!err.guardado}}
-    const CODIGO=res&&res.codigo||"";
-    // Si el servidor no guardó el correo, se avisa aquí mismo y el formulario
-    // sigue a mano para volver a intentarlo.
-    if(!CODIGO&&!res.guardado){showError("No pudimos registrarte en este momento. Revisa tu conexión y vuelve a intentarlo en unos minutos.");return}
-    // Solo se recuerda como registrado si ya tiene su código: si el correo
-    // quedó en la cola de respaldo, la persona puede volver a pedirlo.
-    if(CODIGO){
-      try{
-        const lst=getRegistrados();lst.push(email.toLowerCase());
-        localStorage.setItem("fv_club_registrados",JSON.stringify(lst));
-        if(CODIGO)localStorage.setItem("fv_club_codigo_"+email.toLowerCase(),CODIGO);
-      }catch(e){}
-    }
-    if(window.FVPerfil) window.FVPerfil.save({nombre:nombre||'Coleccionista',email,avatar:avatar||'',metodoLogin:metodoLogin||'email',codigoDescuento:CODIGO||CODE});
+  function clubVerFinal(res){
     clubMostrarCodigo(res);
     document.getElementById("clubBody").style.display="none";
     document.getElementById("clubDone").style.display="block";
@@ -2748,18 +2690,14 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
             return;
           }
           try{
-            const r=await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{
-              headers:{Authorization:"Bearer "+resp.access_token}
-            });
-            const u=await r.json();
-            if(u&&u.email){
-              procesarEmail(u.email, u.given_name||u.name||"coleccionista", u.picture||'', 'google');
-            }else{
-              showError("Google no devolvió tu correo. Usa el campo de email abajo.");
-            }
+            const j=await clubEntrarGoogle(resp.access_token);
+            recordar(j.email,j.codigo);
+            if(window.FVPerfil)window.FVPerfil.desdeServidor(j);
+            if(j.nuevo&&j.codigo)clubVerFinal(j);
+            else{close();setTimeout(()=>window.FVPerfil&&window.FVPerfil.open(),300)}
           }catch(e){
-            console.error("Google userinfo:",e);
-            showError("Error obteniendo tu correo de Google. Usa el email abajo.");
+            console.error("Entrar con Google:",e);
+            showError("No pudimos abrir tu cuenta en este momento. Intenta de nuevo o usa tu correo abajo.");
           }
         },
         error_callback: (err)=>{
@@ -2809,54 +2747,19 @@ if(backTop)backTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
     const nombre=document.getElementById("clubNombre")?.value.trim()||"";
     if(!nombre){showError("Escribe tu nombre.");document.getElementById("clubNombre")?.focus();return}
 
-    const CODE=codigoPara(email);
-    const yaEsta=()=>{
-      if(window.FVPerfil){
-        window.FVPerfil.save({nombre,email,avatar:'',metodoLogin:'email',codigoDescuento:CODE});
-        close();
-        setTimeout(()=>window.FVPerfil.open(),300);
-      }else{
-        showError("Este correo ya está en el Círculo. Tu código llegó a tu correo al registrarte.");
-      }
-    };
-    // ANTI-DUPLICADO local (este navegador)
-    if(!enBF()&&yaRegistrado(email)){ yaEsta(); return; }
-
     const btn=document.getElementById("clubSubmit");
-    btn.disabled=true;btn.textContent="Verificando...";
-    // ANTI-DUPLICADO en la nube (cualquier dispositivo)
-    if(!enBF()&&await yaRegistradoRemoto(email)){
-      marcarLocal(email,CODE);
-      btn.disabled=false;btn.textContent="Unirme al Círculo";
-      yaEsta();
-      return;
-    }
-    btn.textContent="Enviando...";
+    btn.disabled=true;btn.textContent="Enviando...";
     let res=null;
-    try{
-      res=await clubPedirCodigo(nombre,emailRaw,"email");
-    }catch(err){
-      console.error("Club código:",err);
-      res={guardado:!!err.guardado};
-    }
-    const CODIGO=res&&res.codigo||"";
+    try{res=await clubPedirCodigo(nombre,email,"email")}
+    catch(err){console.error("Club código:",err);res={guardado:!!err.guardado}}
     btn.disabled=false;btn.textContent="Unirme al Círculo";
-    if(!CODIGO&&!res.guardado){showError("No pudimos registrarte en este momento. Revisa tu conexión y vuelve a intentarlo en unos minutos.");return}
-    // Recordar como registrado solo si ya tiene su código: si el correo quedó
-    // en la cola de respaldo, la persona puede volver a pedirlo.
-    if(CODIGO){
-      try{
-        const lst=getRegistrados();
-        lst.push(email);
-        localStorage.setItem("fv_club_registrados",JSON.stringify(lst));
-        if(CODIGO)localStorage.setItem("fv_club_codigo_"+email,CODIGO);
-      }catch(e){}
+    if(!res.codigo&&!res.ya&&!res.guardado){showError("No pudimos registrarte en este momento. Revisa tu conexión y vuelve a intentarlo en unos minutos.");return}
+    // Si quedó en la cola de respaldo no se recuerda: la persona puede volver a pedirlo.
+    if(res.codigo||res.ya){
+      recordar(email,res.codigo);
+      if(window.FVPerfil)window.FVPerfil.save(res.codigo?{nombre,email,avatar:"",metodoLogin:"email",codigoDescuento:res.codigo,verificado:true,pct:res.pct,usado:false,desde:new Date().toISOString()}:{nombre,email,metodoLogin:"email"});
     }
-    if(window.FVPerfil) window.FVPerfil.save({nombre,email,avatar:'',metodoLogin:'email',codigoDescuento:CODIGO||CODE});
-    // Mostrar el código personal en pantalla
-    clubMostrarCodigo(res);
-    document.getElementById("clubBody").style.display="none";
-    document.getElementById("clubDone").style.display="block";
+    clubVerFinal(res);
   };
 })();
 
@@ -3254,7 +3157,7 @@ window.addEventListener("focus",()=>{
     }
   }catch(e){}
 });
-function addToCart(p,color,qty){const k=p.id+"::"+color;const ex=cart.find(i=>i.key===k);if(ex)ex.qty+=qty;else{const pr=fvPrecio(p);cart.push({key:k,id:p.id,sku:p.sku||"",name:p.name,color,qty,price:pr.final,precioLista:pr.lista,img:p.images[0]})}saveCart();renderCart();try{var v=fvPrecio(p).final*qty;gtag('event','conversion',{send_to:'AW-18585551346/LzwZCMfsjc0dEPKDpJ5F',value:v,currency:'COP'});gtag('event','add_to_cart',{currency:'COP',value:v,items:[{item_id:p.sku||p.id,item_name:p.name,price:fvPrecio(p).final,quantity:qty}]})}catch(e){}}
+function addToCart(p,color,qty){const k=p.id+"::"+color;const ex=cart.find(i=>i.key===k);if(ex)ex.qty+=qty;else{const pr=fvPrecio(p);cart.push({key:k,id:p.id,sku:p.sku||"",name:p.name,color,qty,price:pr.final,precioLista:pr.lista,img:fvFotoColor(p,color)})}saveCart();renderCart();try{var v=fvPrecio(p).final*qty;gtag('event','conversion',{send_to:'AW-18585551346/LzwZCMfsjc0dEPKDpJ5F',value:v,currency:'COP'});gtag('event','add_to_cart',{currency:'COP',value:v,items:[{item_id:p.sku||p.id,item_name:p.name,price:fvPrecio(p).final,quantity:qty}]})}catch(e){}}
 function renderCart(){
   const items=$("#cartItems");
   if(!cart.length){items.innerHTML=`<div class="cart-empty">Tu carrito está vacío.<br><br><small>Explora las piezas de autor.</small></div>`}

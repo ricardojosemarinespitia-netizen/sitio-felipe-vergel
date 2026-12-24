@@ -1,6 +1,7 @@
 import { h, icono, foto, boton, opciones, campo, interruptor, hoja, decir, cerrarHojas, cargando, vacio, fallo, pesos, hoy, aFecha, fechaCorta, plural, ESTADOS, CANALES, MEDIOS } from './base.js';
 import { api, catalogo } from './api.js';
-import { EN_PERSONA, abierto, enPersona, celularCo, faltantes, enLista, modoDe, grupoEnvio, camposContacto, campoNotas, pedidoFresco, accionesEnvio, panelEnvio, olvidarEnlaces } from './envio.js';
+import { abierto, enPersona, celularCo, faltantes, modoDe, grupoEnvio, camposContacto, campoNotas, pedidoFresco, panelEnvio, olvidarEnlaces } from './envio.js';
+import { hojaDespacho, puedeGuia, textoGuia } from './guia.js';
 
 const mem = { porId: new Map(), conteos: {}, ficha: null };
 export const olvidar = () => { mem.porId.clear(); mem.conteos = {}; mem.ficha = null; olvidarEnlaces(); };
@@ -8,7 +9,6 @@ export const recordar = p => { mem.porId.set(String(p.id), p); return p; };
 const FICHAS = { por_verificar: 'Por verificar', pagado: 'Por empezar', en_produccion: 'En producción', despachado: 'En camino', entregado: 'Entregados', cancelado: 'Cancelados', revisar: 'Sin clasificar' };
 const PASO = { revisar: ['', 'Elegir en qué quedó'], por_verificar: ['pagado', 'Ya llegó el pago'], pagado: ['en_produccion', 'Empezar producción'], en_produccion: ['despachado', 'Despachar'], despachado: ['entregado', 'Entregado'] };
 const ANTES = { pagado: 'por_verificar', en_produccion: 'pagado', despachado: 'en_produccion', entregado: 'despachado', cancelado: 'por_verificar' };
-const TRANSPORTADORAS = ['Servientrega', 'Interrapidísimo', 'Coordinadora', 'Envía', 'TCC', EN_PERSONA, 'Otra'];
 const HECHO = { por_verificar: 'Quedó por verificar.', pagado: 'Pago aprobado.', en_produccion: 'Ya está en producción.', despachado: 'Pedido despachado.', entregado: 'Pedido entregado.', cancelado: 'Pedido cancelado.' };
 
 // ---- Atrasos: criterio simple, el mismo que se le explica a Felipe en pantalla ----
@@ -49,11 +49,17 @@ async function cambiar(p, estado, extra = {}) {
   }
 }
 // Hace el cambio, avisa y ofrece deshacer. Devuelve true si la pantalla debe refrescarse.
+let ocupadoPaso = false;
+// Al cambiar un pedido la lista sube y el toque siguiente caería en otro: los botones de paso se apagan un momento.
+function pausarPasos() {
+  const bs = [...document.querySelectorAll('[data-paso]')];
+  bs.forEach(b => { b.disabled = true; }); setTimeout(() => bs.forEach(b => { b.disabled = false; }), 900);
+}
 async function aplicar(p, estado, extra, refrescar) {
   try {
     const r = await cambiar(p, estado, extra);
     const correo = r.correo === 'enviado' ? ' Se le avisó al cliente por correo.' : r.correo === 'fallo' ? ' Ojo: el correo al cliente no salió.' : '';
-    cerrarHojas(); await refrescar();
+    cerrarHojas(); await refrescar(); pausarPasos();
     if (p.estado === 'revisar') { decir(`Quedó en «${ESTADOS[estado]}».`); return true; } // a «sin clasificar» no se puede volver
     decir(HECHO[estado] + correo, 'Deshacer', async () => {
       try { await cambiar(r.pedido, p.estado); await refrescar(); decir(`Listo, volvió a «${ESTADOS[p.estado]}».` + (r.correo === 'enviado' ? ' El correo ya había salido.' : '')); }
@@ -61,7 +67,7 @@ async function aplicar(p, estado, extra, refrescar) {
     });
     return true;
   } catch (e) {
-    if (e.actual) { cerrarHojas(); await refrescar(); decir(`Este pedido ya estaba en «${ESTADOS[e.actual.estado]}». Se actualizó.`); return true; }
+    if (e.actual) { cerrarHojas(); await refrescar(); pausarPasos(); decir(`Este pedido ya estaba en «${ESTADOS[e.actual.estado]}». Se actualizó.`); return true; }
     if (e.codigo !== 'sesion') decir(e.codigo === 'sin_red' ? 'No se guardó. ' + e.message : e.message);
     return false;
   }
@@ -69,7 +75,7 @@ async function aplicar(p, estado, extra, refrescar) {
 
 async function pasoSiguiente(p, refrescar, ir) {
   const [estado] = PASO[p.estado];
-  if (p.estado === 'revisar') return hoja('¿En qué quedó?', () => [h('p', { class: 'centrado' }, `${p.cliente} · ${pesos(p.total)} · ${fechaCorta(p.fecha)}`), h('p', { class: 'ayuda centrado' }, 'Viene del Excel sin estado. No suma en las ventas hasta que lo elijas.'),
+  if (p.estado === 'revisar') return hoja('¿En qué quedó?', () => [h('p', { class: 'centrado' }, `${p.cliente} · ${pesos(p.total)} · ${fechaCorta(p.fecha)}`), h('p', { class: 'ayuda centrado' }, 'Viene del Excel sin estado. Mientras tanto cuenta como vendida.'),
     Object.keys(ESTADOS).filter(e => e !== 'revisar').map(e => boton(ESTADOS[e], 'btn-2', () => aplicar(p, e, {}, refrescar)))]);
   if (estado === 'pagado') return hoja('¿Ya llegó el pago?', cerrar => {
     let avisar = !!p.correo;
@@ -80,24 +86,7 @@ async function pasoSiguiente(p, refrescar, ir) {
   });
   // el cliente pudo llenar sus datos después de abrir esta pantalla
   if (estado === 'despachado' && faltantes(p).length && !enPersona(p)) try { p = recordar(await pedidoFresco(p)); if (p.estado !== 'en_produccion') { await refrescar(); return decir(`Este pedido ya estaba en «${ESTADOS[p.estado]}». Se actualizó.`); } } catch (e) { if (e.codigo === 'sesion') return; }
-  if (estado === 'despachado') return hoja('Despachar', cerrar => {
-    let avisar = !!p.correo, transportadora = enPersona(p) ? EN_PERSONA : '';
-    const falta = faltantes(p), bloqueo = falta.length > 0 && h('div', { hidden: true }, h('p', { class: 'error', role: 'alert' }, `Para enviarlo falta: ${enLista(falta)}.`), accionesEnvio(p, h => { cerrar(); ir(h); }));
-    const guia = campo('Número de guía (opcional)', { autocapitalize: 'characters', maxlength: '40', enterkeyhint: 'done' });
-    const ok = boton('Despachar', 'btn-1', async () => {
-      if (!transportadora) { aviso.hidden = false; return; }
-      const g = guia.hidden ? '' : guia.entrada.value.trim();
-      if (await aplicar(p, estado, { transportadora, ...(g ? { guia: g } : {}), avisar }, refrescar)) cerrar();
-    });
-    const aviso = h('p', { class: 'error', role: 'alert', hidden: true }, 'Elige cómo se envía.');
-    const correo = p.correo && interruptor('Avisarle al cliente por correo', avisar, v => { avisar = v; });
-    // sin datos completos solo se puede entregar en persona
-    const pintar = () => { const no = bloqueo && transportadora && transportadora !== EN_PERSONA; aviso.hidden = true; guia.hidden = no || transportadora === EN_PERSONA; ok.hidden = !!no; if (bloqueo) bloqueo.hidden = !no; if (correo) correo.hidden = !!no; };
-    pintar();
-    return [h('p', { class: 'centrado' }, `${p.cliente}${p.ciudad ? ' · ' + p.ciudad : ''}`),
-      opciones('¿Con quién va?', TRANSPORTADORAS.map(t => [t, t]), transportadora, v => { transportadora = v; pintar(); }),
-      guia, correo, aviso, bloqueo, ok];
-  });
+  if (estado === 'despachado') return hojaDespacho(p, { aplicar, recordar, refrescar, ir });
   return aplicar(p, estado, {}, refrescar);
 }
 
@@ -106,10 +95,19 @@ const quitar = (p, luego) => hoja('¿Quitar definitivamente?', cerrar => [h('p',
   boton('Sí, quitarlo', 'btn-peligro', async () => {
     try { await api('pedido-quitar', { cuerpo: { id: p.id } }); }
     catch (e) { if (e.estado !== 404) { if (e.codigo !== 'sesion') decir(e.message); return; } }
-    olvidar(); cerrar(); decir('Pedido quitado.'); await luego();
+    mem.porId.delete(String(p.id)); mem.ficha = 'cancelado'; cerrar(); decir('Pedido quitado.'); await luego(); // se queda en «Cancelados»
   }), boton('No, dejarlo', 'btn-2', cerrar)]);
 
-const botonPaso = (p, refrescar, ir) => PASO[p.estado] && boton(PASO[p.estado][1], 'btn-1', () => pasoSiguiente(p, refrescar, ir));
+const botonPaso = (p, refrescar, ir) => {
+  if (!PASO[p.estado]) return null;
+  const b = boton(PASO[p.estado][1], 'btn-1', async () => {
+    if (ocupadoPaso) return;
+    ocupadoPaso = true;
+    try { await pasoSiguiente(p, refrescar, ir); } finally { ocupadoPaso = false; }
+  });
+  b.dataset.paso = '';
+  return b;
+};
 const nombreItem = i => [i.nombre, i.color].filter(Boolean).join(', ');
 let mapaFotos = new Map(); // por código y, para los pedidos viejos sin código, por nombre
 const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -209,6 +207,7 @@ export function verDetalle({ vista, vigente, ir }, id) {
       h('div', { class: 'contacto' }, cel ? [h('a', { class: 'btn btn-2', href: 'https://wa.me/' + cel, target: '_blank', rel: 'noopener noreferrer' }, icono('chat'), h('span', null, 'WhatsApp')), h('a', { class: 'btn btn-2', href: 'tel:+' + cel }, icono('tel'), h('span', null, 'Llamar'))]
         : h('p', { class: 'ayuda' }, 'Sin celular anotado. Lo puedes agregar en «Editar».')),
       sinDatos && panelEnvio(p, ir),
+      puedeGuia(p) && boton(textoGuia(p), 'btn-2', () => hojaDespacho(p, { aplicar, recordar, refrescar: pintar, ir }), 'camara'),
       botonPaso(p, pintar, ir),
       h('section', { class: 'panel' }, h('h3', null, 'Piezas'), (p.items || []).map(i => h('div', { class: 'linea' }, fotoItem(i, 'mini'), h('div', { class: 'crece' }, h('p', null, nombreItem(i)), h('p', { class: 'suave' }, `${i.cantidad} × ${pesos(i.precio)}`)), h('strong', null, pesos(i.precio * i.cantidad)))),
         h('dl', { class: 'cuentas' }, p.subtotal !== p.total && dato('Subtotal', pesos(p.subtotal)), p.descuento > 0 && dato('Descuento', pesos(-p.descuento)), p.envio > 0 && dato('Envío', pesos(p.envio)), h('div', { class: 'total' }, h('dt', null, 'Total'), h('dd', null, pesos(p.total))))),

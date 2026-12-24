@@ -18,7 +18,7 @@ const TRAZOS = {
   pedidos: 'M5 4h14v17l-3-2-2 2-2-2-2 2-2-2-3 2zM9 9h6M9 13h6', gastos: 'M4 7h16v12H4zM4 7l12-3v3M15 13h2', vender: 'M12 5v14M5 12h14',
   resumen: 'M5 20V11M12 20V4M19 20v-6', avisos: 'M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4', atras: 'M15 5l-7 7 7 7', adelante: 'M9 5l7 7-7 7',
   buscar: 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14M16 16l4.5 4.5', tel: 'M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z',
-  chat: 'M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.500 5.500 5.500 5.500', quitar: 'M6 6l12 12M18 6L6 18', reloj: 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16M12 8v4.500l3 2', si: 'M5 12.500l4.500 4.500L19 7.500'
+  chat: 'M4 20l1.3-4A8 8 0 1 1 8.5 19zM9 9.5c0 3 2.500 5.500 5.500 5.500', quitar: 'M6 6l12 12M18 6L6 18', reloj: 'M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16M12 8v4.500l3 2', camara: 'M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4zM12 10a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7', si: 'M5 12.500l4.500 4.500L19 7.500'
 };
 export function icono(n) {
   const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');

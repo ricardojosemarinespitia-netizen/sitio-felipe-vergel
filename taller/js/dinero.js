@@ -46,7 +46,7 @@ export function verGastos({ vista, vigente, ir }) {
   return { titulo: 'Gastos', refrescar: cargar };
 }
 
-const gastoVacio = () => ({ idem: uuid(), concepto: '', categoria: '', valor: 0, fecha: hoy(), notas: '' });
+const gastoVacio = () => ({ idem: uuid(), concepto: '', categoria: '', valor: 0, fecha: hoy(), dia: hoy(), notas: '' });
 let g = gastoVacio();
 export const olvidarGasto = () => { g = gastoVacio(); };
 export function verGastoNuevo({ vista, ir }) {

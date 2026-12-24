@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<!-- Página del correo de despacho: sin analítica. El número llega en el # y no sale de aquí. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F4EEE3">
+<title>Tu envío · Felipe Vergel</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/taller/fuentes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+@font-face{font-family:'Jost';src:url('/taller/fuentes/jost.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('/taller/fuentes/cormorant-garamond.woff2') format('woff2');font-weight:300 700;font-display:swap}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100svh;padding:var(--e-5) var(--e-4) calc(var(--e-7) + env(safe-area-inset-bottom,0px));background:var(--crema);color:var(--tinta);font:400 17px/1.5 'Jost',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto}
+.logo{display:block;width:150px;margin:0 auto var(--e-6)}
+h1{margin:0 0 var(--e-3);font:500 36px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--verde-dark);text-wrap:balance}
+p{margin:0 0 var(--e-4)}
+.numero{padding:var(--e-4);background:#FFFDF9;border:1px solid var(--linea);border-radius:var(--radius);text-align:center}
+.numero span{display:block;color:var(--tinta-soft)}
+.numero b{display:block;font-size:30px;line-height:1.25;font-weight:500;color:var(--verde-dark);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:var(--e-2) var(--e-4);border:0;border-radius:var(--radius-sm);background:var(--verde);color:#fff;font:500 17px/1.2 'Jost',-apple-system,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn:active{background:#7F3A23}
+.btn-2{margin-top:var(--e-3);border:1px solid var(--cobre-dark);background:none;color:var(--verde-dark)}.btn-2:active{background:var(--crema-2)}
+.ayuda{margin:var(--e-3) 0 0;font-size:16px;color:var(--tinta-soft);text-align:center}
+</style>
+<script src="/guia/guia.js" defer></script>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/logo/LOGO3_FV_LADRILLO.webp" alt="Felipe Vergel, arte en vidrio">
+  <section id="envio" hidden>
+    <h1>Tu envío</h1>
+    <p class="numero"><span id="empresa"></span><b id="numero"></b></p>
+    <button class="btn" type="button" id="copiar">Copiar el número</button>
+    <a class="btn btn-2" id="ver" target="_blank" rel="noopener noreferrer" hidden>Ver mi envío</a>
+    <p class="ayuda" id="ayuda" role="status"></p>
+  </section>
+  <section id="nada" hidden>
+    <h1>No encontramos el número</h1>
+    <p>Abre esta página con el botón «Copiar número» de tu correo.</p>
+    <a class="btn" href="https://wa.me/573116214726" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+  </section>
+  <noscript><p>El número de guía está en tu correo: mantenlo presionado para copiarlo.</p></noscript>
+</main>
+</body>
+</html>

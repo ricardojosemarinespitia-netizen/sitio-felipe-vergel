@@ -4,10 +4,11 @@ import { traer, recordar, editarContacto } from './pedidos.js';
 import { abierto, enPersona, faltantes, modoDe, grupoEnvio, camposContacto, campoNotas } from './envio.js';
 
 // El borrador vive solo en memoria: si Felipe cambia de sección y vuelve, sigue ahí.
-const nuevo = () => ({ idem: uuid(), items: [], canal: '', medio_pago: '', estado: 'pagado', pct: 0, fecha: hoy(), cliente: '', envio_modo: '' });
+const nuevo = () => ({ idem: uuid(), items: [], canal: '', medio_pago: '', estado: 'pagado', pct: 0, fecha: hoy(), dia: hoy(), cliente: '', envio_modo: '' });
 // Hay dos: la venta nueva y el pedido que se esté editando. `b` es el que está en pantalla.
 let venta = nuevo(), edicion = null, b = venta;
-export const modoVenta = () => { b = venta; };
+// Si la app quedó abierta desde ayer y no se escogió otra fecha, la venta es de hoy.
+export const modoVenta = () => { b = venta; const d = hoy(); if (b.dia !== d) { if (b.fecha === b.dia) b.fecha = d; b.dia = d; } };
 export const soltarEdicion = () => { edicion = null; };
 const terminar = () => { if (b.editar) edicion = null; else venta = nuevo(); b = venta; };
 export const olvidarBorrador = () => { venta = nuevo(); edicion = null; b = venta; };

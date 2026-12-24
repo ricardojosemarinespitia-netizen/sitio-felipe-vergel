@@ -26,7 +26,9 @@
     l.push({tx:txId,ts:Date.now(),pedido:resumen(p)});
     escribir(l);
   }
-  var enCurso=false, alAprobar=null;
+  var enCurso=false, alAprobar=null, alRechazar=null;
+  // Pago rechazado después de esperar al banco: el carrito vuelve, si no hay otro empezado.
+  function devolverCarrito(tx){try{var g=JSON.parse(localStorage.getItem("fv_carrito_espera")||"null");if(!g||g.tx!==tx)return;if(!localStorage.getItem("fv_checkout_cart")){if(g.cart)localStorage.setItem("fv_checkout_cart",g.cart);if(g.info&&!localStorage.getItem("fv_customer_info"))localStorage.setItem("fv_customer_info",g.info)}localStorage.removeItem("fv_carrito_espera")}catch(e){}}
   function revisar(){
     var l=leer(); if(!l.length||enCurso)return;
     enCurso=true;
@@ -36,14 +38,15 @@
         if(!s||s==="PENDING")return;
         // Relee antes de quitar: otra pestaña pudo resolverlo primero.
         escribir(leer().filter(function(y){return y.tx!==x.tx}));
-        if(s==="APPROVED"){disparar(x.pedido);if(alAprobar)alAprobar(x.pedido)}
+        if(s==="APPROVED"){try{localStorage.removeItem("fv_carrito_espera")}catch(e){}disparar(x.pedido);if(alAprobar)alAprobar(x.pedido)}
+        else{devolverCarrito(x.tx);if(alRechazar)alRechazar(x.pedido)}
       }).catch(function(){});
     })).then(function(){enCurso=false});
   }
   function vigilar(){ // cada 15 s durante 10 minutos, mientras la página siga abierta
     var n=0,t=setInterval(function(){if(++n>40||!leer().length)return clearInterval(t);revisar()},15000);
   }
-  window.FVCompra={disparar:disparar,guardar:guardar,revisar:revisar,vigilar:vigilar,alAprobar:function(f){alAprobar=f}};
+  window.FVCompra={disparar:disparar,guardar:guardar,revisar:revisar,vigilar:vigilar,alAprobar:function(f){alAprobar=f},alRechazar:function(f){alRechazar=f}};
   window.addEventListener("load",function(){setTimeout(function(){revisar();if(leer().length)vigilar()},1500)});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
 })();

@@ -17,12 +17,11 @@
       .finally(function () { clearTimeout(t); });
   }
   function guardar(c) { try { localStorage.setItem(LISTO, c); } catch (e) {} }
-  function recordar(correo, nombre, foto, metodo, c) {
+  function recordar(correo, c) {
     try {
       var l = JSON.parse(localStorage.getItem('fv_club_registrados') || '[]');
       if (l.indexOf(correo) < 0) { l.push(correo); localStorage.setItem('fv_club_registrados', JSON.stringify(l)); }
-      localStorage.setItem('fv_club_codigo_' + correo, c); sessionStorage.setItem('fv_club_seen', '1');
-      if (window.FVPerfil) window.FVPerfil.save({ nombre: nombre, email: correo, avatar: foto || '', metodoLogin: metodo, codigoDescuento: c });
+      if (c) localStorage.setItem('fv_club_codigo_' + correo, c); sessionStorage.setItem('fv_club_seen', '1');
     } catch (e) {}
   }
 
@@ -54,7 +53,7 @@
       var n = $('#cirN').value.trim(), m = $('#cirM').value.trim().toLowerCase();
       if (!n) { error('Escribe tu nombre.'); $('#cirN').focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { error('Revisa tu correo: parece incompleto.'); $('#cirM').focus(); return; }
-      registrar(n, m, '', 'email');
+      registrar(n, m);
     };
     $('#cirU').onclick = function () { var c = codigo; cerrar(); if (c && window.fvUsarCodigo) window.fvUsarCodigo(c); };
   }
@@ -68,29 +67,37 @@
       client_id: CLIENTE, scope: 'email profile openid',
       callback: function (r) {
         if (!r || !r.access_token) return error('Google no nos dio tu correo. Escríbelo abajo.');
-        fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + r.access_token } }).then(function (x) { return x.json(); })
-          .then(function (u) { if (!u || !u.email) throw 0; registrar(u.given_name || u.name || 'Coleccionista', u.email.toLowerCase(), u.picture || '', 'google'); })
-          .catch(function () { error('Google no nos dio tu correo. Escríbelo abajo.'); });
+        if (ocupado) return;
+        esperar(true);
+        // El servidor le pregunta a Google de quién es la cuenta y devuelve su código real.
+        pedir({ accion: 'entrar', token: r.access_token }).then(function (x) {
+          var j = x.j;
+          if (!x.ok || !j.ok) return error(j.guardado ? 'Guardamos tu correo, pero no pudimos crear tu código. Intenta otra vez en unos minutos.' : 'No pudimos abrir tu cuenta. Intenta de nuevo o usa tu correo.');
+          recordar(j.email, j.codigo || '');
+          if (window.FVPerfil) window.FVPerfil.desdeServidor(j);
+          var nom = (j.nombre || '').split(' ')[0];
+          if (j.codigo) paso(j.nuevo ? '¡Bienvenido al Círculo!' : 'Hola de nuevo' + (nom ? ', ' + nom : ''), 'Este es tu código del ' + j.pct + ' %, para una sola compra.', j.codigo);
+          else paso('Hola de nuevo' + (nom ? ', ' + nom : ''), 'Tu código ya lo usaste en una compra. Gracias por tener una pieza hecha en el taller.', '');
+        }).catch(function () { error('No pudimos abrir tu cuenta. Revisa tu conexión e intenta otra vez.'); }).then(function () { esperar(false); });
       },
       error_callback: function (e) { if (!e || e.type !== 'popup_closed') error('No se pudo abrir Google. Usa tu correo.'); }
     });
     cliente.requestAccessToken({ prompt: 'select_account' });
   }
 
-  function registrar(nombre, correo, foto, metodo) {
+  function registrar(nombre, correo) {
     if (ocupado) return;
     error(''); esperar(true);
-    // Con correo escrito a mano no se muestra el código de alguien ya registrado: está en su bandeja.
-    var antes = metodo === 'google' ? Promise.resolve(false) : pedir({ accion: 'registrado', email: correo }, 6000).then(function (r) { return r.ok && r.j.registrado === true; }, function () { return false; });
-    antes.then(function (ya) {
-      if (ya) return paso('Ya eres parte del Círculo', 'Tu código llegó a ' + correo + ' cuando te registraste. Búscalo como «Felipe Vergel» y escríbelo al pagar.', '');
-      return pedir({ accion: 'solicitar', origen: 'circulo', nombre: nombre, email: correo, metodo: metodo, web: '' }).then(function (r) {
-        if (r.ok && r.j.ok && r.j.codigo) {
-          recordar(correo, nombre, foto, metodo, r.j.codigo);
-          return paso('¡Bienvenido al Círculo!', 'Este es tu código del ' + (r.j.pct === 20 ? 20 : 10) + ' %, para una sola compra.' + (r.j.correo ? ' También te lo enviamos al correo.' : ' Guárdalo.'), r.j.codigo);
-        }
-        error(r.estado === 429 ? 'Hiciste muchos intentos seguidos. Espera unos minutos.' : r.j.guardado ? 'Guardamos tu correo, pero no pudimos crear tu código. Intenta otra vez en unos minutos.' : 'No pudimos registrarte. Intenta otra vez en unos minutos.');
-      });
+    pedir({ accion: 'solicitar', origen: 'circulo', nombre: nombre, email: correo, metodo: 'email', web: '' }).then(function (r) {
+      var j = r.j;
+      if (r.ok && j.ok && (j.codigo || j.ya)) {
+        recordar(correo, j.codigo || '');
+        if (window.FVPerfil) window.FVPerfil.save(j.codigo ? { nombre: nombre, email: correo, avatar: '', metodoLogin: 'email', codigoDescuento: j.codigo, verificado: true, pct: j.pct, usado: false, desde: new Date().toISOString() } : { nombre: nombre, email: correo, metodoLogin: 'email' });
+        // A quien ya estaba no se le muestra el código: solo sabemos el correo, no quién lo escribió.
+        if (j.ya) return paso('Ya eres parte del Círculo', j.usado ? 'Tu código ya lo usaste en una compra. Gracias por tener una pieza hecha en el taller.' : j.correo ? 'Te enviamos tu código otra vez a ' + correo + '. Cópialo y escríbelo al pagar.' : 'Tu código está en el correo que te enviamos cuando te uniste. Búscalo como «Felipe Vergel».', '');
+        return paso('¡Bienvenido al Círculo!', 'Este es tu código del ' + j.pct + ' %, para una sola compra.' + (j.correo ? ' También te lo enviamos al correo.' : ' Guárdalo.'), j.codigo);
+      }
+      error(r.estado === 429 ? 'Hiciste muchos intentos seguidos. Espera unos minutos.' : j.guardado ? 'Guardamos tu correo, pero no pudimos crear tu código. Intenta otra vez en unos minutos.' : 'No pudimos registrarte. Intenta otra vez en unos minutos.');
     }).catch(function () { error('No pudimos registrarte. Revisa tu conexión e intenta otra vez.'); }).then(function () { esperar(false); });
   }
   function paso(t, p, c) {

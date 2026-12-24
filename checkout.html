@@ -75,7 +75,7 @@ window.fvImg=(function(){
      font-family del sitio, y repetia display=swap tres veces. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 <!-- Correos (factura a Felipe + confirmación al comprador): los envía el servidor (función enviar-correo + Resend). Ya no se carga ningún script de terceros ni hay claves en el navegador. -->
-<script src="perfil.js?v=20261128vip" defer></script>
+<script src="perfil.js?v=20261224a" defer></script>
 <link rel="stylesheet" href="tokens.css?v=6">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
@@ -360,7 +360,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y4o20z3ffx");
 </script>
-<script src="/compra.js" defer></script>
+<script src="/compra.js?v=2"></script>
 </head>
 <body>
 
@@ -608,7 +608,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     </div>
     <h2>Pago en proceso</h2>
-    <p>Tu pago está siendo procesado por el banco. Te notificaremos cuando se confirme.</p>
+    <p>Estamos esperando la respuesta de tu banco. No tienes que pagar otra vez.</p>
     <p style="font-size:max(12px,var(--minimo,0px));color:var(--tinta-soft);margin-top:14px">Esto puede tardar unos minutos. Recibirás un correo de confirmación cuando el pago se complete.</p>
     <div class="ref" id="pendingRef"></div>
     <div class="success-actions">
@@ -623,11 +623,11 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
     <div class="success-icon" style="background:#a82a2a">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </div>
-    <h2>El pago no se completó</h2>
-    <p>Tu pago fue rechazado o cancelado. <strong>No te preocupes</strong>: no se registró ningún pedido ni se te cobró nada.</p>
+    <h2 id="failedTitle">El pago no se completó</h2>
+    <p id="failedText">El banco rechazó o canceló el pago. <strong>Tus piezas siguen en el carrito</strong> para que lo intentes de nuevo.</p>
     <p style="font-size:max(12px,var(--minimo,0px));color:var(--tinta-soft);margin-top:14px" id="failedRef"></p>
     <div class="success-actions">
-      <a href="customer-info.html" class="btn btn-primary">Intentar de nuevo</a>
+      <a href="customer-info.html" class="btn btn-primary" id="failedRetry">Intentar de nuevo</a>
       <a href="https://wa.me/573116214726?text=Hola%20Felipe!%20Tuve%20un%20problema%20con%20mi%20pago." target="_blank" rel="noopener" class="btn btn-secondary">Pedir ayuda por WhatsApp</a>
     </div>
   </div>
@@ -656,7 +656,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
   </svg>
 </a>
 
-<script src="products.js?v=20261224f"></script>
+<script src="products.js?v=20261224g"></script>
 <script>
 const WOMPI_KEY="pub_prod_Nic5INHYDJiWHxDscG9g8OcPYElRjPYi";
 /* ============================================================
@@ -741,6 +741,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 // LOAD DATA
 let info=null,cart=[];
 try{info=JSON.parse(localStorage.getItem("fv_customer_info")||"null")}catch(e){}
+if(info&&info.borrador)info=null; // a medio llenar: primero termina los datos
 try{
   const raw=localStorage.getItem("fv_checkout_cart");
   if(raw)cart=JSON.parse(raw);
@@ -769,7 +770,7 @@ cart=fvNormalizarCarrito(cart);
 const COD_INFO=(info&&info.discountCode)?{code:String(info.discountCode).toUpperCase(),tipo:info.discountTipo||fvTipoCodigo(info.discountCode)}:null;
 
 // REDIRECT IF MISSING DATA
-if(!info||!cart.length){
+if((!info||!cart.length)&&!/[?&]id=/.test(location.search)){ // al volver de Wompi puede ser otro navegador: se muestra el resultado
   alert("Faltan datos del pedido. Te redirigimos para completar tu información.");
   window.location.href=cart.length?"customer-info.html":"index.html";
 }
@@ -800,6 +801,7 @@ function setMethod(m){
 }
 
 // RENDER CUSTOMER DATA
+function escDato(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 if(info){
   const addressFull=info.address?info.address+(info.addressDetail?", "+info.addressDetail:""):"";
   const rows=[
@@ -816,7 +818,7 @@ if(info){
   $("#dataRows").innerHTML=rows.map(r=>`
     <div class="data-row${r.full?' full':''}">
       <span class="lbl">${r.lbl}</span>
-      <span class="val">${r.val}</span>
+      <span class="val">${escDato(r.val)}</span>
     </div>
   `).join("");
 }
@@ -963,6 +965,7 @@ async function guardarPendiente(pedido,intentos){
 const SAVE_PENDING_URL="https://exquisite-pasca-848b8b.netlify.app/.netlify/functions/save-pending";
 $("#btnPay").onclick=async()=>{
   if(!info||!cart.length)return;
+  if(cart.some(i=>i.qty>20)){alert("Para más de 20 unidades de una misma pieza escríbenos por WhatsApp y te ayudamos con tu pedido.");return}
   $("#btnPay").disabled=true;
   const fullName=`${info.firstName||""} ${info.lastName||""}`.trim();
   // Con el código VIP el 20 % va sobre el precio de LISTA: las líneas del
@@ -1004,7 +1007,15 @@ $("#btnPay").onclick=async()=>{
   }
 
   if(paymentMethod!=="pse"){
-    guardarPedido(pedido);
+    // La ventana de WhatsApp se abre antes de esperar al servidor, o el navegador la bloquea.
+    const waWin=paymentMethod==="transferencia"||/Instagram|FBAN|FBAV|FB_IAB|Messenger|; wv\)/i.test(navigator.userAgent)?null:window.open("","_blank");
+    const motivo=await guardarPedido(pedido);
+    if(motivo){
+      if(waWin)try{waWin.close()}catch(e){}
+      alert(motivo==="codigo-no-valido"?"Tu código de descuento ya se usó o no es válido. Vuelve al paso anterior, quítalo y continúa.":motivo==="demasiadas-solicitudes"?"Hiciste varios pedidos seguidos. Espera un momento o escríbenos por WhatsApp.":"Hay un dato del pedido que no pudimos leer. Vuelve al paso anterior y revisa tu nombre, correo, ciudad y dirección.");
+      $("#btnPay").disabled=false;
+      return;
+    }
     // Meta Pixel: Lead (intención de compra vía WhatsApp — no es venta confirmada,
     // Felipe aún tiene que coordinar el pago manualmente)
     if(typeof fbq==="function"){
@@ -1026,7 +1037,7 @@ $("#btnPay").onclick=async()=>{
     const envioLine=`${bfLine}\nSubtotal: ${fmt(subtotal)}${discLine}\nEnvío: ${shipping>0?fmt(shipping):"Gratis (zona metropolitana de Bucaramanga)"}`;
     const msg=`Hola Felipe! Soy ${fullName}.\n\nMe gustaría confirmar este pedido:\n\n${lines}${envioLine}\n\n*Total: ${fmt(total)}*\n\nMis datos:\nCorreo: ${info.email}\nDocumento: ${info.docId}\nTeléfono: ${info.phone}\nDirección: ${fullAddress}\nCiudad: ${info.city}\n\nReferencia: ${ref}\n\n${paymentMethod==="transferencia"?"Quiero pagar por transferencia. ¿A qué cuenta la hago?":"¿Cómo continuamos?"}`;
     if(paymentMethod==="transferencia")verTransferencia(pedido);
-    else window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+    else{const u=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;if(waWin)waWin.location.href=u;else location.href=u}
   }else{
     // PSE - Wompi (con firma de integridad SHA256 requerida por Wompi)
     // Abrimos la ventana ANTES del await para que Safari no la bloquee como popup
@@ -1236,15 +1247,20 @@ async function comprobanteBase64(a){
 //  Antes: Google Forms + hoja Ventas desde aquí, y "markUsed" del código de
 //  descuento con un pago apenas PENDIENTE. Ahora el código lo gasta solo el
 //  webhook cuando Wompi aprueba.
+// Devuelve null si todo va bien, o el motivo si el servidor rechazó el pedido.
 async function guardarPedido(order){
-  if(order.paymentMethod!=="whatsapp")return;
+  if(order.paymentMethod!=="whatsapp")return null;
   try{
     const r=await fetch(VENTAS_API,{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({action:"registrar",ref:order.ref,pedido:datosPedido(order)}),
       keepalive:true // sigue vivo aunque se abra WhatsApp y la página quede atrás
     });
-    if(!r.ok)console.error("ventas-registrar respondio "+r.status);
+    if(r.ok)return null;
+    console.error("ventas-registrar respondio "+r.status);
+    // Solo un rechazo claro detiene el pedido; si el servidor está caído se sigue y Felipe recibe el correo.
+    if(r.status>=400&&r.status<500)return ((await r.json().catch(()=>null))||{}).error||"datos-invalidos";
   }catch(e){console.error("Ventas API:",e)}
+  return null;
 }
 
 // Verificar el resultado real del pago al volver de Wompi
@@ -1255,7 +1271,7 @@ async function guardarPedido(order){
   if(!wompiId)return; // no viene de Wompi → carga normal
   $("#checkoutView").style.display="none";
   $("#waitingView").style.display="block";
-  let status=null;
+  let status=null,refPago="";
   // Consulta con timeout (6s) + 1 reintento. Sin esto, si la API de Wompi
   // tarda o se cuelga una vez, el cliente se queda mirando "Verificando tu
   // pago..." sin limite: el fetch original no tenia ni AbortController ni
@@ -1274,37 +1290,27 @@ async function guardarPedido(order){
   try{
     const j=await consultarWompi(0);
     status=j&&j.data&&j.data.status;
+    refPago=String((j&&j.data&&j.data.reference)||"");
   }catch(e){console.error("Wompi API:",e)}
 
-  const pedido=(()=>{try{return JSON.parse(localStorage.getItem("fv_pending_order")||"null")}catch(e){return null}})();
+  // El pedido guardado en este navegador solo cuenta si es el que se acaba de pagar.
+  let pedido=(()=>{try{return JSON.parse(localStorage.getItem("fv_pending_order")||"null")}catch(e){return null}})();
+  if(pedido&&refPago&&pedido.ref!==refPago)pedido=null;
+  const refVista=pedido?pedido.ref:(refPago||"—");
 
   // APPROVED = pago confirmado (tarjeta). PENDING = pago PSE/Bancolombia en proceso
   // (el banco confirma minutos después, pero la venta ES real). En AMBOS casos
-  // registramos el pedido y enviamos los correos para no perder ninguna venta.
+  // se muestra el resultado; la venta la registra y la avisa el servidor (wompi-webhook).
   if(status==="APPROVED" || status==="PENDING"){
     if(pedido && !sessionStorage.getItem("fv_done_"+pedido.ref)){
       sessionStorage.setItem("fv_done_"+pedido.ref,"1"); // evita doble registro si recarga
-      // OJO — esto YA NO se espera antes de mostrar la pantalla de éxito.
-      // Antes: await guardarPedido() y LUEGO await enviarCorreos(), en fila:
-      // hasta 5 peticiones de red seguidas (Forms, Ventas, markUsed, 2
-      // correos) con el cliente mirando "Verificando tu pago..." todo ese
-      // tiempo. Eso era la demora al volver de Wompi.
-      // Ahora corren en paralelo y de fondo: Wompi YA confirmó el pago (eso
-      // es lo único que de verdad hay que esperar), y si el navegador se
-      // cierra antes de que termine el registro/correo, el webhook de
-      // wompi-webhook.js hace exactamente lo mismo del lado servidor como
-      // respaldo — por eso es seguro no bloquear la vista en esto.
-      Promise.allSettled([guardarPedido(pedido), enviarCorreos(pedido)])
-        .then(r=>r.forEach((x,i)=>{ if(x.status==="rejected") console.error(i===0?"guardarPedido:":"enviarCorreos:", x.reason); }));
-      // Avisar al servidor que este pedido YA se procesó aquí, para que el webhook
-      // de Wompi no lo registre/envíe por segunda vez.
-      guardarPendiente({...pedido,_status:"done"});
+      // El registro y los correos los hace SOLO wompi-webhook, cuando Wompi aprueba.
       if(window.FVPerfil) window.FVPerfil.addOrder({ref:pedido.ref,fecha:new Date().toISOString(),items:pedido.cart.map(i=>({name:i.name,qty:i.qty,price:i.price})),total:pedido.total,metodo:"Wompi PSE",estado:status==="APPROVED"?"APROBADO":"PENDIENTE"});
     }
     $("#waitingView").style.display="none";
     if(status==="APPROVED"){
       $("#successView").style.display="block";
-      $("#successRef").textContent="Referencia: "+(pedido?pedido.ref:(p.get("ref")||"—"));
+      $("#successRef").textContent="Referencia: "+refVista;
       // Google Ads + GA4 + Meta: una sola vez por pedido (ver compra.js)
       if(window.FVCompra) window.FVCompra.disparar(pedido);
     }else{
@@ -1320,10 +1326,17 @@ async function guardarPedido(order){
           $("#pendingView").style.display="none";$("#successView").style.display="block";
           $("#successRef").textContent="Referencia: "+p.ref;
         });
+        window.FVCompra.alRechazar(function(p){
+          if(p.ref!==pedido.ref)return;
+          $("#pendingView").style.display="none";$("#failedView").style.display="block";
+          $("#failedRef").textContent="Referencia: "+p.ref;
+        });
         window.FVCompra.vigilar();
       }
-      $("#pendingRef").textContent="Referencia: "+(pedido?pedido.ref:(p.get("ref")||"—"));
+      $("#pendingRef").textContent="Referencia: "+refVista;
     }
+    // Con el pago en espera se guarda una copia: si el banco lo rechaza, el carrito vuelve (ver compra.js).
+    if(status==="PENDING"&&pedido)try{localStorage.setItem("fv_carrito_espera",JSON.stringify({tx:wompiId,cart:localStorage.getItem("fv_checkout_cart"),info:localStorage.getItem("fv_customer_info")}))}catch(e){}
     // Limpiar carrito y datos (compra completada)
     localStorage.removeItem("fv_checkout_cart");
     sessionStorage.removeItem("cart");
@@ -1333,7 +1346,12 @@ async function guardarPedido(order){
     // DECLINED, VOIDED, ERROR o no se pudo consultar
     $("#waitingView").style.display="none";
     $("#failedView").style.display="block";
-    $("#failedRef").textContent=status?"Estado: "+status:"";
+    $("#failedRef").textContent=refPago?"Referencia: "+refPago:"";
+    if(!status){
+      $("#failedTitle").textContent="No pudimos verificar tu pago";
+      $("#failedText").innerHTML="Puede que sí haya pasado. <strong>No pagues otra vez todavía:</strong> mira tu correo o tu banco. Si quedó aprobado, te llega la confirmación.";
+      const b=$("#failedRetry");b.textContent="Verificar de nuevo";b.href=location.href;b.onclick=e=>{e.preventDefault();location.reload()};
+    }
     // El carrito y los datos se conservan para reintentar
   }
 })();
@@ -1425,7 +1443,7 @@ if(!COD_INFO&&cart.length&&info){
   window.fvUsarCodigo=c=>{info.discountCode=c;info.discountTipo=fvTipoCodigo(c);localStorage.setItem("fv_customer_info",JSON.stringify(info));location.reload()};
 }
 </script>
-<script src="/circulo.js?v=1" defer></script>
+<script src="/circulo.js?v=2" defer></script>
 <script src="/pago-movil.js?v=20261224u" defer></script>
 <script src="/origen.js?v=2" defer></script>
 </body>

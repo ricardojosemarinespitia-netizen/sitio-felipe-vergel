@@ -182,3 +182,16 @@ body:has(.toast) main{padding-bottom:calc(var(--menu) + 110px + var(--sab))}body
 .envio-acciones{display:grid;gap:var(--e-3);margin-top:var(--e-3)}.envio-acciones .campo{margin:0}.envio-acciones .cargando{padding:var(--e-3)}
 .panel>div:last-child>.campo:last-child{margin-bottom:0}.grupo:has(+div:empty){margin-bottom:0}
 .panel-envio{margin-bottom:var(--e-4);border-color:var(--cobre-dark)}
+
+/* Analizar guía */
+.guia{display:grid;gap:var(--e-2);margin:var(--e-3) 0 var(--e-4)}.guia .ayuda{margin:0}
+.guia-foto{width:100%;max-height:46vh;object-fit:contain;border-radius:var(--radius);background:#fff}
+.guia-listo{font-weight:500;color:var(--verde-dark);text-align:center}
+.guia-leyendo{display:grid;gap:var(--e-2);padding:var(--e-5) 0;text-align:center}
+.guia-leyendo progress{width:100%;height:10px;border:0;border-radius:5px;overflow:hidden;background:var(--crema-2);accent-color:var(--verde);-webkit-appearance:none;appearance:none}
+.guia-leyendo progress::-webkit-progress-bar{background:var(--crema-2)}.guia-leyendo progress::-webkit-progress-value{background:var(--verde);transition:width .3s}.guia-leyendo progress::-moz-progress-bar{background:var(--verde)}
+.guia-mal,.guia-duda{padding:var(--e-3) var(--e-4);border:1px solid var(--rojo);border-radius:var(--radius-sm);background:var(--papel)}
+.guia-duda{margin:0 0 var(--e-4)}.guia-duda p{color:var(--rojo)}.guia-duda .interruptor{margin-bottom:0}
+.guia-pie>.btn{margin-top:var(--e-3)}
+input[type=date].entrada{min-width:0;max-width:100%}
+main>div>.btn+.btn{margin-top:var(--e-3)}

@@ -74,7 +74,7 @@ window.fvImg=(function(){
      fuente del sistema. Ademas pedia Lora, que no se usa en ningun
      font-family del sitio, y repetia display=swap tres veces. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<script src="perfil.js?v=20261128vip" defer></script>
+<script src="perfil.js?v=20261224a" defer></script>
 <link rel="stylesheet" href="tokens.css?v=6">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
@@ -350,8 +350,9 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 @media(max-width:640px){.op{padding:12px 16px}.op-links{margin-left:0;width:100%}.op-form{padding:18px 16px}.op-dos{grid-template-columns:1fr}}
 
 /* TOAST */
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--verde-dark);color:#fff;padding:16px 28px;border-radius:2px;font-size:var(--t-md);font-weight:400;display:flex;align-items:center;gap:10px;box-shadow:0 12px 40px -8px rgba(87,41,50,.4);z-index:200;transition:transform .35s cubic-bezier(.4,0,.2,1);max-width:90vw}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--verde-dark);color:#fff;padding:16px 28px;border-radius:2px;font-size:var(--t-md);font-weight:400;display:flex;align-items:center;gap:10px;box-shadow:0 12px 40px -8px rgba(87,41,50,.4);z-index:200;visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.4,0,.2,1),visibility 0s .35s;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible;pointer-events:auto;transition-delay:0s}
+@media(max-width:920px){.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);padding:14px 18px}}
 .toast svg{width:18px;height:18px;color:var(--crema-rosa);flex-shrink:0}
 .toast a{color:var(--crema-rosa);text-decoration:underline;font-weight:700;margin-left:6px}
 
@@ -488,7 +489,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y4o20z3ffx");
 </script>
-<script src="/compra.js" defer></script>
+<script src="/compra.js?v=2" defer></script>
 </head>
 <body>
 
@@ -688,7 +689,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
   </svg>
 </a>
 
-<script src="products.js?v=20261224f"></script>
+<script src="products.js?v=20261224g"></script>
 <script>
 var curImg=0; // galeria: global, para que nunca quede sin definir (Clarity)
 const $=(s,c=document)=>c.querySelector(s);
@@ -1100,7 +1101,7 @@ if(!product){
     const key=product.id+"::"+curColor;
     const existing=cart.find(i=>i.key===key);
     if(existing)existing.qty+=qty;
-    else cart.push({key,id:product.id,sku:product.sku||"",name:product.name,color:curColor,qty,price:pr.final,precioLista:pr.lista,img:product.images[0]});
+    else cart.push({key,id:product.id,sku:product.sku||"",name:product.name,color:curColor,qty,price:pr.final,precioLista:pr.lista,img:fvFotoColor(product,curColor)});
     saveCart(cart);
     showToast(`Agregado: ${qty}× ${product.name} (${curColor})`);
     try{var v=pr.final*qty;gtag('event','conversion',{send_to:'AW-18585551346/LzwZCMfsjc0dEPKDpJ5F',value:v,currency:'COP'});gtag('event','add_to_cart',{currency:'COP',value:v,items:[{item_id:product.sku||product.id,item_name:product.name,price:pr.final,quantity:qty}]})}catch(e){}
@@ -1227,7 +1228,7 @@ document.addEventListener("click",function(e){
   if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
 })();
 </script>
-<script src="/circulo.js?v=1" defer></script>
+<script src="/circulo.js?v=2" defer></script>
 <script src="/resenas.js?v=3" defer></script>
 <script src="/origen.js" defer></script>
 <script>

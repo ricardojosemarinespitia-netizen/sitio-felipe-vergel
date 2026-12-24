@@ -1602,13 +1602,18 @@ function fvPrecioHTML(p,cls){
 // precioLista = precio de lista, recalculados SIEMPRE desde el catalogo por id.
 // Sirve para carritos viejos (solo traian price de lista) y para cuando la
 // campana se apague (vuelven solos al precio de lista).
+// Foto de la pieza en el color elegido (la primera si ese color no tiene foto propia).
+function fvFotoColor(p,color){
+  var f=p.images||[],n=(p.colorImages||{})[color];
+  return f[n]||f[0]||"";
+}
 function fvNormalizarCarrito(cart){
   if(!Array.isArray(cart))return [];
   var cat=(typeof PRODUCTS!=="undefined"&&Array.isArray(PRODUCTS))?PRODUCTS:[];
   cart.forEach(function(i){
     if(!i)return;
     var p=null;for(var k=0;k<cat.length;k++){if(cat[k].id===i.id){p=cat[k];break}}
-    if(p){var pr=fvPrecio(p);i.precioLista=pr.lista;i.price=pr.final}
+    if(p){var pr=fvPrecio(p);i.precioLista=pr.lista;i.price=pr.final;i.img=fvFotoColor(p,i.color)}
     else if(i.precioLista==null)i.precioLista=i.price;
   });
   return cart;

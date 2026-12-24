@@ -31,7 +31,9 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const pesos = n => '$' + n.toLocaleString('es-CO');
 
 // Tarjeta igual a la de «Nueva colección» de la principal (.cmx-card).
-const tarjeta = (p, alt) => `<a class="cmx-card" href="/pieza/${p.id}/"><span class="cmx-foto"><img src="/${esc(p.images[0])}" alt="${esc(p.name)}, ${alt}" width="600" height="750" loading="lazy" decoding="async"></span><span class="cmx-info"><span class="cmx-forma">${esc(p.size)}</span><span class="cmx-nombre">${esc(p.name.replace(/^Centro de Mesa /, ''))}</span><span class="cmx-colores">${esc(p.colors.join(', '))}</span><span class="cmx-pie"><span class="cmx-precio">${pesos(p.price).replace('$', '')}</span><span class="cmx-ver">Ver la pieza</span></span></span></a>`;
+// La misma foto en WebP cuando existe: pesa la tercera parte.
+const liviana = f => { const w = f.replace(/\.(jpe?g|png)(?=\?|$)/i, '.webp'); return require('fs').existsSync(require('path').join(__dirname, '..', w.split('?')[0])) ? w : f; };
+const tarjeta = (p, alt) => `<a class="cmx-card" href="/pieza/${p.id}/"><span class="cmx-foto"><img src="/${esc(liviana(p.images[0]))}" alt="${esc(p.name)}, ${alt}" width="600" height="750" loading="lazy" decoding="async"></span><span class="cmx-info"><span class="cmx-forma">${esc(p.size)}</span><span class="cmx-nombre">${esc(p.name.replace(/^Centro de Mesa /, ''))}</span><span class="cmx-colores">${esc(p.colors.join(', '))}</span><span class="cmx-pie"><span class="cmx-precio">${pesos(p.price).replace('$', '')}</span><span class="cmx-ver">Ver la pieza</span></span></span></a>`;
 
 const seccion = ({ id, eyebrow, titulo, texto, piezas, alt }) => `<section class="cmx"${id ? ` id="${id}"` : ''}><div class="container">
   <div class="cmx-head"><p class="cmx-eyebrow">${eyebrow}</p><h2 class="cmx-title">${titulo}</h2><p class="cmx-copy">${texto}</p></div>
@@ -67,7 +69,7 @@ ${gtag}
 ${enlaces}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="/perfil.js?v=20261128vip" defer></script>
+<script src="/perfil.js?v=20261224a" defer></script>
 ${estilos}
 <style>
 /* solo lo propio de estas páginas */
