@@ -12,15 +12,15 @@
   +".envio-dlg{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 22px 20px;border:1px solid var(--linea);border-radius:6px;background:var(--crema);color:var(--tinta);font-family:'Jost',-apple-system,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.28)}"
   +".envio-dlg::backdrop{background:rgba(20,26,20,.62)}"
   +".envio-dlg h2{margin:0 40px 8px 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;line-height:1.1;color:var(--verde-dark)}"
-  +".envio-dlg p{margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:300}"
+  +".envio-dlg p{margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:var(--fino,300)}"
   +".envio-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:24px;line-height:1;color:var(--tinta-soft)}"
   +".envio-tabla{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--linea)}"
-  +".envio-tabla li{display:flex;justify-content:space-between;gap:12px;padding:11px 10px;border-bottom:1px solid var(--linea);font-size:14px;font-weight:300}"
+  +".envio-tabla li{display:flex;justify-content:space-between;gap:12px;padding:11px 10px;border-bottom:1px solid var(--linea);font-size:14px;font-weight:var(--fino,300)}"
   +".envio-tabla li b{font-weight:700;color:var(--verde-dark);white-space:nowrap}"
   +".envio-tabla li.es-tuyo{background:var(--verde-dark);color:#fff;font-weight:400}"
   +".envio-tabla li.es-tuyo b{color:#fff}"
   +".envio-tuyo{padding:12px 14px;border:1px solid var(--cobre);border-radius:4px;background:var(--crema-2)}"
-  +".envio-ok{width:100%;min-height:44px;border:0;border-radius:2px;background:var(--verde);color:#fff;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}";
+  +".envio-ok{width:100%;min-height:44px;border:0;border-radius:2px;background:var(--verde);color:#fff;cursor:pointer;font-family:inherit;font-size:max(12px,var(--minimo,0px));font-weight:700;letter-spacing:calc(.12em*var(--aire,1));text-transform:uppercase}";
   document.head.appendChild(css);
 
   var btn=document.createElement("button");

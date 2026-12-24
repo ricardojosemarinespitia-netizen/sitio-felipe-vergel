@@ -236,3 +236,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;
    Sin JavaScript se ve la version neutra. */
 html:not(.fv-bf) .bf-solo{display:none!important}
 html.fv-bf .bf-no{display:none!important}
+
+/* --- CELULAR --------------------------------------------------------------
+   Pedido de Ricardo (24 dic 2026): en el celular y dentro de Facebook e
+   Instagram las letras se veian muy separadas, delgadas y pequenas.
+   --aire achica todo letter-spacing escrito como calc(X*var(--aire,1));
+   --fino engruesa los pesos 200 y 300. En computador no cambia nada.      */
+@media(max-width:900px){
+  :root{
+    --aire:.25;--fino:400;--minimo:13px;
+    --track-ui:.04em;--track-label:.04em;--track-eyebrow:.07em;
+    --t-2xs:13px;--t-xs:13.5px;--t-sm:15px;--t-md:16px;--t-lg:17px;--t-xl:19px;
+  }
+}

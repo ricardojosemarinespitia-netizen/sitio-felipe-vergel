@@ -76,13 +76,13 @@ window.fvImg=(function(){
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 <!-- Correos (factura a Felipe + confirmación al comprador): los envía el servidor (función enviar-correo + Resend). Ya no se carga ningún script de terceros ni hay claves en el navegador. -->
 <script src="perfil.js?v=20261128vip" defer></script>
-<link rel="stylesheet" href="tokens.css?v=4">
+<link rel="stylesheet" href="tokens.css?v=5">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
    se robe el swipe vertical para su propio gesto de "pull" (mismo arreglo que
    index.html). */
 html{overscroll-behavior-y:contain}
-body{font-family:'Jost',-apple-system,sans-serif;font-weight:300;color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+body{font-family:'Jost',-apple-system,sans-serif;font-weight:var(--fino,300);color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
 h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 .h-serif{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic}
 
@@ -118,14 +118,14 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 
 .co-title{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:var(--t-4xl);color:var(--verde-dark);font-weight:500;letter-spacing:.005em;line-height:1.06;font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 .co-title .acc{color:var(--cobre-dark);font-weight:400;font-style:italic}
-.co-sub{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 36px;font-weight:300;line-height:1.7}
+.co-sub{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 36px;font-weight:var(--fino,300);line-height:1.7}
 
 .co-content{display:flex;flex-direction:column;gap:24px}
 .co-card{background:#fff;padding:28px 32px;border-radius:var(--radius-lg);border:1px solid var(--linea);box-shadow:var(--shadow-sm)}
 .co-card h3{margin:0 0 4px;font-size:var(--t-2xs);color:var(--verde-dark);font-weight:500;letter-spacing:var(--track-eyebrow);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .co-card h3 a{font-size:var(--t-md);color:var(--cobre-dark);text-transform:none;letter-spacing:0;font-weight:400;font-family:'Cormorant Garamond',serif;font-style:italic;transition:color var(--d-2) var(--c-autor)}
 .co-card h3 a:hover{color:var(--verde)}
-.co-card .card-sub{font-size:var(--t-sm);color:var(--tinta-soft);margin:0 0 18px;font-weight:300}
+.co-card .card-sub{font-size:var(--t-sm);color:var(--tinta-soft);margin:0 0 18px;font-weight:var(--fino,300)}
 @media(max-width:640px){.co-card{padding:22px 18px;border-radius:var(--radius)}.co-card h3{font-size:var(--t-md)}.co-card .card-sub{margin-bottom:14px;font-size:var(--t-xs)}}
 
 /* DATA REVIEW */
@@ -133,7 +133,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 @media(max-width:560px){.data-rows{grid-template-columns:1fr}}
 .data-row{display:flex;flex-direction:column;gap:3px}
 .data-row .lbl{font-size:var(--t-2xs);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--tinta-soft);font-weight:400}
-.data-row .val{font-size:var(--t-md);color:var(--tinta);font-weight:300;word-break:break-word}
+.data-row .val{font-size:var(--t-md);color:var(--tinta);font-weight:var(--fino,300);word-break:break-word}
 .data-row.full{grid-column:1/-1}
 
 /* PAYMENT */
@@ -149,7 +149,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 .pay-opt .pay-icon svg{width:24px;height:24px}
 .pay-opt .pay-info{flex:1;min-width:0}
 .pay-opt .pay-info h4{margin:0 0 3px;font-size:var(--t-md);font-weight:500;color:var(--verde-dark);letter-spacing:.01em}
-.pay-opt .pay-info p{margin:0;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:300;line-height:1.5}
+.pay-opt .pay-info p{margin:0;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:var(--fino,300);line-height:1.5}
 .pay-opt .pay-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--linea);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
 .pay-opt.active .pay-check{border-color:var(--cobre);background:var(--cobre)}
 .pay-opt.active .pay-check::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
@@ -161,7 +161,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 /* ACTIONS */
 .co-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .btn{width:100%;padding:16px 24px;border-radius:2px;font-size:var(--t-xs);letter-spacing:var(--track-ui);text-transform:uppercase;font-weight:500;cursor:pointer;transition:background var(--d-3) var(--c-autor),color var(--d-3) var(--c-autor),transform var(--d-3) var(--c-autor),box-shadow var(--d-3) var(--c-autor),border-color var(--d-3) var(--c-autor);border:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px}
-@media(max-width:640px){.btn{padding:15px 20px;font-size:var(--t-2xs);letter-spacing:.14em}}
+@media(max-width:640px){.btn{padding:15px 20px;font-size:var(--t-2xs);letter-spacing:calc(.14em*var(--aire,1))}}
 .btn-primary{background:var(--verde);color:#fff;box-shadow:var(--shadow-cta)}
 .btn-primary:hover{background:var(--verde-dark);transform:translateY(-1px);box-shadow:0 14px 32px -14px rgba(43,33,27,.5)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -178,21 +178,21 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 @media(max-width:640px){.summary{border-radius:var(--radius)}.summary-head{padding:18px 20px}.summary-item{padding:12px 20px;gap:12px}.summary-item img{width:54px;height:54px}.summary-totals{padding:16px 20px}}
 .summary-head{padding:22px 24px;border-bottom:1px solid var(--linea);background:var(--crema-2)}
 .summary-head h3{margin:0;font-size:var(--t-md);color:var(--verde-dark);font-weight:700;letter-spacing:.02em}
-.summary-head .count{font-size:var(--t-xs);color:var(--tinta-soft);font-weight:200;margin-top:2px;letter-spacing:.05em}
+.summary-head .count{font-size:var(--t-xs);color:var(--tinta-soft);font-weight:var(--fino,200);margin-top:2px;letter-spacing:calc(.05em*var(--aire,1))}
 .summary-items{max-height:340px;overflow-y:auto;padding:8px 0}
 .summary-items::-webkit-scrollbar{width:6px}
 .summary-items::-webkit-scrollbar-thumb{background:var(--linea);border-radius:6px}
 .summary-item{display:grid;grid-template-columns:60px 1fr auto;gap:14px;padding:12px 24px;align-items:center}
 .summary-item img{width:60px;height:60px;object-fit:cover;border-radius:var(--radius-sm);background:var(--crema-2)}
-.summary-item .info h4{margin:0 0 3px;font-size:var(--t-sm);color:var(--verde-dark);font-weight:200}
-.summary-item .info .meta{font-size:var(--t-2xs);color:var(--tinta-soft);text-transform:uppercase;letter-spacing:.08em}
+.summary-item .info h4{margin:0 0 3px;font-size:var(--t-sm);color:var(--verde-dark);font-weight:var(--fino,200)}
+.summary-item .info .meta{font-size:var(--t-2xs);color:var(--tinta-soft);text-transform:uppercase;letter-spacing:calc(.08em*var(--aire,1))}
 .summary-item .info .meta .sep{margin:0 6px;opacity:.4}
 .summary-item .sub{font-size:var(--t-md);color:var(--cobre-dark);font-weight:700;text-align:right}
 .summary-totals{padding:18px 24px;border-top:1px solid var(--linea);background:var(--crema)}
-.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:var(--t-md);margin-bottom:10px;color:var(--tinta-soft);font-weight:200}
+.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:var(--t-md);margin-bottom:10px;color:var(--tinta-soft);font-weight:var(--fino,200)}
 .summary-row:last-child{margin-bottom:0}
 .summary-row.total{padding-top:14px;border-top:1px solid var(--linea);margin-top:14px}
-.summary-row.total span:first-child{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--verde-dark)}
+.summary-row.total span:first-child{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:calc(.14em*var(--aire,1));font-weight:700;color:var(--verde-dark)}
 .summary-row.total span:last-child{font-size:var(--t-2xl);font-weight:700;color:var(--verde-dark)}
 
 /* ALERT */
@@ -206,8 +206,8 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 .success-icon{width:80px;height:80px;border-radius:50%;background:var(--cobre-dark);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:var(--t-3xl)}
 .success-icon svg{width:40px;height:40px;stroke-width:2.5}
 .success-card h2{margin:0 0 12px;font-size:var(--t-2xl);color:var(--verde-dark);font-weight:700}
-.success-card p{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 8px;font-weight:200;line-height:1.7}
-.success-card .ref{display:inline-block;margin-top:14px;padding:6px 14px;background:var(--crema-2);border-radius:2px;font-size:var(--t-sm);color:var(--verde-dark);font-weight:400;letter-spacing:.05em}
+.success-card p{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 8px;font-weight:var(--fino,200);line-height:1.7}
+.success-card .ref{display:inline-block;margin-top:14px;padding:6px 14px;background:var(--crema-2);border-radius:2px;font-size:var(--t-sm);color:var(--verde-dark);font-weight:400;letter-spacing:calc(.05em*var(--aire,1))}
 .success-actions{display:flex;flex-direction:column;gap:10px;margin-top:32px}
 .tr h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:var(--t-3xl)}
 .tr-dato{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);text-align:left}
@@ -218,7 +218,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 .tr-dato button{min-height:44px;padding:0 12px;border:1px solid var(--linea);border-radius:2px;background:#fff;color:var(--cobre-dark);font:inherit;font-size:var(--t-sm);cursor:pointer}
 #trQr{display:block;width:min(100%,260px);height:auto;margin:22px auto 4px}
 #trQrGuardar{display:inline-flex;align-items:center;min-height:44px;color:var(--cobre-dark);font-size:var(--t-sm);text-decoration:underline;text-underline-offset:3px}
-.success-card .tr-nota{font-size:var(--t-sm);font-weight:300}
+.success-card .tr-nota{font-size:var(--t-sm);font-weight:var(--fino,300)}
 .tr-archivo{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;padding:0 14px;border:1px dashed var(--cobre-dark);border-radius:2px;color:var(--cobre-dark);cursor:pointer;overflow-wrap:anywhere}
 .tr-archivo input{position:absolute;opacity:0;width:1px;height:1px}
 .tr-archivo:focus-within{outline:2px solid var(--cobre-dark);outline-offset:2px}
@@ -226,7 +226,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 #trEnviar:disabled{opacity:.45;cursor:not-allowed}
 
 /* FOOTER */
-.co-footer{text-align:center;padding:30px 20px;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:200;letter-spacing:.05em;border-top:1px solid var(--linea);background:var(--crema-2)}
+.co-footer{text-align:center;padding:30px 20px;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:var(--fino,200);letter-spacing:calc(.05em*var(--aire,1));border-top:1px solid var(--linea);background:var(--crema-2)}
 .co-footer .secure{display:inline-flex;align-items:center;gap:6px;color:var(--cobre-dark);font-weight:400;margin-bottom:6px}
 .co-footer .secure svg{width:14px;height:14px}
 
@@ -239,7 +239,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 @media(max-width:640px){.wa-float{width:44px;height:44px;bottom:18px;right:18px}.wa-float svg{width:22px;height:22px}}
 
 /* BOTÓN LLAMAR AHORA — píldora apilada justo encima de WhatsApp (mismo eje derecho) */
-.call-float{position:fixed;bottom:88px;right:26px;z-index:90;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(87,41,50,.92);color:#fff;display:inline-flex;align-items:center;gap:10px;font-size:var(--t-2xs);letter-spacing:.16em;text-transform:uppercase;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px -4px rgba(87,41,50,.45),0 1px 3px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1)}
+.call-float{position:fixed;bottom:88px;right:26px;z-index:90;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(87,41,50,.92);color:#fff;display:inline-flex;align-items:center;gap:10px;font-size:var(--t-2xs);letter-spacing:calc(.16em*var(--aire,1));text-transform:uppercase;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px -4px rgba(87,41,50,.45),0 1px 3px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1)}
 .call-float:hover{background:var(--verde-dark);transform:translateY(-3px);box-shadow:0 10px 24px -6px rgba(43,33,27,.5),0 2px 6px rgba(0,0,0,.12),inset 0 0 0 1px rgba(255,255,255,.14)}
 .call-float:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .call-float svg{width:18px;height:18px;stroke-width:1.7;flex:none;transition:transform .35s cubic-bezier(.4,0,.2,1)}
@@ -271,7 +271,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 @media(max-width:640px){
   .hm-bar{column-gap:8px}
   .hm-right{gap:6px}
-  .hm-back{gap:7px;padding:0 8px 0 6px;margin-left:-6px;letter-spacing:.12em}
+  .hm-back{gap:7px;padding:0 8px 0 6px;margin-left:-6px;letter-spacing:calc(.12em*var(--aire,1))}
   .hm-back svg{width:15px;height:15px}
 }
 /* Pantallas de 320px: no cabe la palabra; queda la flecha (aria-label),
@@ -294,7 +294,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 .hm-panel{position:fixed;top:0;right:0;bottom:0;z-index:1001;width:min(86vw,360px);display:flex;flex-direction:column;background:var(--crema);box-shadow:-24px 0 48px -24px rgba(43,33,27,.35);transform:translateX(104%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));transition:transform var(--d-3) var(--c-autor),visibility 0s linear var(--d-3)}
 .hm-panel.is-open{transform:none;visibility:visible;transition:transform var(--d-3) var(--c-autor),visibility 0s}
 .hm-panel-head{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-bottom:12px;border-bottom:1px solid var(--linea)}
-.hm-kicker{font-size:var(--t-2xs);letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-soft)}
+.hm-kicker{font-size:var(--t-2xs);letter-spacing:calc(.22em*var(--aire,1));text-transform:uppercase;color:var(--tinta-soft)}
 .hm-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:none;border-radius:2px;color:var(--tinta);cursor:pointer}
 .hm-close svg{width:20px;height:20px}
 .hm-links{display:flex;flex-direction:column}
@@ -591,7 +591,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
     </div>
     <h2>Esperando tu pago</h2>
     <p>Te abrimos la pasarela de pago en otra ventana. <strong>Completa el pago</strong> para confirmar tu pedido.</p>
-    <p style="font-size:12px;color:var(--tinta-soft);margin-top:14px">Tu pedido aún <b>no se ha registrado</b>. Solo lo procesaremos cuando el pago sea aprobado.</p>
+    <p style="font-size:max(12px,var(--minimo,0px));color:var(--tinta-soft);margin-top:14px">Tu pedido aún <b>no se ha registrado</b>. Solo lo procesaremos cuando el pago sea aprobado.</p>
     <div class="success-actions">
       <a class="btn btn-primary" id="btnCompletarPago" href="checkout.html">Completar el pago</a>
       <a class="btn btn-secondary" href="https://wa.me/573116214726?text=Hola%20Felipe!%20Tuve%20un%20problema%20al%20pagar%20en%20la%20p%C3%A1gina%20y%20quiero%20terminar%20mi%20compra." target="_blank" rel="noopener">Terminar por WhatsApp</a>
@@ -608,7 +608,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
     </div>
     <h2>Pago en proceso</h2>
     <p>Tu pago está siendo procesado por el banco. Te notificaremos cuando se confirme.</p>
-    <p style="font-size:12px;color:var(--tinta-soft);margin-top:14px">Esto puede tardar unos minutos. Recibirás un correo de confirmación cuando el pago se complete.</p>
+    <p style="font-size:max(12px,var(--minimo,0px));color:var(--tinta-soft);margin-top:14px">Esto puede tardar unos minutos. Recibirás un correo de confirmación cuando el pago se complete.</p>
     <div class="ref" id="pendingRef"></div>
     <div class="success-actions">
       <a href="index.html" class="btn btn-primary">Volver al inicio</a>
@@ -624,7 +624,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
     </div>
     <h2>El pago no se completó</h2>
     <p>Tu pago fue rechazado o cancelado. <strong>No te preocupes</strong>: no se registró ningún pedido ni se te cobró nada.</p>
-    <p style="font-size:12px;color:var(--tinta-soft);margin-top:14px" id="failedRef"></p>
+    <p style="font-size:max(12px,var(--minimo,0px));color:var(--tinta-soft);margin-top:14px" id="failedRef"></p>
     <div class="success-actions">
       <a href="customer-info.html" class="btn btn-primary">Intentar de nuevo</a>
       <a href="https://wa.me/573116214726?text=Hola%20Felipe!%20Tuve%20un%20problema%20con%20mi%20pago." target="_blank" rel="noopener" class="btn btn-secondary">Pedir ayuda por WhatsApp</a>

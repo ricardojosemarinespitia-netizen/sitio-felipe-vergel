@@ -75,13 +75,13 @@ window.fvImg=(function(){
      ningun font-family del sitio, y repetia display=swap tres veces. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 <script src="perfil.js?v=20261128vip" defer></script>
-<link rel="stylesheet" href="tokens.css?v=4">
+<link rel="stylesheet" href="tokens.css?v=5">
 <style>
 /* overscroll-behavior-y: evita que el navegador integrado de Instagram/Facebook
    se robe el swipe vertical para su propio gesto de "pull" (mismo arreglo que
    index.html). */
 html{overscroll-behavior-y:contain}
-body{font-family:'Jost',-apple-system,sans-serif;font-weight:300;color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+body{font-family:'Jost',-apple-system,sans-serif;font-weight:var(--fino,300);color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
 h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
 /* 16px LITERAL, no un token: por debajo de 16px iOS hace zoom automatico al
    enfocar el campo y descuadra el formulario. Es la unica excepcion
@@ -124,13 +124,13 @@ input,select,textarea{font-family:inherit;font-size:16px}
 
 .ci-title{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:var(--t-4xl);color:var(--verde-dark);font-weight:500;letter-spacing:.005em;line-height:1.06;font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 .ci-title .acc{color:var(--cobre-dark);font-weight:400;font-style:italic}
-.ci-sub{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 36px;font-weight:300;line-height:1.7}
+.ci-sub{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 36px;font-weight:var(--fino,300);line-height:1.7}
 
 /* FORM */
 .ci-form{display:flex;flex-direction:column;gap:32px}
 .ci-section{background:#fff;padding:32px;border-radius:var(--radius-lg);border:1px solid var(--linea);box-shadow:var(--shadow-sm)}
 .ci-section h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:var(--t-2xl);color:var(--verde-dark);font-weight:500;letter-spacing:.005em;line-height:1.15}
-.ci-section .ci-section-sub{font-size:var(--t-sm);color:var(--tinta-soft);margin:0 0 22px;font-weight:300}
+.ci-section .ci-section-sub{font-size:var(--t-sm);color:var(--tinta-soft);margin:0 0 22px;font-weight:var(--fino,300)}
 @media(max-width:640px){.ci-section{padding:22px 18px;border-radius:var(--radius)}.ci-section h3{font-size:var(--t-lg)}.ci-section .ci-section-sub{margin-bottom:18px;font-size:var(--t-xs)}}
 @media(max-width:640px){.ci-form{gap:20px}}
 
@@ -138,7 +138,7 @@ label{display:block;font-size:var(--t-2xs);letter-spacing:var(--track-label);tex
 /* max(16px, …): por debajo de 16px iOS hace zoom automatico al enfocar el campo
    y descoloca el formulario. --t-lg baja a ~15px en moviles estrechos, asi que
    el max() conserva la escala en escritorio (16,5px) y garantiza el minimo. */
-input[type="text"],input[type="email"],input[type="tel"],select{width:100%;padding:14px 16px;border:1px solid var(--linea);border-radius:var(--radius-sm);font-family:inherit;font-size:max(16px, var(--t-lg));color:var(--tinta);background:var(--crema);transition:border-color var(--d-2) var(--c-autor),background var(--d-2) var(--c-autor),box-shadow var(--d-2) var(--c-autor);font-weight:300;min-height:48px}
+input[type="text"],input[type="email"],input[type="tel"],select{width:100%;padding:14px 16px;border:1px solid var(--linea);border-radius:var(--radius-sm);font-family:inherit;font-size:max(16px, var(--t-lg));color:var(--tinta);background:var(--crema);transition:border-color var(--d-2) var(--c-autor),background var(--d-2) var(--c-autor),box-shadow var(--d-2) var(--c-autor);font-weight:var(--fino,300);min-height:48px}
 input:focus,select:focus{outline:none;border-color:var(--cobre-dark);background:#fff;box-shadow:0 0 0 3px rgba(138,74,43,.10)}
 @media(max-width:640px){
   input[type="text"],input[type="email"],input[type="tel"],select{font-size:max(16px, var(--t-lg));padding:13px 14px}
@@ -151,7 +151,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 @media(max-width:560px){.row,.row-3{grid-template-columns:1fr}}
 .field-err{display:none;color:#d32f2f;font-size:var(--t-xs);margin-top:4px;font-weight:400}
 .field-err.show{display:block}
-.check-line{display:flex;align-items:flex-start;gap:10px;font-size:var(--t-md);color:var(--tinta);font-weight:200;cursor:pointer;line-height:1.5;text-transform:none;letter-spacing:0}
+.check-line{display:flex;align-items:flex-start;gap:10px;font-size:var(--t-md);color:var(--tinta);font-weight:var(--fino,200);cursor:pointer;line-height:1.5;text-transform:none;letter-spacing:0}
 /* 13x13 nativo era el control mas pequeno del embudo de compra. 20x20 con
    area de toque holgada; accent-color pasa a --cobre-dark para que la marca
    de verificado se lea sobre blanco (2.71:1 -> 5.88:1). */
@@ -164,13 +164,13 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 .delivery-opt:hover{border-color:var(--cobre-dark);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .delivery-opt.active{border-color:var(--cobre);background:rgba(243,207,179,.18);box-shadow:0 0 0 1px var(--cobre),var(--shadow-sm)}
 .delivery-opt .opt-title{font-size:var(--t-md);font-weight:500;color:var(--verde-dark);letter-spacing:.01em}
-.delivery-opt .opt-desc{font-size:var(--t-xs);color:var(--tinta-soft);font-weight:300;line-height:1.5}
+.delivery-opt .opt-desc{font-size:var(--t-xs);color:var(--tinta-soft);font-weight:var(--fino,300);line-height:1.5}
 .delivery-opt.active .opt-title{color:var(--cobre-dark)}
 
 /* ACTIONS */
 .ci-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .btn{width:100%;padding:16px 24px;border-radius:2px;font-size:var(--t-xs);letter-spacing:var(--track-ui);text-transform:uppercase;font-weight:500;cursor:pointer;transition:background var(--d-3) var(--c-autor),color var(--d-3) var(--c-autor),transform var(--d-3) var(--c-autor),box-shadow var(--d-3) var(--c-autor),border-color var(--d-3) var(--c-autor);border:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px}
-@media(max-width:640px){.btn{padding:15px 20px;font-size:var(--t-2xs);letter-spacing:.16em}}
+@media(max-width:640px){.btn{padding:15px 20px;font-size:var(--t-2xs);letter-spacing:calc(.16em*var(--aire,1))}}
 .btn-primary{background:var(--verde);color:#fff;box-shadow:var(--shadow-cta)}
 .btn-primary:hover{background:var(--verde-dark);transform:translateY(-1px);box-shadow:0 14px 32px -14px rgba(43,33,27,.5)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -190,8 +190,8 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 .summary-items::-webkit-scrollbar-thumb{background:var(--linea);border-radius:6px}
 .summary-item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:14px 24px;align-items:center}
 .summary-item img{width:64px;height:64px;object-fit:cover;border-radius:var(--radius-sm);background:var(--crema-2)}
-.summary-item .info h4{margin:0 0 3px;font-size:var(--t-md);color:var(--verde-dark);font-weight:200}
-.summary-item .info .meta{font-size:var(--t-2xs);color:var(--tinta-soft);text-transform:uppercase;letter-spacing:.08em}
+.summary-item .info h4{margin:0 0 3px;font-size:var(--t-md);color:var(--verde-dark);font-weight:var(--fino,200)}
+.summary-item .info .meta{font-size:var(--t-2xs);color:var(--tinta-soft);text-transform:uppercase;letter-spacing:calc(.08em*var(--aire,1))}
 .summary-item .info .meta .sep{margin:0 6px;opacity:.4}
 .summary-item .sub{font-size:var(--t-md);color:var(--cobre-dark);font-weight:700;text-align:right}
 .summary-item .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -203,24 +203,24 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 /* Antes casi invisible (gris claro, 200 de peso): con el precio arriba en
    cobre y esto perdido debajo, a nadie le quedaba claro como sacar una
    pieza. Mismo color del precio para que se note que es una accion real. */
-.item-remove{font-size:var(--t-2xs);letter-spacing:.06em;text-transform:uppercase;color:var(--cobre-dark);font-weight:700;display:inline-flex;align-items:center;gap:4px;transition:color .15s}
+.item-remove{font-size:var(--t-2xs);letter-spacing:calc(.06em*var(--aire,1));text-transform:uppercase;color:var(--cobre-dark);font-weight:700;display:inline-flex;align-items:center;gap:4px;transition:color .15s}
 .item-remove:hover{color:#b91c1c}
 .item-remove svg{width:11px;height:11px}
 .summary-empty{padding:50px 24px;text-align:center;color:var(--tinta-soft);font-size:var(--t-sm)}
 .summary-totals{padding:18px 24px;border-top:1px solid var(--linea);background:var(--crema)}
-.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:var(--t-md);margin-bottom:10px;color:var(--tinta-soft);font-weight:200}
+.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:var(--t-md);margin-bottom:10px;color:var(--tinta-soft);font-weight:var(--fino,200)}
 .summary-row:last-child{margin-bottom:0}
 .summary-row.total{padding-top:14px;border-top:1px solid var(--linea);margin-top:14px}
-.summary-row.total span:first-child{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--verde-dark)}
+.summary-row.total span:first-child{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:calc(.14em*var(--aire,1));font-weight:700;color:var(--verde-dark)}
 .summary-row.total span:last-child{font-size:var(--t-xl);font-weight:700;color:var(--verde-dark)}
-.summary-note{padding:14px 24px 22px;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:200;line-height:1.6;background:var(--crema);border-top:1px dashed var(--linea)}
+.summary-note{padding:14px 24px 22px;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:var(--fino,200);line-height:1.6;background:var(--crema);border-top:1px dashed var(--linea)}
 
 /* ALERT */
 .alert{background:rgba(211,47,47,.06);border:1px solid rgba(211,47,47,.25);color:#a82a2a;padding:14px 16px;border-radius:var(--radius-sm);font-size:var(--t-sm);margin-bottom:20px;display:none;font-weight:400}
 .alert.show{display:block}
 
 /* FOOTER */
-.ci-footer{text-align:center;padding:30px 20px;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:200;letter-spacing:.05em;border-top:1px solid var(--linea);background:var(--crema-2)}
+.ci-footer{text-align:center;padding:30px 20px;font-size:var(--t-xs);color:var(--tinta-soft);font-weight:var(--fino,200);letter-spacing:calc(.05em*var(--aire,1));border-top:1px solid var(--linea);background:var(--crema-2)}
 .ci-footer .secure{display:inline-flex;align-items:center;gap:6px;color:var(--cobre-dark);font-weight:400;margin-bottom:6px}
 .ci-footer .secure svg{width:14px;height:14px}
 
@@ -233,7 +233,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 @media(max-width:640px){.wa-float{width:44px;height:44px;bottom:18px;right:18px}.wa-float svg{width:22px;height:22px}}
 
 /* BOTÓN LLAMAR AHORA — píldora apilada justo encima de WhatsApp (mismo eje derecho) */
-.call-float{position:fixed;bottom:88px;right:26px;z-index:90;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(87,41,50,.92);color:#fff;display:inline-flex;align-items:center;gap:10px;font-size:var(--t-2xs);letter-spacing:.16em;text-transform:uppercase;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px -4px rgba(87,41,50,.45),0 1px 3px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1)}
+.call-float{position:fixed;bottom:88px;right:26px;z-index:90;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(87,41,50,.92);color:#fff;display:inline-flex;align-items:center;gap:10px;font-size:var(--t-2xs);letter-spacing:calc(.16em*var(--aire,1));text-transform:uppercase;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px -4px rgba(87,41,50,.45),0 1px 3px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .35s cubic-bezier(.4,0,.2,1),background .35s cubic-bezier(.4,0,.2,1),box-shadow .35s cubic-bezier(.4,0,.2,1)}
 .call-float:hover{background:var(--verde-dark);transform:translateY(-3px);box-shadow:0 10px 24px -6px rgba(43,33,27,.5),0 2px 6px rgba(0,0,0,.12),inset 0 0 0 1px rgba(255,255,255,.14)}
 .call-float:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .call-float svg{width:18px;height:18px;stroke-width:1.7;flex:none;transition:transform .35s cubic-bezier(.4,0,.2,1)}
@@ -265,7 +265,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 @media(max-width:640px){
   .hm-bar{column-gap:8px}
   .hm-right{gap:6px}
-  .hm-back{gap:7px;padding:0 8px 0 6px;margin-left:-6px;letter-spacing:.12em}
+  .hm-back{gap:7px;padding:0 8px 0 6px;margin-left:-6px;letter-spacing:calc(.12em*var(--aire,1))}
   .hm-back svg{width:15px;height:15px}
 }
 /* Pantallas de 320px: no cabe la palabra; queda la flecha (aria-label),
@@ -288,7 +288,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 .hm-panel{position:fixed;top:0;right:0;bottom:0;z-index:1001;width:min(86vw,360px);display:flex;flex-direction:column;background:var(--crema);box-shadow:-24px 0 48px -24px rgba(43,33,27,.35);transform:translateX(104%);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));transition:transform var(--d-3) var(--c-autor),visibility 0s linear var(--d-3)}
 .hm-panel.is-open{transform:none;visibility:visible;transition:transform var(--d-3) var(--c-autor),visibility 0s}
 .hm-panel-head{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-bottom:12px;border-bottom:1px solid var(--linea)}
-.hm-kicker{font-size:var(--t-2xs);letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-soft)}
+.hm-kicker{font-size:var(--t-2xs);letter-spacing:calc(.22em*var(--aire,1));text-transform:uppercase;color:var(--tinta-soft)}
 .hm-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:none;border-radius:2px;color:var(--tinta);cursor:pointer}
 .hm-close svg{width:20px;height:20px}
 .hm-links{display:flex;flex-direction:column}
@@ -586,23 +586,23 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 
     <!-- CAMPO CÓDIGO DE DESCUENTO -->
     <div style="padding:16px 24px;border-top:1px solid var(--linea)">
-      <div id="discountToggleBtn" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--cobre-dark);font-weight:200;user-select:none" onclick="document.getElementById('discountInputArea').style.display=document.getElementById('discountInputArea').style.display==='none'?'block':'none'">
+      <div id="discountToggleBtn" style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:max(12px,var(--minimo,0px));color:var(--cobre-dark);font-weight:var(--fino,200);user-select:none" onclick="document.getElementById('discountInputArea').style.display=document.getElementById('discountInputArea').style.display==='none'?'block':'none'">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/><circle cx="12" cy="14" r="2"/></svg>
         ¿Tienes un código de descuento?
       </div>
       <div id="discountInputArea" style="display:none;margin-top:10px">
         <div style="display:flex;gap:8px">
           <input type="text" id="discountCode" placeholder="FV10-XXXXXXX" maxlength="12" autocomplete="off" aria-label="Código de descuento"
-            style="flex:1;padding:10px 14px;border:1.5px solid var(--linea);border-radius:2px;font-family:inherit;font-size:13px;color:var(--tinta);background:var(--crema-2);outline:none;transition:border-color .2s;text-transform:uppercase;letter-spacing:.06em;font-weight:200"
+            style="flex:1;padding:10px 14px;border:1.5px solid var(--linea);border-radius:2px;font-family:inherit;font-size:13px;color:var(--tinta);background:var(--crema-2);outline:none;transition:border-color .2s;text-transform:uppercase;letter-spacing:calc(.06em*var(--aire,1));font-weight:var(--fino,200)"
             oninput="this.value=this.value.toUpperCase()"
             onfocus="this.style.borderColor='var(--cobre)'"
             onblur="this.style.borderColor='var(--linea)'">
           <button onclick="aplicarCodigo()" id="applyDiscountBtn"
-            style="padding:10px 16px;border-radius:2px;background:var(--verde);color:#fff;border:none;cursor:pointer;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;font-family:inherit;white-space:nowrap;transition:background .2s"
+            style="padding:10px 16px;border-radius:2px;background:var(--verde);color:#fff;border:none;cursor:pointer;font-size:max(11px,var(--minimo,0px));letter-spacing:calc(.1em*var(--aire,1));text-transform:uppercase;font-weight:700;font-family:inherit;white-space:nowrap;transition:background .2s"
             onmouseover="this.style.background='var(--verde-dark)'"
             onmouseout="this.style.background='var(--verde)'">Aplicar</button>
         </div>
-        <div id="discountMsg" role="status" aria-live="polite" style="font-size:12px;margin-top:8px;font-family:'Jost',-apple-system,sans-serif;font-style:normal;line-height:1.5"></div>
+        <div id="discountMsg" role="status" aria-live="polite" style="font-size:max(12px,var(--minimo,0px));margin-top:8px;font-family:'Jost',-apple-system,sans-serif;font-style:normal;line-height:1.5"></div>
       </div>
     </div>
 
