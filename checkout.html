@@ -465,7 +465,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
             <div class="pay-info">
               <h4>Tarjeta o PSE</h4>
               <p>Pago seguro vía Wompi. Procesamiento inmediato.</p>
-              <p id="cuotasBanco" hidden><strong style="font-weight:500;color:var(--cobre-dark)">4&nbsp;cuotas con 0&nbsp;% de interés</strong>: en Wompi elige «Compra y Paga Después». Sujeto a aprobación del banco.</p>
+              <p id="cuotasBanco" hidden><strong style="font-weight:500;color:var(--cobre-dark)">4&nbsp;cuotas con 0&nbsp;% de interés</strong>: en Wompi toca «Paga con crédito» y luego «Compra y Paga Después Bancolombia». Sujeto a aprobación del banco.</p>
             </div>
             <div class="pay-check"></div>
           </button>
@@ -571,13 +571,13 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
       <img id="trQr" alt="Código QR Bre-B para pagarle a Felipe Vergel" width="260" height="260">
       <a id="trQrGuardar" download="qr-felipe-vergel.png">Guardar el QR</a>
       <p class="tr-nota">Antes de confirmar, tu banco te muestra parte del nombre de quien recibe. Revisa que sea Felipe.</p>
-      <label class="tr-archivo"><input type="file" id="trArchivo" accept="image/*,application/pdf"><span id="trNombre">Adjuntar comprobante</span></label>
+      <label class="tr-archivo"><input type="file" id="trArchivo" accept="image/*,application/pdf"><span id="trNombre">Adjuntar comprobante (opcional)</span></label>
       <p class="tr-aviso" id="trAviso" role="alert"></p>
-      <button type="button" class="btn btn-primary" id="trEnviar" disabled>Enviar comprobante</button>
+      <button type="button" class="btn btn-primary" id="trEnviar">Ya transferí</button>
     </div>
     <div id="trListo" hidden>
       <h2>Estamos verificando tu pago</h2>
-      <p>Recibimos tu comprobante. Felipe revisa que el dinero haya entrado y te confirmamos la compra por correo.</p>
+      <p>Felipe revisa que el dinero haya entrado y te confirmamos la compra por correo.</p>
       <div class="success-actions"><a href="index.html" class="btn btn-primary">Volver al inicio</a></div>
     </div>
   </div>
@@ -1179,8 +1179,8 @@ function verTransferencia(pedido){
   const f=$("#trArchivo"),env=$("#trEnviar"),av=$("#trAviso");
   f.onchange=()=>{
     const a=f.files[0];env.disabled=true;av.textContent="";
-    $("#trNombre").textContent=a?a.name:"Adjuntar comprobante";
-    if(!a)return;
+    $("#trNombre").textContent=a?a.name:"Adjuntar comprobante (opcional)";
+    if(!a){env.disabled=false;return}
     if(!/^image\/|^application\/pdf$/.test(a.type))av.textContent="El comprobante debe ser una imagen o un PDF.";
     else env.disabled=false;
   };
@@ -1188,10 +1188,10 @@ function verTransferencia(pedido){
     env.disabled=true;env.textContent="Enviando…";av.textContent="";
     let r=null;
     try{
-      const base64=await comprobanteBase64(f.files[0]);
+      const a=f.files[0],base64=a?await comprobanteBase64(a):"";
       if(base64.length>4*1024*1024*4/3+8)throw new Error("grande");
       r=await fetch(TRANSF_API,{method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({pedido:datosPedido(pedido),comprobante:{nombre:f.files[0].name.slice(0,80),base64}})});
+        body:JSON.stringify({pedido:datosPedido(pedido),comprobante:a?{nombre:a.name.slice(0,80),base64}:null})});
       if(!r.ok)throw new Error(String(r.status));
       try{localStorage.removeItem("fv_transf")}catch(e){}
       history.replaceState(null,"",location.pathname);
@@ -1200,10 +1200,10 @@ function verTransferencia(pedido){
       console.error("Comprobante:",e);
       av.textContent=e.message==="grande"||e.message==="413"?"El archivo pesa demasiado. Prueba con una captura de pantalla."
         :e.message==="400"?"No pudimos leer ese archivo. Prueba con una captura de pantalla."
-        :"No pudimos enviar el comprobante. Inténtalo de nuevo o escríbenos por WhatsApp con tu número de pedido.";
+        :"No pudimos avisarle a Felipe. Inténtalo de nuevo o escríbenos por WhatsApp con tu número de pedido.";
       env.disabled=false;
     }
-    env.textContent="Enviar comprobante";
+    env.textContent="Ya transferí";
   };
 }
 // Las fotos se achican antes de subir; si el navegador no puede (o es PDF), va el original.
