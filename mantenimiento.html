@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3ECE1">
+<title>Volvemos en unos minutos · Felipe Vergel</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 24px;background:#F3ECE1;color:#3A2A26;font-family:Jost,sans-serif;font-weight:300;text-align:center}
+main{max-width:520px}
+img{width:190px;height:auto;margin-bottom:44px}
+h1{margin:0 0 18px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(38px,10vw,58px);line-height:1.05;text-wrap:balance}
+h1 em{color:#9C4A2F}
+p{margin:0 0 32px;font-size:18px;line-height:1.6;text-wrap:pretty}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:2px;background:#9C4A2F;color:#fff;font-weight:500;font-size:16px;text-decoration:none}
+a:focus-visible{outline:3px solid #3A2A26;outline-offset:3px}
+small{display:block;margin-top:26px;font-size:15px;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/logo/LOGO3_FV_LADRILLO.webp" alt="Felipe Vergel, arte en vidrio">
+  <h1>Estamos en mantenimiento, <em>volvemos en unos minutos</em></h1>
+  <p>Estamos haciendo mejoras en la tienda. Si quieres una pieza o tienes un pedido en camino, escríbenos y te atendemos.</p>
+  <a href="https://wa.me/573116214726">Escribir por WhatsApp</a>
+  <small>Esta página se actualiza sola cuando la tienda vuelva.</small>
+</main>
+<script>
+// Cada 30 s mira si ya se apago el mantenimiento y devuelve a la persona a donde estaba.
+function volver(){
+  fetch("/products.js?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+    if(!/FV_MANTENIMIENTO=\{activo:false\}/.test(t))return;
+    var de=new URLSearchParams(location.search).get("de")||"/";
+    location.replace(/^\/(?![\/\\])/.test(de)&&de.indexOf("mantenimiento")<0?de:"/");
+  }).catch(function(){});
+}
+if(new URLSearchParams(location.search).has("de")){
+  setInterval(volver,30000);
+  // El celular frena el reloj con la pestana en segundo plano: al volver, revisa de una.
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)volver()});
+}
+</script>
+</body>
+</html>

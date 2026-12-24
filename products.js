@@ -1,3 +1,16 @@
+// MANTENIMIENTO: con activo:true el publico ve /mantenimiento.html. Para probar
+// la web real se entra con ?prueba=si (dura hasta cerrar la pestana). Quien viene
+// de pagar (?id=, ?pago=) nunca se desvia. Al prenderlo o apagarlo, subir ?v=.
+window.FV_MANTENIMIENTO={activo:true};
+(function(){
+  if(typeof location==="undefined")return; // generadores de Node
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get("prueba")==="si")sessionStorage.setItem("fv_prueba","1");
+    if(!window.FV_MANTENIMIENTO.activo||q.has("id")||q.has("pago")||sessionStorage.getItem("fv_prueba"))return;
+  }catch(e){if(!window.FV_MANTENIMIENTO.activo)return}
+  location.replace("/mantenimiento.html?de="+encodeURIComponent(location.pathname));
+})();
 const PRODUCTS=[
   {
     "id": "lampara-caribe-brisa",
@@ -1504,6 +1517,19 @@ const PRODUCTS=[
       "img/centro-mesa-esfera/centro-mesa-esfera-03.jpg"
     ],
     "colorImages": {"Azul": 0, "Verde agua": 1}
+  },
+  {
+    "id": "portavasos-prueba",
+    "sku": "PRUEBA-01",
+    "cat": "portavasos",
+    "name": "Portavasos de prueba",
+    "hidden": true,
+    "price": 2000,
+    "size": "Solo para probar pagos",
+    "materials": "No se despacha",
+    "colors": ["Azul"],
+    "uses": "Pieza interna para comprobar los pagos. No es una venta real.",
+    "images": ["img/portavasos-cuadrados/portavasos-cuadrados-01.jpg?v=3"]
   }
 ];
 
@@ -1641,6 +1667,14 @@ function fvLineaHTML(i){
 //  wompi-sign (solo el que de verdad da el descuento).
 // ============================================================================
 window.FV_VIP={pct:20};
+// Transferencia directa a Felipe (sin pasarela): 4 % menos sobre las piezas.
+// Se suma al 10 % de primera compra (FV10): el 4 % va sobre lo que queda.
+// No se suma a FV20, FV15 ni Black Friday. Espejo de recalcularTotal (servidor).
+window.FV_TRANSF={activo:true,pct:4,llave:"@felipe737",qr:"/img/pago/qr-breb.png"};
+function fvPagoGuardado(){try{return localStorage.getItem("fv_forma_pago")==="transferencia"&&window.FV_TRANSF.activo?"transferencia":""}catch(e){return ""}}
+function fvGuardarPago(m){try{m==="transferencia"?localStorage.setItem("fv_forma_pago",m):localStorage.removeItem("fv_forma_pago")}catch(e){}}
+// Precio de UNA pieza por transferencia (sin rebaja si ya hay Black Friday).
+function fvPrecioTransf(pr){return window.FV_TRANSF.activo&&!pr.activo?pr.final-Math.round(pr.final*window.FV_TRANSF.pct/100):pr.final}
 function fvTipoCodigo(code){
   code=String(code||"").trim().toUpperCase();
   if(/^FV20-[A-Z0-9]{7}$/.test(code))return "vip";
@@ -1648,11 +1682,11 @@ function fvTipoCodigo(code){
   if(/^FV15-[A-Z0-9]{7}$/.test(code))return "club";
   return "";
 }
-function fvResumen(cart,metodo,cod){
+function fvResumen(cart,metodo,cod,pago){
   var tot=fvTotalesCarrito(cart);
   var tipo=cod&&cod.code?cod.tipo:"";
   var r={subtotalLista:tot.lista,descuentoBF:0,subtotal:0,descuento:0,envio:0,total:0,
-         tipo:"ninguno",pctCodigo:0,codigoPago:null,codigoIgualQueBF:false,codigoMenorQueBF:false,bfActivo:fvBFActivo()};
+         descuentoTransf:0,tipo:"ninguno",pctCodigo:0,codigoPago:null,codigoIgualQueBF:false,codigoMenorQueBF:false,bfActivo:fvBFActivo()};
   if(tipo==="vip"){
     r.subtotal=tot.lista;r.descuento=Math.round(tot.lista*0.20);r.tipo="vip";r.pctCodigo=20;r.codigoPago=cod.code;
   }else if(tipo==="circulo"&&r.bfActivo){
@@ -1665,6 +1699,11 @@ function fvResumen(cart,metodo,cod){
     r.subtotal=tot.final;r.descuentoBF=tot.ahorro;r.descuento=Math.round(tot.final*0.15);r.tipo="club";r.pctCodigo=15;r.codigoPago=cod.code;
   }else{
     r.subtotal=tot.final;r.descuentoBF=tot.ahorro;r.tipo=tot.ahorro>0?"bf":"ninguno";
+  }
+  if(pago==="transferencia"&&window.FV_TRANSF.activo&&(r.tipo==="ninguno"||r.tipo==="circulo")){
+    r.descuentoTransf=Math.round((r.subtotal-r.descuento)*window.FV_TRANSF.pct/100);
+    r.descuento+=r.descuentoTransf;
+    if(r.tipo==="ninguno")r.tipo="transferencia";
   }
   r.envio=fvEnvio(r.subtotal-r.descuento,metodo==="bucaramanga"?"bucaramanga":"domicilio");
   r.total=r.subtotal-r.descuento+r.envio;

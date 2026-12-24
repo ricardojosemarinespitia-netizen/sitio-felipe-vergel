@@ -29,6 +29,10 @@
     barra.querySelector('.pm-envio').textContent = (envio && envio !== '—' ? 'Envío ' + envio + ' · ' : '') + 'entrega en 8 días hábiles';
     barra.querySelector('.pm-total').textContent = texto('sumTotal');
     ir.disabled = boton.disabled;
+    // Transferencia y WhatsApp salen por el mismo botón: la barra dice lo mismo y no lo repite.
+    var porWa = !!pagar && pagar.classList.contains('btn-wa');
+    if (pagar) ir.textContent = pagar.textContent.trim();
+    wa.style.display = porWa ? 'none' : '';
     var msg = 'Hola Felipe! Quiero terminar mi compra:\n\n' + carrito.map(function (i) { return '• ' + i.qty + '× ' + i.name + ' (' + i.color + ')'; }).join('\n') + '\n\nTotal en la página: ' + texto('sumTotal');
     var url = 'https://wa.me/573116214726?text=' + encodeURIComponent(msg);
     if (wa.getAttribute('data-url') !== url) { wa.href = url; wa.setAttribute('data-url', url); }

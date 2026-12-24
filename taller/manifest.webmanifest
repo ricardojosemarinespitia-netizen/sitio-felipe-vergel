@@ -1,0 +1,22 @@
+{
+  "id": "/taller/",
+  "name": "Taller Felipe Vergel",
+  "short_name": "Taller",
+  "description": "Ventas, pedidos y gastos del taller de Felipe Vergel.",
+  "lang": "es-CO",
+  "start_url": "/taller/",
+  "scope": "/taller/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EEE3",
+  "theme_color": "#F4EEE3",
+  "icons": [
+    { "src": "/taller/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/taller/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/taller/iconos/mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agregar venta", "url": "/taller/#/vender" },
+    { "name": "Agregar gasto", "url": "/taller/#/gasto-nuevo" }
+  ]
+}

@@ -142,14 +142,25 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .sobre-text h2 .acc{color:var(--cobre-dark);display:block}
 .sobre-text p{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 14px;max-width:520px;line-height:1.8;font-weight:300;text-wrap:pretty}
 .farex-badge{display:block;background:none;border:none;padding:0;color:var(--cobre-dark);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:var(--t-lg);letter-spacing:.03em;text-transform:none;font-weight:500;margin:0 0 20px}
-.sobre-mosaic{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
-.sobre-mosaic .m{overflow:hidden;background:#eee;box-shadow:var(--shadow);cursor:pointer}
-.sobre-mosaic .m1{aspect-ratio:3/4;border-radius:160px 160px 4px 4px}
-.sobre-mosaic .m2{aspect-ratio:4/5;margin-top:56px;border-radius:4px}
-.sobre-mosaic .m3{grid-column:span 2;aspect-ratio:21/9;margin-top:2px;border-radius:4px 4px 4px 90px}
-.sobre-mosaic .m img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.sobre-mosaic .m:hover img{transform:scale(1.05)}
-@media(max-width:900px){.sobre-mosaic{max-width:360px;margin:0 auto;gap:12px}.sobre-mosaic .m1{border-radius:120px 120px 4px 4px}.sobre-mosaic .m2{margin-top:38px}.sobre-mosaic .m3{border-radius:4px 4px 4px 64px}}
+/* Foto de Felipe a pantalla completa con su nombre; debajo, el manifiesto. */
+.felipe-foto{position:relative;height:var(--vh-fijo,100svh);min-height:560px;overflow:hidden;background:#2b2a16;display:flex;align-items:center}
+.felipe-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.felipe-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.58) 0%,rgba(20,18,16,.34) 30%,rgba(20,18,16,0) 54%)}
+.felipe-nombre{position:relative;z-index:1;width:100%;padding-bottom:9vh;color:var(--crema)}
+.felipe-nombre h2{margin:0;font-size:clamp(56px,6.6vw,116px);line-height:.98;color:var(--crema)}
+.felipe-nombre h2 .acc{display:block;color:var(--crema-rosa)}
+.felipe-nombre .farex-badge{margin:22px 0 0;color:var(--crema)}
+.sobre-retrato{display:block;justify-self:end;width:min(100%,460px)}
+.sobre-retrato img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:var(--shadow)}
+@media(max-width:900px){.sobre-retrato{justify-self:center}}
+@media(max-aspect-ratio:1/1){
+  .felipe-foto{align-items:flex-end}
+  .felipe-foto img{object-position:58% 50%}
+  .felipe-foto::after{background:linear-gradient(180deg,rgba(20,18,16,0) 56%,rgba(20,18,16,.6) 80%,rgba(20,18,16,.7) 100%)}
+  .felipe-nombre{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .felipe-nombre h2{font-size:clamp(46px,13.4vw,96px)}
+  .felipe-nombre .farex-badge{margin-top:14px}
+}
 
 /* CABECERA DE SECCION (la usa .colecciones)
    Aqui vivia ademas una cuadricula completa de tarjetas .nov-* (~50 lineas)

@@ -607,7 +607,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
     </div>
 
     <div class="summary-note">
-      <strong style="color:var(--cobre-dark)">⏱ Envío en 8 días hábiles.</strong> Cada pieza se elabora a mano tras tu compra. El costo de envío se calcula según el subtotal. Pago seguro mediante PSE (Wompi) o WhatsApp.
+      <strong style="color:var(--cobre-dark)">⏱ Envío en 8 días hábiles.</strong> Cada pieza se elabora a mano tras tu compra. El costo de envío se calcula según el subtotal. Pagas con tarjeta o PSE (Wompi), o por transferencia con 4&nbsp;% menos.
     </div>
   </aside>
 </main>
@@ -634,7 +634,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 </a>
 
 <script src="colombia.js"></script>
-<script src="products.js?v=20261126fin"></script>
+<script src="products.js?v=20261224m124443"></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -757,7 +757,7 @@ function aplicarCodigo(){
 
 // Resumen con UN solo descuento (fvResumen = mismo cálculo que el servidor).
 function resumenActual(){
-  return fvResumen(cart,deliveryMethod,activeDiscount.code?activeDiscount:null);
+  return fvResumen(cart,deliveryMethod,activeDiscount.code?activeDiscount:null,typeof fvPagoGuardado==="function"?fvPagoGuardado():"");
 }
 
 function renderSummary(){
@@ -809,6 +809,8 @@ function renderSummary(){
   const discRow=document.getElementById("sumDiscountRow");
   if(discountAmt>0||R.codigoIgualQueBF||R.codigoMenorQueBF){
     document.getElementById("sumDiscountLbl").textContent=
+      R.descuentoTransf>0&&R.codigoPago?`Primera compra 10 % + transferencia ${window.FV_TRANSF.pct} %`:
+      R.tipo==="transferencia"?`Pago por transferencia ${window.FV_TRANSF.pct} %`:
       R.tipo==="vip"?`Código personal 20 % (${activeDiscount.code})`:
       R.tipo==="circulo"?`Código del Círculo 10 % (${activeDiscount.code})`:
       R.codigoMenorQueBF?`Código del Círculo 10 % (${activeDiscount.code}) · no suma con Black Friday`:
@@ -1079,7 +1081,7 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="envio-politicas.js?v=1"></script>
-<script src="/pago-movil.js?v=1" defer></script>
+<script src="/pago-movil.js?v=20261224u" defer></script>
 <script src="/origen.js?v=2" defer></script>
 </body>
 </html>
