@@ -13,7 +13,8 @@ const orden = Object.keys(nombres);
 const foto = r => {
   if (!r) return null;
   const limpia = r.split('?')[0], webp = limpia.replace(/\.(jpe?g|png)$/i, '.webp');
-  const elegida = [webp, limpia].find(f => fs.existsSync(path.join(raiz, f)));
+  // primero la copia liviana de la app (tools/fotos-taller.py)
+  const elegida = ['taller/fotos/' + path.basename(webp), webp, limpia].find(f => fs.existsSync(path.join(raiz, f)));
   if (!elegida) console.warn('Falta la foto', limpia);
   return elegida ? '/' + elegida : null;
 };
@@ -29,5 +30,8 @@ const piezas = c.__P.map(p => {
 const categorias = orden.filter(id => piezas.some(p => p.categoria === id))
   .map(id => ({ id, nombre: nombres[id], imagen: piezas.find(p => p.categoria === id && !p.oculta).imagen }));
 const destino = path.join(raiz, 'taller', 'catalogo.json');
-fs.writeFileSync(destino, JSON.stringify({ categorias, piezas }));
+// Los mismos descuentos de la página: si cambian en products.js, cambian en la app.
+const pct = tipo => c.fvResumen([], 'bucaramanga', { code: 'X', tipo }).pctCodigo;
+const descuentos = { primera: pct('circulo'), transferencia: c.FV_TRANSF.activo ? c.FV_TRANSF.pct : 0, club: pct('club'), vip: pct('vip') };
+fs.writeFileSync(destino, JSON.stringify({ categorias, piezas, descuentos }));
 console.log(piezas.length, 'piezas,', categorias.length, 'categorías,', Math.round(fs.statSync(destino).size / 1024), 'KB ->', destino);

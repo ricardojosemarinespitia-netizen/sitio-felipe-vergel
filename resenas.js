@@ -1,44 +1,44 @@
-// Opiniones de clientes en la ficha. Solo se publican opiniones reales, aprobadas y de compradores.
-// VISTA LOCAL: en localhost se muestran dos EJEMPLOS marcados como tal y el envio no sale del equipo.
-// Para publicar falta el servidor (guardar, comprobar la compra y aprobar). Fuera de localhost la seccion se oculta.
+// Opiniones de clientes en la ficha. Solo salen las reales: de alguien que compró esa pieza y que Felipe aprobó.
+// Servidor: fv-functions/netlify/functions/opiniones.js
 (function () {
   var sec = document.getElementById('opiniones');
   if (!sec) return;
-  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !document.getElementById('pName')) { sec.hidden = true; return; }
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var API = (local ? '' : 'https://exquisite-pasca-848b8b.netlify.app') + '/.netlify/functions/opiniones';
+  var pieza = typeof product === 'object' && product ? product.id : '';
+  if (!document.getElementById('pName') || !pieza) { sec.hidden = true; return; }
   var $ = function (id) { return document.getElementById(id); };
-  var OPINIONES = [
-    { nota: 5, texto: 'Aquí se leerá lo que escriba un cliente sobre su pieza.', nombre: 'Ejemplo A', ejemplo: true },
-    { nota: 4, texto: 'Así se ve una segunda opinión, con cuatro estrellas.', nombre: 'Ejemplo B', ejemplo: true }
-  ];
   function estrellas(n) {
     var s = document.createElement('span');
-    s.className = 'op-estrellas'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', n + ' de 5 estrellas');
+    s.className = 'op-estrellas'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', String(n).replace('.', ',') + ' de 5 estrellas');
     var r = Math.round(n); s.textContent = '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(r);
     return s;
   }
-  var lista = $('opLista');
-  if (!OPINIONES.length) {
-    var v = document.createElement('p'); v.className = 'op-vacio'; v.textContent = 'Sé la primera persona en opinar.'; $('opNums').appendChild(v);
-  } else {
-    var prom = OPINIONES.reduce(function (t, o) { return t + o.nota; }, 0) / OPINIONES.length;
-    var res = $('opResumen');
-    res.appendChild(estrellas(prom));
-    var txt = prom.toFixed(1).replace('.', ',') + ' · ' + OPINIONES.length + (OPINIONES.length === 1 ? ' opinión' : ' opiniones') + (OPINIONES[0].ejemplo ? ' (ejemplo)' : '');
-    res.appendChild(document.createTextNode(txt));
-    $('opNums').append(estrellas(prom), ' ' + txt);
-    var ver = $('opVer');
+  function pintar(L) {
+    var lista = $('opLista');
+    if (!L.length) { var v = document.createElement('span'); v.className = 'op-vacio'; v.textContent = 'Sé la primera persona en opinar.'; $('opNums').replaceChildren(v); return; }
+    var prom = Math.round(L.reduce(function (t, o) { return t + o.nota; }, 0) / L.length * 10) / 10;
+    var txt = ' ' + prom.toFixed(1).replace('.', ',') + ' · ' + L.length + (L.length === 1 ? ' opinión' : ' opiniones');
+    var res = $('opResumen'), ver = $('opVer');
+    res.replaceChildren(estrellas(prom), document.createTextNode(txt));
+    $('opNums').replaceChildren(estrellas(prom), document.createTextNode(txt));
     var mostrar = function (si) { lista.hidden = !si; ver.setAttribute('aria-expanded', String(si)); ver.textContent = si ? 'Ocultar opiniones' : 'Ver opiniones'; };
     ver.hidden = false;
     ver.addEventListener('click', function () { mostrar(lista.hidden); });
-    // La pagina lleva <base href="/">: un "#opiniones" suelto saltaria al inicio.
+    // La página lleva <base href="/">: un "#opiniones" suelto saltaría al inicio.
     res.addEventListener('click', function (e) { e.preventDefault(); mostrar(true); sec.scrollIntoView({ behavior: 'smooth' }); });
     res.hidden = false;
+    L.forEach(function (o) {
+      var d = document.createElement('article'), p = document.createElement('p'), q = document.createElement('small');
+      d.className = 'op-item'; p.textContent = o.texto; q.textContent = o.nombre + ' · compra verificada';
+      d.append(estrellas(o.nota), p);
+      if (/^[A-Za-z0-9+/=]+$/.test(o.foto || '')) { var i = new Image(); i.className = 'op-foto'; i.alt = 'Foto que envió ' + o.nombre; i.src = 'data:image/jpeg;base64,' + o.foto; d.appendChild(i); }
+      d.appendChild(q); lista.appendChild(d);
+    });
   }
-  OPINIONES.forEach(function (o) {
-    var d = document.createElement('article'), p = document.createElement('p'), q = document.createElement('small');
-    d.className = 'op-item'; p.textContent = o.texto; q.textContent = o.nombre + (o.ejemplo ? ' · no es una opinión real' : ' · compra verificada');
-    d.append(estrellas(o.nota), p, q); lista.appendChild(d);
-  });
+  fetch(API + '?pieza=' + encodeURIComponent(pieza)).then(function (r) { return r.json(); })
+    .then(function (j) { pintar(j.ok ? j.opiniones : []); }).catch(function () { pintar([]); });
+
   var nota = 0, notas = $('opNotas');
   [1, 2, 3, 4, 5].forEach(function (n) {
     var l = document.createElement('label'), i = document.createElement('input');
@@ -46,7 +46,23 @@
     i.addEventListener('change', function () { nota = n; [].forEach.call(notas.children, function (x, k) { x.classList.toggle('on', k < n); }); });
     l.append(i, '★'); notas.appendChild(l);
   });
-  var form = $('opForm'), abrir = $('opAbrir');
+  // La foto se achica en el celular antes de enviarla (y así tampoco viaja la ubicación).
+  function achicar(archivo) {
+    return new Promise(function (ok, mal) {
+      var u = URL.createObjectURL(archivo), i = new Image();
+      i.onerror = mal;
+      i.onload = function () {
+        var e = Math.min(1, 1000 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.round(i.naturalWidth * e); c.height = Math.round(i.naturalHeight * e);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        var d = c.toDataURL('image/jpeg', .8); if (d.length > 520000) d = c.toDataURL('image/jpeg', .55);
+        ok(d.split(',')[1]);
+      };
+      i.src = u;
+    });
+  }
+  var form = $('opForm'), abrir = $('opAbrir'), boton = form.querySelector('[type=submit]');
+  var avisar = function (t) { $('opAviso').textContent = t; };
   abrir.addEventListener('click', function () { form.hidden = !form.hidden; abrir.setAttribute('aria-expanded', String(!form.hidden)); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -54,12 +70,19 @@
     if (!nota) a = 'Elige cuántas estrellas le das.';
     else if ($('opTexto').value.trim().length < 10) a = 'Cuéntanos un poco más sobre tu pieza.';
     else if (!$('opNombre').value.trim()) a = 'Escribe tu nombre.';
-    else if (!/^\S+@\S+\.\S+$/.test($('opCorreo').value.trim())) a = 'Escribe el correo con el que compraste.';
-    else if (foto && (!/^image\//.test(foto.type) || foto.size > 5242880)) a = 'La foto debe ser una imagen de máximo 5 MB.';
-    $('opAviso').textContent = a;
-    if (a) return;
-    form.hidden = true; abrir.hidden = true;
-    $('opGracias').textContent = 'Gracias, ' + $('opNombre').value.trim() + '. Revisaremos tu opinión y aparecerá aquí.';
-    $('opGracias').hidden = false;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('opCorreo').value.trim())) a = 'Escribe el correo con el que compraste.';
+    avisar(a);
+    if (a || boton.disabled) return;
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    (foto ? achicar(foto).catch(function () { throw 'foto'; }) : Promise.resolve(null)).then(function (f) {
+      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pieza: pieza, nota: nota, texto: $('opTexto').value.trim(), nombre: $('opNombre').value.trim(), correo: $('opCorreo').value.trim(), foto: f }) });
+    }).then(function (r) {
+      if (!r.ok) throw r.status;
+      form.hidden = true; abrir.hidden = true;
+      $('opGracias').textContent = 'Gracias, ' + $('opNombre').value.trim() + '. Si compraste esta pieza con ese correo, Felipe revisará tu opinión y aparecerá aquí.';
+      $('opGracias').hidden = false; $('opGracias').scrollIntoView({ block: 'center' });
+    }).catch(function (m) {
+      avisar(m === 'foto' ? 'No pudimos abrir esa foto. Prueba con otra o envía tu opinión sin foto.' : m === 400 ? 'Revisa los datos, sobre todo el correo.' : m === 429 ? 'Recibimos varios intentos seguidos. Prueba más tarde.' : 'No se pudo enviar. Revisa tu internet e inténtalo de nuevo.');
+    }).then(function () { boton.disabled = false; boton.textContent = 'Enviar opinión'; });
   });
 })();

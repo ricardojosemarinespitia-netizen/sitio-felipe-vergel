@@ -11,7 +11,10 @@ export const soltarEdicion = () => { edicion = null; };
 const terminar = () => { if (b.editar) edicion = null; else venta = nuevo(); b = venta; };
 export const olvidarBorrador = () => { venta = nuevo(); edicion = null; b = venta; };
 const CANALES_APP = ['whatsapp', 'instagram', 'feria', 'directo', 'otro'].map(k => [k, CANALES[k]]);
-const PCT = [0, 4, 10, 15, 20];
+// Igual que en la página: primera compra y transferencia se suman (el 4 % va sobre lo que queda); los otros van solos.
+const pctDe = (D, k) => k.length === 2 ? Math.round((D.primera + (100 - D.primera) * D.transferencia / 100) * 100) / 100 : k.length ? D[k[0]] : 0;
+const clavesDe = (D, pct) => [[], ['primera'], ['transferencia'], ['primera', 'transferencia'], ['club'], ['vip']].find(k => pctDe(D, k) === pct);
+const num = n => String(n).replace('.', ',') + ' %';
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const subtotal = () => b.items.reduce((s, i) => s + i.precio * i.cantidad, 0);
@@ -116,11 +119,41 @@ export function verPago({ vista, ir }) {
   });
   const estadoCaja = h('div'), pintaEstado = () => estadoCaja.replaceChildren(opciones('¿En qué va?', [['por_verificar', 'Falta el pago'], ['pagado', 'Ya pagó'], ['en_produccion', 'En producción'], ['despachado', 'Despachado'], ['entregado', 'Ya lo tiene']], b.estado, v => { b.estado = v; b.tocoEstado = true; }));
   pintaEstado();
-  const lista = PCT.map(n => [n, n ? n + ' %' : 'Sin descuento']);
-  if (b.descFijo != null && !PCT.includes(b.pct)) lista.push(['actual', 'Como está: ' + pesos(b.descFijo)]);
+  const descCaja = h('div'), pintaDesc = () => catalogo().then(({ descuentos: D }) => {
+    if (!D) return;
+    const JUNTOS = ['primera', 'transferencia'], conocidas = clavesDe(D, b.pct), fijo = !b.libre && !conocidas && descuento() > 0;
+    const claves = b.libre ? ['otro'] : conocidas || [];
+    const nota = h('p', { class: 'ayuda', role: 'status' }), anotar = () => {
+      nota.textContent = fijo ? `Este pedido ya tiene ${pesos(descuento())} de descuento. Si tocas uno, lo reemplaza.`
+        : !descuento() ? (b.libre ? 'Escribe el porcentaje que quieres descontar.' : 'Sin descuento. Primera compra y transferencia se pueden sumar.')
+        : `${claves.length === 2 ? `${num(D.primera)} y luego ${num(D.transferencia)}: ` : ''}le descuentas ${pesos(descuento())}. Queda en ${pesos(total())}.`;
+    };
+    const cambiar = (k, si) => {
+      const nuevas = si ? [...(JUNTOS.includes(k) ? claves.filter(x => JUNTOS.includes(x)) : []), k] : claves.filter(x => x !== k);
+      b.libre = nuevas[0] === 'otro'; b.pct = b.libre ? 0 : pctDe(D, nuevas); b.descFijo = null; b.tocoDesc = true; p.pintar(); pintaDesc();
+    };
+    const fichas = [['primera', 'Primera compra'], ['transferencia', 'Transferencia'], ['club', 'Especial'], ['vip', 'VIP'], ['otro', 'Personalizado']].filter(([k]) => k === 'otro' || D[k]).map(([k, t]) =>
+      h('label', { class: 'ficha' }, h('input', { type: 'checkbox', value: k, checked: claves.includes(k), onchange: e => cambiar(k, e.target.checked) }), h('span', null, k === 'otro' ? t : `${t} −${D[k]} %`)));
+    const libre = b.libre && campo('¿Cuánto por ciento?', { inputmode: 'decimal', maxlength: '5', placeholder: 'Por ejemplo, 12', value: b.pct ? String(b.pct).replace('.', ',') : '', oninput: e => {
+      const n = Number(e.target.value.replace(',', '.').replace(/[^\d.]/g, ''));
+      b.pct = n > 0 && n <= 100 ? Math.round(n * 100) / 100 : 0; b.descFijo = null; b.tocoDesc = true; p.pintar(); anotar();
+    } });
+    const foco = descCaja.contains(document.activeElement) ? document.activeElement.value : null;
+    anotar();
+    descCaja.replaceChildren(...[h('fieldset', { class: 'grupo' }, h('legend', null, 'Descuento'), h('div', { class: 'fichas' }, fichas)), libre, nota].filter(Boolean));
+    if (foco === 'otro' && libre) libre.entrada.focus(); else if (foco) descCaja.querySelector(`input[value="${foco}"]`)?.focus();
+  }).catch(() => {});
+  pintaDesc();
   vista.append(...[pasos(2), h('div', { class: 'panel' }, opciones('¿Por dónde vendiste?', CANALES_APP, b.canal, v => { b.canal = v; error.hidden = true; if (!b.editar && !b.tocoEstado) { b.estado = v === 'feria' ? 'entregado' : 'pagado'; pintaEstado(); } }),
-    opciones('¿Cómo te pagó?', Object.entries(MEDIOS), b.medio_pago, v => { b.medio_pago = v; error.hidden = true; }), !b.editar && estadoCaja,
-    opciones('Descuento', lista, b.descFijo != null && !PCT.includes(b.pct) ? 'actual' : b.pct, v => { if (v === 'actual') { b.descFijo = b.descOriginal; b.tocoDesc = false; } else { b.pct = v; b.descFijo = null; b.tocoDesc = true; } p.pintar(); })), error, p].filter(Boolean));
+    opciones('¿Cómo te pagó?', Object.entries(MEDIOS), b.medio_pago, v => {
+      // Pagar con la llave es la transferencia de la página: propone su 4 %. Felipe lo puede quitar.
+      const antes = b.medio_pago; b.medio_pago = v; error.hidden = true;
+      if (!b.editar) catalogo().then(({ descuentos: D }) => { const k = D && clavesDe(D, b.pct); if (!k || !D.transferencia || b.libre) return;
+        if (v === 'llave' && !k.includes('club') && !k.includes('vip') && !k.includes('transferencia')) b.pct = pctDe(D, [...k, 'transferencia']);
+        else if (antes === 'llave' && v !== 'llave' && k.includes('transferencia')) b.pct = pctDe(D, k.filter(x => x !== 'transferencia')); else return;
+        b.descFijo = null; p.pintar(); pintaDesc(); }).catch(() => {});
+    }), !b.editar && estadoCaja,
+    descCaja), error, p].filter(Boolean));
   return { titulo: b.editar ? 'Editar pedido' : 'Agregar venta', atras: raiz(), conPie: true };
 }
 

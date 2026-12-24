@@ -95,11 +95,12 @@ function pasoSiguiente(p, refrescar) {
 
 const botonPaso = (p, refrescar) => PASO[p.estado] && boton(PASO[p.estado][1], 'btn-1', () => pasoSiguiente(p, refrescar));
 const nombreItem = i => [i.nombre, i.color].filter(Boolean).join(', ');
-let mapaFotos = new Map();
-catalogo().then(c => { mapaFotos = new Map(c.piezas.map(p => [p.id, p])); }).catch(() => {});
+let mapaFotos = new Map(); // por código y, para los pedidos viejos sin código, por nombre
+const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const fotosListas = catalogo().then(c => { mapaFotos = new Map(c.piezas.flatMap(p => [[p.id, p], ['nombre:' + llano(p.nombre), p]])); }).catch(() => {});
 function fotoItem(i, clase) {
-  const c = i && mapaFotos.get(i.producto_id), col = c && c.colores.find(x => x.nombre === i.color);
-  return foto((col && col.imagen) || (i && i.imagen) || (c && c.imagen), clase); // primero la del catálogo: es webp y pesa menos
+  const c = i && (mapaFotos.get(i.producto_id) || mapaFotos.get('nombre:' + llano(i.nombre))), col = c && c.colores.find(x => x.nombre === i.color);
+  return foto((col && col.imagen) || (c && c.imagen) || (i && i.imagen), clase); // primero la copia liviana del catálogo
 }
 
 function tarjeta(p, refrescar) {
@@ -150,7 +151,7 @@ export function verPedidos({ vista, vigente }) {
     const yo = ++turno, texto = busca.hidden ? '' : q.value.trim();
     if (!busca.hidden && !texto) return;
     try {
-      let r = await api('pedidos', { params: texto ? { q: texto } : { estado: mem.ficha || 'por_verificar' } });
+      let [r] = await Promise.all([api('pedidos', { params: texto ? { q: texto } : { estado: mem.ficha || 'por_verificar' } }), fotosListas]);
       if (yo !== turno || !vigente()) return;
       if (r.conteos && !texto) mem.conteos = r.conteos;
       if (!mem.ficha) {
@@ -169,7 +170,7 @@ const VACIOS = { revisar: ['Todo clasificado', 'Aquí salen las ventas del Excel
 
 export async function traer(id) {
   const m = mem.porId.get(String(id)); if (m) return m;
-  const r = await api('pedidos'); (r.pedidos || []).forEach(recordar); // el contrato no tiene «un solo pedido»
+  const [r] = await Promise.all([api('pedidos'), fotosListas]); (r.pedidos || []).forEach(recordar); // el contrato no tiene «un solo pedido»
   return mem.porId.get(String(id));
 }
 const celularCo = t => { const d = String(t || '').replace(/\D/g, '').replace(/^00/, ''); return d.length === 10 ? '57' + d : d.length >= 11 && d.length <= 15 ? d : ''; };

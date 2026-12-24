@@ -332,6 +332,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 .op-resumen[hidden],.op-form[hidden]{display:none}
 .op-item{padding:14px 0;border-top:1px solid var(--linea);max-width:760px}
 .op-item p{margin:8px 0;font-size:var(--t-md);line-height:1.6;color:var(--tinta);white-space:pre-line}
+.op-foto{display:block;max-width:220px;width:100%;height:auto;margin:0 0 10px;border-radius:var(--radius)}
 .op-item small,.op-vacio,.op-nota{font-size:var(--t-sm);color:var(--tinta-soft)}
 .op-form{display:grid;gap:18px;max-width:760px;padding:24px;margin:10px 0 18px;background:#fff;border:1px solid var(--linea);border-radius:var(--radius)}
 .op-form label,.op-form legend{display:block;font-size:var(--t-sm);color:var(--tinta)}
@@ -678,7 +679,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
   </svg>
 </a>
 
-<script src="products.js?v=20261224d"></script>
+<script src="products.js?v=20261224e"></script>
 <script>
 var curImg=0; // galeria: global, para que nunca quede sin definir (Clarity)
 const $=(s,c=document)=>c.querySelector(s);
@@ -1217,7 +1218,7 @@ document.addEventListener("click",function(e){
   if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
 })();
 </script>
-<script src="/resenas.js?v=2" defer></script>
+<script src="/resenas.js?v=3" defer></script>
 <script src="/origen.js" defer></script>
 <script>
 (function(){var s=document.getElementById("pSticky"),b=document.getElementById("btnAddSticky"),a=document.getElementById("btnAdd");if(!s||!b||!a)return;
