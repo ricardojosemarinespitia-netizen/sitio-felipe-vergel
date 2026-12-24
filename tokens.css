@@ -244,8 +244,8 @@ html.fv-bf .bf-no{display:none!important}
    --fino engruesa los pesos 200 y 300. En computador no cambia nada.      */
 @media(max-width:900px){
   :root{
-    --aire:.25;--fino:400;--minimo:13px;
-    --track-ui:.04em;--track-label:.04em;--track-eyebrow:.07em;
+    --aire:0;--fino:400;--minimo:13px;
+    --track-ui:.01em;--track-label:.01em;--track-eyebrow:.02em;
     --t-2xs:13px;--t-xs:13.5px;--t-sm:15px;--t-md:16px;--t-lg:17px;--t-xl:19px;
   }
 }
