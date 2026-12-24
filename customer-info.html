@@ -590,6 +590,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/><circle cx="12" cy="14" r="2"/></svg>
         ¿Tienes un código de descuento?
       </div>
+      <p id="cirInvita" style="margin:10px 0 0;font-size:15px;line-height:1.35">¿Primera compra? <button type="button" data-circulo>Regístrate y recibe 10&nbsp;%</button></p>
       <div id="discountInputArea" style="display:none;margin-top:10px">
         <div style="display:flex;gap:8px">
           <input type="text" id="discountCode" placeholder="FV10-XXXXXXX" maxlength="12" autocomplete="off" aria-label="Código de descuento"
@@ -1081,6 +1082,16 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="envio-politicas.js?v=1"></script>
+<script>
+// Círculo: el código recibido en la ventana flotante se aplica en este mismo resumen.
+window.fvUsarCodigo=c=>{
+  document.getElementById("discountInputArea").style.display="block";
+  document.getElementById("discountCode").value=c;aplicarCodigo();
+  document.getElementById("cirInvita").hidden=true;
+};
+window.fvAlCargarCirculo=()=>{if(cart.length&&!activeDiscount.code)fvCirculo.pendiente()};
+</script>
+<script src="/circulo.js?v=1" defer></script>
 <script src="/pago-movil.js?v=20261224u" defer></script>
 <script src="/origen.js?v=2" defer></script>
 </body>

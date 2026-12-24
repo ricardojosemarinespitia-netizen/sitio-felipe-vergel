@@ -598,7 +598,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
       <button type="button" data-pago="transferencia" aria-pressed="false"><span>Transferencia <em id="pPagoPct"></em></span><strong id="pPagoTransf"></strong></button>
     </div>
     <p class="p-cuotas" id="pCuotas" hidden><strong>4&nbsp;cuotas con 0&nbsp;% de interés</strong><small>Compra y Paga Después, sujeto a aprobación del banco.</small></p>
-    <p class="p-primera bf-no" id="pPrimera"><strong>10&nbsp;% de descuento</strong> en tu primera compra. <a href="index.html#circulo">Pide tu código</a></p>
+    <p class="p-primera bf-no" id="pPrimera"><strong>10&nbsp;% de descuento</strong> en tu primera compra. <button type="button" data-circulo>Pide tu código</button></p>
 
     <div class="p-divider"></div>
 
@@ -1234,6 +1234,7 @@ document.addEventListener("click",function(e){
   if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
 })();
 </script>
+<script src="/circulo.js?v=1" defer></script>
 <script src="/resenas.js?v=3" defer></script>
 <script src="/origen.js" defer></script>
 <script>

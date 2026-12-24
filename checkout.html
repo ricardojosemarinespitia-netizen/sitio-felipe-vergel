@@ -513,6 +513,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
       <div class="count" id="sumCount">0 piezas</div>
     </div>
     <div class="summary-items" id="sumItems"></div>
+    <p id="cirInvita" hidden style="margin:0;padding:14px 24px;border-top:1px solid var(--linea);font-size:15px;line-height:1.35">¿Primera compra? <button type="button" data-circulo>Regístrate y recibe 10&nbsp;%</button></p>
     <div class="summary-totals" id="sumTotals">
       <div class="summary-row" id="sumListaRow" style="display:none">
         <span>Precio de lista</span>
@@ -1417,6 +1418,14 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="envio-politicas.js?v=1"></script>
+<script>
+// Círculo: si el pedido no trae código, se puede pedir aquí. Al usarlo se guarda en el pedido y se recalcula todo.
+if(!COD_INFO&&cart.length&&info){
+  document.getElementById("cirInvita").hidden=false;
+  window.fvUsarCodigo=c=>{info.discountCode=c;info.discountTipo=fvTipoCodigo(c);localStorage.setItem("fv_customer_info",JSON.stringify(info));location.reload()};
+}
+</script>
+<script src="/circulo.js?v=1" defer></script>
 <script src="/pago-movil.js?v=20261224u" defer></script>
 <script src="/origen.js?v=2" defer></script>
 </body>
