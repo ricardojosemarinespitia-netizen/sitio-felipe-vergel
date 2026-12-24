@@ -23,6 +23,7 @@ main{display:block;max-width:560px;margin:0 auto;padding:var(--e-2) var(--e-4) c
 .cab-logo{width:40px;height:40px;object-fit:contain}.hueco{width:44px}
 .redondo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;color:var(--verde-dark);font-size:24px;line-height:1}
 .redondo:active{background:var(--crema-2)}.redondo:disabled{opacity:.35}
+.cab-act{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--cobre-dark);border-radius:var(--radius-sm);background:none;color:var(--verde-dark);font:inherit;font-size:16px;cursor:pointer}.cab-act:active{background:var(--crema-2)}.cab-act:disabled{opacity:.6}
 .menu{position:fixed;inset:auto 0 0;z-index:20;display:flex;justify-content:center;padding:0 var(--e-1) var(--sab);background:var(--papel);border-top:1px solid var(--linea)}
 .menu a{flex:1;max-width:112px;min-width:0;height:var(--menu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--tinta-soft)}
 .menu-ico{display:flex;align-items:center;justify-content:center;height:30px;width:44px;border-radius:15px}

@@ -29,6 +29,13 @@ function ruta(ctx, [sec, a, ...resto]) {
 }
 const seccionDe = s => ({ pedido: 'pedidos', editar: 'pedidos', 'gasto-nuevo': 'gastos' })[s] || (SECCIONES.some(x => x[0] === s) ? s : 'pedidos');
 
+// Botón «Actualizar» de arriba: vuelve a traer los datos sin perder una venta a medio hacer.
+async function actualizar(e) {
+  const b = e.currentTarget, mia = vez; b.disabled = true; b.textContent = 'Actualizando…'; callar();
+  if (actual.refrescar) await actual.refrescar(); else { olvidar(); pintar(); }
+  if (mia === vez) { b.disabled = false; b.textContent = 'Actualizar'; }
+  if (navigator.onLine !== false && !vista.querySelector('.vacio[role=alert]')) decir('Listo, ya ves lo más reciente.');
+}
 function pintar() {
   const mia = ++vez; cerrarHojas(); callarViejo();
   if (!sesion()) return pintarEntrar();
@@ -39,7 +46,8 @@ function pintar() {
   const sec = seccionDe(partes[0]);
   document.body.classList.toggle('con-pie', !!actual.conPie);
   cab.hidden = menu.hidden = false;
-  cab.replaceChildren(actual.atras ? h('a', { class: 'redondo', href: actual.atras, 'aria-label': 'Volver' }, icono('atras')) : h('img', { class: 'cab-logo', src: '/taller/iconos/isotipo.webp', alt: '', width: '40', height: '40' }), h('h1', null, actual.titulo || ''), actual.accion || h('span', { class: 'hueco' }));
+  cab.replaceChildren(actual.atras ? h('a', { class: 'redondo', href: actual.atras, 'aria-label': 'Volver' }, icono('atras')) : h('img', { class: 'cab-logo', src: '/taller/iconos/isotipo.webp', alt: '', width: '40', height: '40' }), h('h1', null, actual.titulo || ''),
+    ...[['pedidos', 'pedido', 'gastos', 'resumen'].includes(partes[0] || 'pedidos') && h('button', { type: 'button', class: 'cab-act', onclick: actualizar }, 'Actualizar'), actual.accion].filter(Boolean));
   menu.replaceChildren(...SECCIONES.map(([k, t]) => h('a', { href: '#/' + k, class: k === 'vender' ? 'menu-vender' : '', 'aria-current': k === sec ? 'page' : null }, h('span', { class: 'menu-ico' }, icono(k)), t)));
   document.title = (actual.titulo ? actual.titulo + ' · ' : '') + 'Taller Felipe Vergel';
   scrollTo(0, 0);
