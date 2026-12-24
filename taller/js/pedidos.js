@@ -181,7 +181,7 @@ export function verDetalle({ vista, vigente, ir }, id) {
     let p; try { p = await traer(id); } catch (e) { if (vigente() && e.codigo !== 'sesion') caja.replaceChildren(fallo(e, pintar)); return; }
     if (!vigente()) return;
     if (!p) return caja.replaceChildren(vacio('No está ese pedido', 'Puede que ya no exista.', boton('Ver pedidos', 'btn-2', () => ir('#/pedidos'))));
-    const cel = celularCo(p.celular), tarde = atraso(p), dato = (t, v) => v && h('div', null, h('dt', null, t), h('dd', null, v));
+    const excel = /^XLS-/.test(p.referencia || ''), cel = celularCo(p.celular), tarde = atraso(p), dato = (t, v) => v && h('div', null, h('dt', null, t), h('dd', null, v));
     const cancelar = () => hoja('¿Cancelar este pedido?', cerrar => [h('p', { class: 'centrado' }, `${p.cliente} · ${pesos(p.total)}`), h('p', { class: 'ayuda centrado' }, 'Deja de contar en las ventas. Al cliente no se le avisa y puedes recuperarlo después.'),
       boton('Sí, cancelar', 'btn-peligro', async () => { if (await aplicar(p, 'cancelado', {}, pintar)) cerrar(); }), boton('No, dejarlo', 'btn-2', cerrar)]);
     const volver = ANTES[p.estado];
@@ -195,7 +195,7 @@ export function verDetalle({ vista, vigente, ir }, id) {
       botonPaso(p, pintar),
       h('section', { class: 'panel' }, h('h3', null, 'Piezas'), (p.items || []).map(i => h('div', { class: 'linea' }, fotoItem(i, 'mini'), h('div', { class: 'crece' }, h('p', null, nombreItem(i)), h('p', { class: 'suave' }, `${i.cantidad} × ${pesos(i.precio)}`)), h('strong', null, pesos(i.precio * i.cantidad)))),
         h('dl', { class: 'cuentas' }, p.subtotal !== p.total && dato('Subtotal', pesos(p.subtotal)), p.descuento > 0 && dato('Descuento', pesos(-p.descuento)), p.envio > 0 && dato('Envío', pesos(p.envio)), h('div', { class: 'total' }, h('dt', null, 'Total'), h('dd', null, pesos(p.total))))),
-      h('section', { class: 'panel' }, h('h3', null, 'Datos'), h('dl', { class: 'datos' }, dato('Canal', CANALES[p.canal]), dato('Medio de pago', MEDIOS[p.medio_pago]), dato('Celular', p.celular), dato('Correo', p.correo), dato('Dirección', [p.direccion, p.ciudad].filter(Boolean).join(', ')),
+      h('section', { class: 'panel' }, h('h3', null, 'Datos'), h('dl', { class: 'datos' }, dato('Canal', excel && p.canal === 'otro' ? 'Sin anotar' : CANALES[p.canal]), dato('Medio de pago', excel && p.medio_pago === 'otro' ? 'Sin anotar' : MEDIOS[p.medio_pago]), dato('Celular', p.celular || 'Sin anotar'), dato('Correo', p.correo), dato('Ciudad', p.ciudad || 'Sin anotar'), dato('Dirección', p.direccion || 'Sin anotar'),
         dato('Transportadora', p.transportadora), dato('Guía', p.guia), !sinPago(p) && dato('Pagado', fechaCorta(p.pagado_en)), /despachado|entregado/.test(p.estado) && dato('Despachado', fechaCorta(p.despachado_en)), p.estado === 'entregado' && dato('Entregado', fechaCorta(p.entregado_en)), dato('Notas', p.notas))),
       h('div', { class: 'acciones' }, h('a', { class: 'btn btn-2', href: '#/editar/' + encodeURIComponent(p.id) }, h('span', null, 'Editar')),
         volver && boton(p.estado === 'cancelado' ? 'Recuperar pedido' : `Volver a «${ESTADOS[volver]}»`, 'btn-2', () => aplicar(p, volver, {}, pintar)),
