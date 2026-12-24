@@ -183,7 +183,7 @@ export function verCliente({ vista, ir }) {
 }
 
 // Solo viaja lo que se ve en pantalla: lo escrito en otra opción no se guarda sin que Felipe lo note.
-const limpiar = envio => ({ ...(envio ? envio.valores() : Object.fromEntries(['celular', 'correo', 'direccion', 'ciudad'].map(k => [k, (b[k] || '').trim()]))), notas: (b.notas || '').trim() });
+const limpiar = envio => ({ ...(envio ? envio.valores() : Object.fromEntries(['documento', 'celular', 'correo', 'direccion', 'ciudad'].map(k => [k, (b[k] || '').trim()]))), notas: (b.notas || '').trim() });
 const items = () => b.items.map(({ producto_id, nombre, categoria, color, cantidad, precio }) => ({ producto_id, nombre, categoria, ...(color ? { color } : {}), cantidad, precio }));
 async function guardarNueva(ir, envio) {
   const opc = Object.fromEntries(Object.entries(limpiar(envio)).filter(([, v]) => v)), esperado = total(), nombre = b.cliente.trim();
@@ -224,7 +224,7 @@ export function verEditar(ctx, id, resto) {
     if (p.canal === 'web' || p.origen === 'web') return editarContacto(ctx, p, resto[1] === 'yo');
     const pct = p.subtotal ? Math.round(p.descuento / p.subtotal * 1e4) / 100 : 0;
     b = edicion = { ...nuevo(), editar: id, original: p, pct, descFijo: p.descuento || 0, descOriginal: p.descuento || 0, envio: p.envio || 0, canal: p.canal, medio_pago: p.medio_pago, fecha: p.fecha, items: (p.items || []).map(i => ({ ...i, color: i.color || '', lista: i.precio })) };
-    for (const k of ['cliente', 'celular', 'correo', 'direccion', 'ciudad', 'notas']) b[k] = p[k] || '';
+    for (const k of ['cliente', 'documento', 'celular', 'correo', 'direccion', 'ciudad', 'notas']) b[k] = p[k] || '';
     b.envio_modo = modoDe(p);
     ir(['#/editar', encodeURIComponent(id), ...resto].join('/'), true);
   }, e => { if (vigente() && e.codigo !== 'sesion') espera.replaceWith(fallo(e, () => ir('#/editar/' + encodeURIComponent(id), true))); });

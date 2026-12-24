@@ -9,13 +9,13 @@ export const abierto = p => ABIERTOS.includes(p.estado);
 export const enPersona = p => p.transportadora === EN_PERSONA;
 export const celularCo = t => { const d = digitos(t).replace(/^00/, ''); return d.length === 10 ? '57' + d : d.length >= 11 && d.length <= 15 ? d : ''; };
 /** Nombres de lo que falta para poder enviar. Vacío = está completo. */
-export const faltantes = p => [[digitos(p.celular).length >= 7, 'celular'], [p.correo, 'correo'], [p.ciudad, 'ciudad'], [p.direccion, 'dirección']].filter(x => !x[0]).map(x => x[1]);
+export const faltantes = p => [[digitos(p.celular).length >= 7, 'celular'], [p.documento, 'cédula'], [p.correo, 'correo'], [p.ciudad, 'ciudad'], [p.direccion, 'dirección']].filter(x => !x[0]).map(x => x[1]);
 export const enLista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l.at(-1) : l[0] || '';
 export const llenarYo = p => '#/editar/' + encodeURIComponent(p.id) + '/cliente/yo';
 
-const CAMPOS = { celular: ['Celular', { type: 'tel', inputmode: 'tel', maxlength: '20' }], correo: ['Correo', { type: 'email', inputmode: 'email', autocapitalize: 'none', maxlength: '120' }],
+const CAMPOS = { documento: ['Cédula', { inputmode: 'numeric', maxlength: '20', autocomplete: 'off' }], celular: ['Celular', { type: 'tel', inputmode: 'tel', maxlength: '20' }], correo: ['Correo', { type: 'email', inputmode: 'email', autocapitalize: 'none', maxlength: '120' }],
   ciudad: ['Ciudad', { maxlength: '80', autocapitalize: 'words' }], direccion: ['Dirección', { maxlength: '200' }] };
-const VISIBLES = { cliente: ['celular'], yo: ['celular', 'correo', 'ciudad', 'direccion'], persona: ['celular', 'correo'] };
+const VISIBLES = { cliente: ['celular'], yo: ['documento', 'celular', 'correo', 'ciudad', 'direccion'], persona: ['documento', 'celular', 'correo'] };
 export const camposContacto = c => VISIBLES.yo.map(k => c(k, CAMPOS[k][0], { ...CAMPOS[k][1] }));
 export const campoNotas = c => c('notas', 'Notas', { multilinea: true, rows: '3', maxlength: '600' });
 
@@ -34,7 +34,7 @@ export function grupoEnvio(d, { conCliente, alCambiar = () => {} }) {
     for (const k of Object.keys(nodos)) delete nodos[k];
     caja.replaceChildren(...[
       m === 'cliente' && h('p', { class: 'ayuda' }, 'Al guardar te sale el link para copiarlo o mandarlo. El cliente llena sus datos y se guardan solos aquí.'),
-      ...(VISIBLES[m] || []).map(k => nodos[k] = campo(CAMPOS[k][0] + (m === 'yo' || (m === 'persona' && k === 'celular') ? '' : ' (opcional)'), { ...CAMPOS[k][1], value: d[k] || '', oninput: e => { d[k] = e.target.value; alCambiar(); } }, m === 'cliente' ? 'Sirve para abrir su WhatsApp con el enlace listo.' : ''))
+      ...(VISIBLES[m] || []).map(k => nodos[k] = campo(CAMPOS[k][0] + (m === 'yo' || (m === 'persona' && k !== 'correo') ? '' : ' (opcional)'), { ...CAMPOS[k][1], value: d[k] || '', oninput: e => { d[k] = e.target.value; alCambiar(); } }, m === 'cliente' ? 'Sirve para abrir su WhatsApp con el enlace listo.' : ''))
     ].filter(Boolean));
   };
   pintar();
@@ -45,6 +45,8 @@ export function grupoEnvio(d, { conCliente, alCambiar = () => {} }) {
       const m = d.envio_modo, v = k => (d[k] || '').trim(), mal = (t, k) => [t, nodos[k] && nodos[k].entrada];
       if (!m) return ['Elige quién llena los datos de envío.', nodo.querySelector('input')];
       const n = digitos(v('celular')).length;
+      if (m !== 'cliente' && !v('documento')) return mal('Falta la cédula.', 'documento');
+      if (m !== 'cliente' && v('documento').replace(/[^A-Za-z0-9]/g, '').length < 5) return mal('Esa cédula se ve incompleta. Revísala.', 'documento');
       if (m !== 'cliente' && !v('celular')) return mal('Falta el celular.', 'celular');
       if (v('celular') && n < 7) return mal('Ese celular se ve incompleto. Revísalo.', 'celular');
       if (m === 'cliente') return null;

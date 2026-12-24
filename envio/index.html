@@ -41,7 +41,7 @@ input:focus,select:focus{outline:2px solid var(--cobre-dark);outline-offset:1px}
 .privado{margin:var(--e-4) 0 0;font-size:16px;color:var(--tinta-soft);text-align:center}
 </style>
 <script src="/colombia.js" defer></script>
-<script src="/envio/envio.js?v=2" defer></script>
+<script src="/envio/envio.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -60,6 +60,7 @@ input:focus,select:focus{outline:2px solid var(--cobre-dark);outline-offset:1px}
     <h1 id="titulo" tabindex="-1">¿A dónde enviamos tu pedido?</h1>
     <ul id="piezas" aria-label="Tu pedido"></ul>
     <div class="campo"><label for="nombre">Nombre y apellido</label><input id="nombre" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="100" aria-describedby="nombreE"><p class="error" id="nombreE" hidden></p></div>
+    <div class="campo"><label for="documento">Cédula</label><input id="documento" type="text" inputmode="numeric" autocomplete="off" maxlength="20" aria-describedby="documentoA documentoE"><p class="ayuda" id="documentoA">La pide la transportadora. También sirve NIT, cédula de extranjería o pasaporte.</p><p class="error" id="documentoE" hidden></p></div>
     <div class="campo"><label for="celular">Celular</label><input id="celular" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="celularE"><p class="error" id="celularE" hidden></p></div>
     <div class="campo"><label for="correo">Correo</label><input id="correo" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="correoE"><p class="error" id="correoE" hidden></p></div>
     <div class="campo"><label for="departamento">Departamento</label><select id="departamento" aria-describedby="departamentoE"><option value="">Elige tu departamento</option></select><p class="error" id="departamentoE" hidden></p></div>

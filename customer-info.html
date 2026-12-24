@@ -938,7 +938,7 @@ function validate(solo){
   showErr("phone",phone.length>=10);
   showErr("firstName",$("#firstName").value.trim().length>=2);
   showErr("lastName",$("#lastName").value.trim().length>=2);
-  showErr("docId",$("#docId").value.trim().length>=4);
+  showErr("docId",$("#docId").value.replace(/[^A-Za-z0-9]/g,"").length>=5);
   // Ambos métodos requieren dirección (los dos son envío)
   showErr("address",$("#address").value.trim().length>=5);
   // El envío gratis es solo para la zona metropolitana (el servidor revisa lo mismo).

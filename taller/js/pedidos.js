@@ -211,7 +211,7 @@ export function verDetalle({ vista, vigente, ir }, id) {
       botonPaso(p, pintar, ir),
       h('section', { class: 'panel' }, h('h3', null, 'Piezas'), (p.items || []).map(i => h('div', { class: 'linea' }, fotoItem(i, 'mini'), h('div', { class: 'crece' }, h('p', null, nombreItem(i)), h('p', { class: 'suave' }, `${i.cantidad} × ${pesos(i.precio)}`)), h('strong', null, pesos(i.precio * i.cantidad)))),
         h('dl', { class: 'cuentas' }, p.subtotal !== p.total && dato('Subtotal', pesos(p.subtotal)), p.descuento > 0 && dato('Descuento', pesos(-p.descuento)), p.envio > 0 && dato('Envío', pesos(p.envio)), h('div', { class: 'total' }, h('dt', null, 'Total'), h('dd', null, pesos(p.total))))),
-      h('section', { class: 'panel' }, h('h3', null, 'Datos'), h('dl', { class: 'datos' }, dato('Canal', excel && p.canal === 'otro' ? 'Sin anotar' : CANALES[p.canal]), dato('Medio de pago', excel && p.medio_pago === 'otro' ? 'Sin anotar' : MEDIOS[p.medio_pago]), dato('Celular', p.celular || 'Sin anotar'), dato('Correo', p.correo), dato('Ciudad', p.ciudad || 'Sin anotar'), dato('Dirección', p.direccion || 'Sin anotar'),
+      h('section', { class: 'panel' }, h('h3', null, 'Datos'), h('dl', { class: 'datos' }, dato('Canal', excel && p.canal === 'otro' ? 'Sin anotar' : CANALES[p.canal]), dato('Medio de pago', excel && p.medio_pago === 'otro' ? 'Sin anotar' : MEDIOS[p.medio_pago]), dato('Cédula', p.documento || 'Sin anotar'), dato('Celular', p.celular || 'Sin anotar'), dato('Correo', p.correo), dato('Ciudad', p.ciudad || 'Sin anotar'), dato('Dirección', p.direccion || 'Sin anotar'),
         dato('Transportadora', p.transportadora), dato('Guía', p.guia), !sinPago(p) && dato('Pagado', fechaCorta(p.pagado_en)), /despachado|entregado/.test(p.estado) && dato('Despachado', fechaCorta(p.despachado_en)), p.estado === 'entregado' && dato('Entregado', fechaCorta(p.entregado_en)), dato('Notas', p.notas))),
       h('div', { class: 'acciones' }, h('a', { class: 'btn btn-2', href: '#/editar/' + encodeURIComponent(p.id) }, h('span', null, 'Editar')),
         volver && boton(p.estado === 'cancelado' ? 'Recuperar pedido' : `Volver a «${ESTADOS[volver]}»`, 'btn-2', () => aplicar(p, volver, {}, pintar)),
@@ -230,7 +230,7 @@ export function verDetalle({ vista, vigente, ir }, id) {
 
 // Los pedidos de la web no cambian piezas ni total: solo datos de contacto y notas.
 export function editarContacto({ vista, ir }, p, yo) {
-  const d = Object.fromEntries(['cliente', 'celular', 'correo', 'ciudad', 'direccion', 'notas'].map(k => [k, p[k] || ''])), exige = abierto(p);
+  const d = Object.fromEntries(['cliente', 'documento', 'celular', 'correo', 'ciudad', 'direccion', 'notas'].map(k => [k, p[k] || ''])), exige = abierto(p);
   const error = h('p', { class: 'error', role: 'alert', hidden: true }), c = (k, r, o) => campo(r, { ...o, value: d[k], oninput: e => { d[k] = e.target.value; error.hidden = true; } });
   const falla = (m, donde) => { error.textContent = m; error.hidden = false; if (donde) donde.focus(); error.scrollIntoView({ block: 'center' }); };
   d.envio_modo = yo ? 'yo' : modoDe(p);
@@ -240,7 +240,7 @@ export function editarContacto({ vista, ir }, p, yo) {
     boton('Guardar cambios', 'btn-1', async () => {
       if (!d.cliente.trim()) return falla('Falta el nombre del cliente.', nombre.entrada);
       const mal = envio && envio.revisar(); if (mal) return falla(...mal);
-      const cuerpo = { cliente: d.cliente.trim(), notas: d.notas.trim(), ...(envio ? envio.valores() : Object.fromEntries(['celular', 'correo', 'ciudad', 'direccion'].map(k => [k, d[k].trim()]))) };
+      const cuerpo = { cliente: d.cliente.trim(), notas: d.notas.trim(), ...(envio ? envio.valores() : Object.fromEntries(['documento', 'celular', 'correo', 'ciudad', 'direccion'].map(k => [k, d[k].trim()]))) };
       for (const k of Object.keys(cuerpo)) if (cuerpo[k] === (p[k] || '')) delete cuerpo[k];
       if (envio && (d.envio_modo === 'persona') !== enPersona(p)) cuerpo.en_persona = d.envio_modo === 'persona';
       const volver = () => ir('#/pedido/' + encodeURIComponent(p.id), true);

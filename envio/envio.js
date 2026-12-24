@@ -8,7 +8,7 @@
   var URL_FN = (/^(www\.)?felipevergel\.com$/.test(location.hostname) ? REMOTO : "") + "/.netlify/functions/datos-envio";
   var $ = function (id) { return document.getElementById(id); };
   var partes = /^#([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})(?:\.([A-Za-z0-9_-]{43}))?$/i.exec(location.hash);
-  var CAMPOS = ["nombre", "celular", "correo", "departamento", "municipio", "direccion"];
+  var CAMPOS = ["nombre", "documento", "celular", "correo", "departamento", "municipio", "direccion"];
   var ocupado = false, GUARDAR = "Enviar mis datos";
 
   function mostrar(id) {
@@ -78,7 +78,7 @@
   $("departamento").addEventListener("change", function () { municipios(); marcar("municipio", ""); });
 
   function llenar(d) {
-    ["nombre", "celular", "correo", "direccion"].forEach(function (c) { $(c).value = d[c] || ""; });
+    ["nombre", "documento", "celular", "correo", "direccion"].forEach(function (c) { $(c).value = d[c] || ""; });
     var p = String(d.ciudad || "").split(", "), bog = /^bogot/i.test(p[0]);
     var dep = Object.keys(LUGARES).filter(function (x) { return bog ? /^bogot/i.test(x) : x === p.slice(1).join(", "); })[0] || "";
     $("departamento").value = dep; municipios();
@@ -95,6 +95,7 @@
     var n = v.celular.replace(/\D/g, "").length;
     return {
       nombre: v.nombre ? "" : "Escribe tu nombre.",
+      documento: !v.documento ? "Escribe tu cédula." : !/^[A-Za-z0-9 .-]+$/.test(v.documento) || v.documento.replace(/[^A-Za-z0-9]/g, "").length < 5 ? "Revisa tu cédula: parece incompleta." : "",
       celular: !v.celular ? "Escribe tu celular." : n < 7 || n > 15 || !/^[\d\s()+.-]+$/.test(v.celular) ? "Revisa tu celular: parece incompleto." : "",
       correo: !v.correo ? "Escribe tu correo." : /^[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(v.correo) ? "" : "Revisa tu correo: parece incompleto.",
       departamento: v.departamento ? "" : "Elige tu departamento.",
@@ -115,7 +116,7 @@
     if (primero) return $(primero).focus();
     ocupado = true; $("enviar").setAttribute("aria-busy", "true"); $("enviar").textContent = "Enviando…";
     var ciudad = /^bogot/i.test(v.departamento) ? "Bogotá, D.C." : v.municipio + ", " + v.departamento;
-    pedir({ accion: "enviar", nombre: v.nombre, celular: v.celular, correo: v.correo, direccion: v.direccion, ciudad: ciudad }, function (r) {
+    pedir({ accion: "enviar", nombre: v.nombre, documento: v.documento, celular: v.celular, correo: v.correo, direccion: v.direccion, ciudad: ciudad }, function (r) {
       ocupado = false; $("enviar").removeAttribute("aria-busy"); $("enviar").textContent = GUARDAR;
       if (r.estado === 200) { $("forma").reset(); municipios(); return aviso("Listo, recibimos tus datos", r.correo ? "Te enviamos la confirmación a " + v.correo + ". Si algo quedó mal, desde ese correo lo puedes editar." : "Gracias. Ya sabemos a dónde enviar tu pedido y puedes cerrar esta página."); }
       if (cerrado(r)) return;
