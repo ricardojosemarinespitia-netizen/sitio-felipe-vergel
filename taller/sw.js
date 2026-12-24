@@ -1,8 +1,8 @@
 // Guarda SOLO el cascarón de la app (la lista de abajo). Las respuestas de la API, los pedidos,
 // los clientes y las fotos nunca pasan por la caché: lo que no está en la lista ni se toca.
-const CACHE = 'taller-cascaron-1';
+const CACHE = 'taller-cascaron-2';
 const CASCARON = ['/taller/', '/taller/taller.css', '/tokens.css', '/taller/catalogo.json', '/taller/manifest.webmanifest',
-  '/taller/js/app.js', '/taller/js/base.js', '/taller/js/api.js', '/taller/js/pedidos.js', '/taller/js/venta.js', '/taller/js/dinero.js', '/taller/js/avisos.js',
+  '/taller/js/app.js', '/taller/js/base.js', '/taller/js/api.js', '/taller/js/pedidos.js', '/taller/js/venta.js', '/taller/js/envio.js', '/taller/js/dinero.js', '/taller/js/avisos.js',
   '/taller/fuentes/jost.woff2', '/taller/fuentes/cormorant-garamond.woff2',
   '/taller/iconos/logo.webp', '/taller/iconos/isotipo.webp', '/taller/iconos/icono-192.png', '/taller/iconos/insignia-96.png'];
 

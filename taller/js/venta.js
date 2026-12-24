@@ -1,9 +1,10 @@
 import { h, icono, foto, boton, opciones, campo, campoPesos, fechaBotones, hoja, decir, cargando, vacio, fallo, pesos, hoy, uuid, CANALES, MEDIOS } from './base.js';
 import { api, catalogo } from './api.js';
-import { traer, recordar, editarContacto, camposContacto } from './pedidos.js';
+import { traer, recordar, editarContacto } from './pedidos.js';
+import { abierto, enPersona, faltantes, modoDe, grupoEnvio, camposContacto, campoNotas } from './envio.js';
 
 // El borrador vive solo en memoria: si Felipe cambia de sección y vuelve, sigue ahí.
-const nuevo = () => ({ idem: uuid(), items: [], canal: '', medio_pago: '', estado: 'pagado', pct: 0, fecha: hoy(), cliente: '' });
+const nuevo = () => ({ idem: uuid(), items: [], canal: '', medio_pago: '', estado: 'pagado', pct: 0, fecha: hoy(), cliente: '', envio_modo: '' });
 // Hay dos: la venta nueva y el pedido que se esté editando. `b` es el que está en pantalla.
 let venta = nuevo(), edicion = null, b = venta;
 export const modoVenta = () => { b = venta; };
@@ -16,6 +17,8 @@ const pctDe = (D, k) => k.length === 2 ? Math.round((D.primera + (100 - D.primer
 const clavesDe = (D, pct) => [[], ['primera'], ['transferencia'], ['primera', 'transferencia'], ['club'], ['vip']].find(k => pctDe(D, k) === pct);
 const num = n => String(n).replace('.', ',') + ' %';
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Una venta nueva pide los datos salvo que ya esté entregada; un pedido que ya salió se corrige sin exigir nada.
+const exigeEnvio = () => b.editar ? abierto(b.original) : b.estado !== 'entregado';
 
 const subtotal = () => b.items.reduce((s, i) => s + i.precio * i.cantidad, 0);
 const descuento = () => b.descFijo != null ? b.descFijo : Math.round(subtotal() * b.pct / 100);
@@ -157,38 +160,42 @@ export function verPago({ vista, ir }) {
   return { titulo: b.editar ? 'Editar pedido' : 'Agregar venta', atras: raiz(), conPie: true };
 }
 
-// Paso 3: el nombre es lo único que se escribe.
+// Paso 3: el nombre y quién llena los datos de envío.
 export function verCliente({ vista, ir }) {
   if (!b.items.length) { ir(raiz(), true); return {}; }
   const error = h('p', { class: 'error', role: 'alert', hidden: true }), falla = (m, c) => { error.textContent = m; error.hidden = false; if (c) c.focus(); error.scrollIntoView({ block: 'center' }); };
   const c = (k, r, o) => campo(r, { ...o, value: b[k] || '', oninput: e => { b[k] = e.target.value; error.hidden = true; } });
+  const envio = exigeEnvio() && grupoEnvio(b, { conCliente: b.editar ? faltantes(b.original).length > 0 : b.estado !== 'despachado', alCambiar: () => { error.hidden = true; } });
   const nombre = c('cliente', 'Nombre del cliente', { maxlength: '100', autocapitalize: 'words', enterkeyhint: 'done' });
   const p = pie(b.editar ? 'Guardar cambios' : 'Guardar venta', async () => {
     if (!b.cliente.trim()) return falla('Falta el nombre del cliente.', nombre.entrada);
-    if ((b.correo || '').trim() && !CORREO.test(b.correo.trim())) { mas.open = true; return falla('Ese correo no se ve completo. Revísalo o bórralo.'); }
+    const mal = envio && envio.revisar(); if (mal) return falla(...mal);
+    if (!envio && (b.correo || '').trim() && !CORREO.test(b.correo.trim())) { mas.open = true; return falla('Ese correo no se ve completo. Revísalo o bórralo.'); }
     if (b.items.some(i => !i.precio)) { mas.open = true; return falla('Hay una pieza sin precio.'); }
-    try { await (b.editar ? guardarCambios(ir) : guardarNueva(ir)); }
+    try { await (b.editar ? guardarCambios(ir, envio) : guardarNueva(ir, envio)); }
     catch (e) { if (e.codigo !== 'sesion') falla(e.codigo === 'sin_red' ? e.message + ' Tu venta sigue aquí y no se va a repetir.' : e.message); }
   });
   const precios = b.items.map(i => campoPesos(`Precio especial: ${[i.nombre, i.color].filter(Boolean).join(', ')}`, i.precio, v => { i.precio = v; b.tocoItems = true; b.descFijo = null; p.pintar(); }, i.lista !== i.precio || i.producto_id ? 'Precio de lista: ' + pesos(i.lista) : ''));
-  const mas = h('details', { class: 'mas', open: !!b.editar }, h('summary', null, 'Más datos'), h('p', { class: 'ayuda' }, 'Todo esto es opcional.'), camposContacto(c), precios);
-  vista.append(...[pasos(3), h('div', { class: 'panel' }, nombre, fechaBotones(b.fecha, f => { b.fecha = f; })), h('div', { class: 'panel' }, mas), error, p].filter(Boolean));
+  const mas = h('details', { class: 'mas', open: !!b.editar }, h('summary', null, 'Más datos'), h('p', { class: 'ayuda' }, 'Todo esto es opcional.'), !envio && camposContacto(c), campoNotas(c), precios);
+  vista.append(...[pasos(3), h('div', { class: 'panel' }, nombre, fechaBotones(b.fecha, f => { b.fecha = f; })), envio && envio.nodo, h('div', { class: 'panel' }, mas), error, p].filter(Boolean));
   return { titulo: b.editar ? 'Editar pedido' : 'Agregar venta', atras: raiz() + '/pago', conPie: true };
 }
 
-const limpiar = () => Object.fromEntries(['celular', 'correo', 'direccion', 'ciudad', 'notas'].map(k => [k, (b[k] || '').trim()]));
+// Solo viaja lo que se ve en pantalla: lo escrito en otra opción no se guarda sin que Felipe lo note.
+const limpiar = envio => ({ ...(envio ? envio.valores() : Object.fromEntries(['celular', 'correo', 'direccion', 'ciudad'].map(k => [k, (b[k] || '').trim()]))), notas: (b.notas || '').trim() });
 const items = () => b.items.map(({ producto_id, nombre, categoria, color, cantidad, precio }) => ({ producto_id, nombre, categoria, ...(color ? { color } : {}), cantidad, precio }));
-async function guardarNueva(ir) {
-  const opc = Object.fromEntries(Object.entries(limpiar()).filter(([, v]) => v)), esperado = total(), nombre = b.cliente.trim();
-  const r = await api('pedido-nuevo', { cuerpo: { idem: b.idem, fecha: b.fecha, cliente: nombre, canal: b.canal, medio_pago: b.medio_pago, estado: b.estado, descuento_pct: b.pct, items: items(), ...opc } });
+async function guardarNueva(ir, envio) {
+  const opc = Object.fromEntries(Object.entries(limpiar(envio)).filter(([, v]) => v)), esperado = total(), nombre = b.cliente.trim();
+  const r = await api('pedido-nuevo', { cuerpo: { idem: b.idem, fecha: b.fecha, cliente: nombre, canal: b.canal, medio_pago: b.medio_pago, estado: b.estado, descuento_pct: b.pct, items: items(), ...opc, ...(envio && b.envio_modo === 'persona' ? { en_persona: true } : {}) } });
   const p = recordar(r.pedido), distinto = p.total !== esperado || p.cliente !== nombre;
   terminar();
   ir('#/pedido/' + encodeURIComponent(p.id), true);
   decir(distinto ? `Guardada por ${pesos(p.total)}. Revisa los datos.` : `Venta guardada por ${pesos(p.total)}.`, 'Agregar otra', () => ir('#/vender'));
 }
-async function guardarCambios(ir) {
-  const o = b.original, d = { id: b.editar, ...limpiar(), cliente: b.cliente.trim(), fecha: b.fecha, canal: b.canal, medio_pago: b.medio_pago };
+async function guardarCambios(ir, envio) {
+  const o = b.original, d = { id: b.editar, ...limpiar(envio), cliente: b.cliente.trim(), fecha: b.fecha, canal: b.canal, medio_pago: b.medio_pago };
   for (const k of Object.keys(d)) if (k !== 'id' && String(o[k] || '') === String(d[k])) delete d[k];
+  if (envio && (b.envio_modo === 'persona') !== enPersona(o)) d.en_persona = b.envio_modo === 'persona';
   if (b.tocoItems) d.items = items();
   if (b.tocoDesc || (b.tocoItems && b.descOriginal)) d.descuento_pct = b.pct;
   const id = b.editar;
@@ -205,6 +212,7 @@ async function guardarCambios(ir) {
 export function verEditar(ctx, id, resto) {
   const { vista, vigente, ir } = ctx, seguir = () => {
     const [paso, arg] = resto;
+    if (paso === 'cliente' && arg === 'yo') { b.envio_modo = 'yo'; ir(raiz() + '/cliente', true); return {}; } // desde «Llenarlos yo»
     return paso === 'pago' ? verPago(ctx) : paso === 'cliente' ? verCliente(ctx) : paso === 'piezas' ? verCategorias(ctx) : paso === 'cat' ? verPiezas(ctx, arg) : paso === 'medida' ? verMedida(ctx) : verVender(ctx);
   };
   if (edicion && edicion.editar === id) { b = edicion; return seguir(); }
@@ -212,11 +220,12 @@ export function verEditar(ctx, id, resto) {
   const abrir = () => traer(id).then(p => {
     if (!vigente()) return; espera.remove();
     if (!p) return vista.append(vacio('No está ese pedido', 'Puede que ya no exista.'));
-    if (p.canal === 'web' || p.origen === 'web') return editarContacto(ctx, p);
+    if (p.canal === 'web' || p.origen === 'web') return editarContacto(ctx, p, resto[1] === 'yo');
     const pct = p.subtotal ? Math.round(p.descuento / p.subtotal * 1e4) / 100 : 0;
     b = edicion = { ...nuevo(), editar: id, original: p, pct, descFijo: p.descuento || 0, descOriginal: p.descuento || 0, envio: p.envio || 0, canal: p.canal, medio_pago: p.medio_pago, fecha: p.fecha, items: (p.items || []).map(i => ({ ...i, color: i.color || '', lista: i.precio })) };
     for (const k of ['cliente', 'celular', 'correo', 'direccion', 'ciudad', 'notas']) b[k] = p[k] || '';
-    ir('#/editar/' + encodeURIComponent(id), true);
+    b.envio_modo = modoDe(p);
+    ir(['#/editar', encodeURIComponent(id), ...resto].join('/'), true);
   }, e => { if (vigente() && e.codigo !== 'sesion') espera.replaceWith(fallo(e, () => ir('#/editar/' + encodeURIComponent(id), true))); });
   abrir();
   return { titulo: 'Editar pedido', atras: '#/pedido/' + encodeURIComponent(id) };

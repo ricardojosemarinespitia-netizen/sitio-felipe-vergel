@@ -1,4 +1,4 @@
-import { h, icono, boton, campo, campoPesos, fechaBotones, hoja, decir, cargando, vacio, fallo, pesos, hoy, uuid, fechaCorta, mesLargo, mesCorto, moverMes, plural, CANALES } from './base.js';
+import { h, icono, boton, opciones, campo, campoPesos, fechaBotones, hoja, decir, cargando, vacio, fallo, pesos, hoy, uuid, fechaCorta, mesLargo, mesCorto, moverMes, plural, CANALES } from './base.js';
 import { api, catalogo } from './api.js';
 
 // Concepto → categoría: un solo toque elige las dos cosas.
@@ -6,14 +6,22 @@ const CONCEPTOS = [
   ['infraestructura', 'Taller', ['Arriendo', 'Mantenimiento']], ['servicios', 'Servicios', ['Luz', 'Plataformas']], ['materiales', 'Materiales', ['Vidrio', 'Insumos', 'Empaques']],
   ['personal', 'Personal', ['Asistente']], ['marketing', 'Mercadeo', ['Pauta', 'Fotografía']], ['otros', 'Otros', ['Otros']]];
 const NOMBRE_CAT = Object.fromEntries(CONCEPTOS.map(([k, n]) => [k, n]));
+let porAnio = false, anio = null; // Resumen: un mes o el año completo
 let mes = null; // el mes que se está mirando se comparte entre Gastos y Resumen
-export const olvidarMes = () => { mes = null; };
+export const olvidarMes = () => { mes = anio = null; porAnio = false; };
 
 function selectorMes(cambia) {
   mes ||= hoy().slice(0, 7);
   const t = h('h2', { 'aria-live': 'polite' }), sig = h('button', { type: 'button', class: 'redondo', 'aria-label': 'Mes siguiente', onclick: () => mover(1) }, icono('adelante'));
   const pinta = () => { t.textContent = mesLargo(mes); sig.disabled = mes >= hoy().slice(0, 7); }, mover = n => { mes = moverMes(mes, n); pinta(); cambia(); };
   pinta(); return h('div', { class: 'mes' }, h('button', { type: 'button', class: 'redondo', 'aria-label': 'Mes anterior', onclick: () => mover(-1) }, icono('atras')), t, sig);
+}
+
+function selectorAnio(cambia) {
+  const este = hoy().slice(0, 4); anio ||= (mes || este).slice(0, 4);
+  const t = h('h2', { 'aria-live': 'polite' }), sig = h('button', { type: 'button', class: 'redondo', 'aria-label': 'Año siguiente', onclick: () => mover(1) }, icono('adelante'));
+  const pinta = () => { t.textContent = 'Año ' + anio; sig.disabled = anio >= este; }, mover = n => { anio = String(Number(anio) + n); pinta(); cambia(); };
+  pinta(); return h('div', { class: 'mes' }, h('button', { type: 'button', class: 'redondo', 'aria-label': 'Año anterior', onclick: () => mover(-1) }, icono('atras')), t, sig);
 }
 
 export function verGastos({ vista, vigente, ir }) {
@@ -65,10 +73,10 @@ function reparto(titulo, datos, nombres) {
   return f.length > 0 && h('section', { class: 'panel' }, h('h3', null, titulo), h('ul', { class: 'reparto' }, f.map(([n, v]) => h('li', null, h('span', null, n), h('strong', null, pesos(v)), barra('b-ventas', v, max)))));
 }
 function meses(lista) {
-  const ms = [...(lista || [])].sort((a, z) => a.mes.localeCompare(z.mes)).slice(-6), max = Math.max(0, ...ms.flatMap(m => [m.ventas, m.gastos]));
+  const ms = [...(lista || [])].sort((a, z) => a.mes.localeCompare(z.mes)).filter(m => !porAnio || m.ventas || m.gastos), max = Math.max(0, ...ms.flatMap(m => [m.ventas, m.gastos]));
   if (!max) return null;
   return h('section', { class: 'panel' }, h('h3', null, 'Mes a mes'), h('p', { class: 'leyenda' }, h('span', { class: 'punto b-ventas' }), 'Vendiste', h('span', { class: 'punto b-gastos' }), 'Gastaste'),
-    h('ul', { class: 'meses' }, ms.map(m => h('li', { class: m.mes === mes ? 'este' : '' }, h('span', { class: 'mes-n' }, mesCorto(m.mes)), h('div', null,
+    h('ul', { class: 'meses' }, ms.map(m => h('li', { class: !porAnio && m.mes === mes ? 'este' : '' }, h('span', { class: 'mes-n' }, mesCorto(m.mes)), h('div', null,
       h('div', { class: 'par' }, barra('b-ventas', m.ventas, max), h('span', null, h('span', { class: 'bf-sr' }, 'Vendiste '), pesos(m.ventas))), h('div', { class: 'par' }, barra('b-gastos', m.gastos, max), h('span', null, h('span', { class: 'bf-sr' }, 'Gastaste '), pesos(m.gastos))))))));
 }
 export function verResumen({ vista, vigente }) {
@@ -76,13 +84,14 @@ export function verResumen({ vista, vigente }) {
   async function cargar() {
     const yo = ++turno; caja.replaceChildren(cargando());
     try {
-      const [r, c] = await Promise.all([api('resumen', { params: { mes } }), catalogo().catch(() => ({ categorias: [] }))]); if (yo !== turno || !vigente()) return;
+      const [r, c] = await Promise.all([api('resumen', { params: porAnio ? { anio } : { mes } }), catalogo().catch(() => ({ categorias: [] }))]); if (yo !== turno || !vigente()) return;
       const cats = Object.fromEntries([...c.categorias.map(x => [x.id, x.nombre]), ['otros', 'Otra cosa']]);
       caja.replaceChildren(...[h('section', { class: 'balance' }, h('p', null, r.queda < 0 ? 'Te faltó' : 'Te quedó'), h('strong', null, pesos(Math.abs(r.queda))), h('dl', null, h('div', null, h('dt', null, 'Vendiste'), h('dd', null, pesos(r.ventas))), h('div', null, h('dt', null, 'Gastaste'), h('dd', null, pesos(r.gastos))))),
-        h('p', { class: 'ayuda' }, r.num_pedidos ? `${plural(r.num_pedidos, 'pedido pagado', 'pedidos pagados')} en el mes.` : 'Todavía no hay ventas pagadas en este mes.', r.por_verificar_valor > 0 && ` Falta confirmar ${pesos(r.por_verificar_valor)}, que no está sumado.`),
+        h('p', { class: 'ayuda' }, r.num_pedidos ? `${plural(r.num_pedidos, 'pedido pagado', 'pedidos pagados')} en el ${porAnio ? 'año' : 'mes'}.` : `Todavía no hay ventas pagadas en este ${porAnio ? 'año' : 'mes'}.`, r.por_verificar_valor > 0 && ` Falta confirmar ${pesos(r.por_verificar_valor)}, que no está sumado.`),
         reparto('Por dónde vendiste', r.por_canal, CANALES), reparto('Qué vendiste', r.por_categoria, cats), meses(r.meses)].filter(Boolean));
     } catch (e) { if (yo === turno && vigente() && e.codigo !== 'sesion') caja.replaceChildren(fallo(e, cargar)); }
   }
-  vista.append(selectorMes(cargar), caja); cargar();
+  const periodo = h('div'), elegir = () => { periodo.replaceChildren(porAnio ? selectorAnio(cargar) : selectorMes(cargar)); cargar(); };
+  vista.append(opciones('Ver', [['mes', 'Por mes'], ['anio', 'Año completo']], porAnio ? 'anio' : 'mes', v => { porAnio = v === 'anio'; elegir(); }, 'periodo'), periodo, caja); elegir();
   return { titulo: 'Resumen', refrescar: cargar };
 }

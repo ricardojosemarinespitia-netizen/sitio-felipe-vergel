@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<!-- Página privada: sin analítica ni píxeles. El pedido y su firma llegan en el # y no salen de aquí. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://exquisite-pasca-848b8b.netlify.app; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F4EEE3">
+<title>Datos de entrega · Felipe Vergel</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/taller/fuentes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+@font-face{font-family:'Jost';src:url('/taller/fuentes/jost.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('/taller/fuentes/cormorant-garamond.woff2') format('woff2');font-weight:300 700;font-display:swap}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100svh;padding:var(--e-5) var(--e-4) calc(var(--e-7) + env(safe-area-inset-bottom,0px));background:var(--crema);color:var(--tinta);font:400 17px/1.5 'Jost',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto}
+.logo{width:150px;margin:0 auto var(--e-6)}
+h1{margin:0 0 var(--e-3);font:500 36px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--verde-dark);text-wrap:balance;overflow-wrap:anywhere}
+h1:focus{outline:none}
+p{margin:0 0 var(--e-4)}
+ul{list-style:none;margin:0 0 var(--e-5);padding:var(--e-2) var(--e-4);background:#FFFDF9;border:1px solid var(--linea);border-radius:var(--radius)}
+li{padding:var(--e-2) 0;overflow-wrap:anywhere}li+li{border-top:1px solid var(--linea)}
+.campo{margin-bottom:var(--e-4)}
+label{display:block;margin-bottom:var(--e-2);font-weight:400;color:var(--verde-dark)}
+input,select{display:block;width:100%;min-height:52px;margin:0;padding:var(--e-3);border:1px solid #8F7D6D;border-radius:var(--radius-sm);background-color:#fff;color:var(--tinta);font:inherit;-webkit-appearance:none;appearance:none}
+select{padding-right:40px;background-image:url('/envio/flecha.svg');background-repeat:no-repeat;background-position:right 14px center;background-size:14px}
+select:disabled{opacity:1;color:var(--tinta-soft);background-color:var(--crema-2)}
+input:focus,select:focus{outline:2px solid var(--cobre-dark);outline-offset:1px}
+[aria-invalid=true]{border-color:#8E2A1E}
+.ayuda{margin:var(--e-1) 0 0;font-size:16px;color:var(--tinta-soft)}
+.error{margin:var(--e-1) 0 0;font-size:16px;color:#8E2A1E}
+#errorGeneral{margin:0 0 var(--e-3)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:var(--e-2) var(--e-4);border-radius:var(--radius-sm);background:var(--verde);color:#fff;font:500 17px/1.2 'Jost',-apple-system,sans-serif;text-align:center}
+.btn:active{background:#7F3A23}.btn[aria-busy=true]{opacity:.6}
+.btn-2{margin-top:var(--e-3);border:1px solid var(--cobre-dark);background:none;color:var(--verde-dark)}.btn-2:active{background:var(--crema-2)}
+.privado{margin:var(--e-4) 0 0;font-size:16px;color:var(--tinta-soft);text-align:center}
+</style>
+<script src="/colombia.js" defer></script>
+<script src="/envio/envio.js" defer></script>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/logo/LOGO3_FV_LADRILLO.webp" alt="Felipe Vergel, arte en vidrio">
+  <p id="cargando" role="status">Abriendo tu pedido…</p>
+
+  <!-- Mensajes: listo, ya hay datos, enlace vencido, sin conexión -->
+  <section id="aviso" hidden>
+    <h1 id="avisoTitulo" tabindex="-1"></h1>
+    <p id="avisoTexto"></p>
+    <button class="btn" type="button" id="avisoBoton" hidden></button>
+    <a class="btn btn-2" id="avisoWa" href="https://wa.me/573116214726" target="_blank" rel="noopener noreferrer" hidden>Escribir por WhatsApp</a>
+  </section>
+
+  <form id="forma" novalidate hidden>
+    <h1 id="titulo" tabindex="-1">¿A dónde enviamos tu pedido?</h1>
+    <ul id="piezas" aria-label="Tu pedido"></ul>
+    <div class="campo"><label for="nombre">Nombre y apellido</label><input id="nombre" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="100" aria-describedby="nombreE"><p class="error" id="nombreE" hidden></p></div>
+    <div class="campo"><label for="celular">Celular</label><input id="celular" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="celularE"><p class="error" id="celularE" hidden></p></div>
+    <div class="campo"><label for="correo">Correo</label><input id="correo" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="correoE"><p class="error" id="correoE" hidden></p></div>
+    <div class="campo"><label for="departamento">Departamento</label><select id="departamento" aria-describedby="departamentoE"><option value="">Elige tu departamento</option></select><p class="error" id="departamentoE" hidden></p></div>
+    <div class="campo"><label for="municipio">Municipio</label><select id="municipio" aria-describedby="municipioE" disabled><option value="">Primero elige el departamento</option></select><p class="error" id="municipioE" hidden></p></div>
+    <div class="campo"><label for="direccion">Dirección</label><input id="direccion" name="address" type="text" autocomplete="street-address" maxlength="200" aria-describedby="direccionA direccionE"><p class="ayuda" id="direccionA">Con barrio, torre y apartamento si los tiene.</p><p class="error" id="direccionE" hidden></p></div>
+    <p class="error" id="errorGeneral" role="alert" hidden></p>
+    <button class="btn" type="submit" id="enviar">Enviar mis datos</button>
+    <p class="privado">Usamos estos datos solo para entregarte tu pedido.</p>
+  </form>
+  <noscript><p>Para llenar tus datos, abre este enlace en Chrome o Safari, o escríbenos por WhatsApp al 311 621 4726.</p></noscript>
+</main>
+</body>
+</html>
