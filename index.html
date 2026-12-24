@@ -266,14 +266,25 @@ h1,h2,h3,.h-serif,.h-display{font-feature-settings:"kern","liga","dlig";text-wra
 .sobre-text h2 .acc{color:var(--cobre-dark);display:block}
 .sobre-text p{color:var(--tinta-soft);font-size:var(--t-md);margin:0 0 14px;max-width:520px;line-height:1.8;font-weight:300;text-wrap:pretty}
 .farex-badge{display:block;background:none;border:none;padding:0;color:var(--cobre-dark);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:var(--t-lg);letter-spacing:.03em;text-transform:none;font-weight:500;margin:0 0 20px}
-.sobre-mosaic{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
-.sobre-mosaic .m{overflow:hidden;background:#eee;box-shadow:var(--shadow);cursor:pointer}
-.sobre-mosaic .m1{aspect-ratio:3/4;border-radius:160px 160px 4px 4px}
-.sobre-mosaic .m2{aspect-ratio:4/5;margin-top:56px;border-radius:4px}
-.sobre-mosaic .m3{grid-column:span 2;aspect-ratio:21/9;margin-top:2px;border-radius:4px 4px 4px 90px}
-.sobre-mosaic .m img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.sobre-mosaic .m:hover img{transform:scale(1.05)}
-@media(max-width:900px){.sobre-mosaic{max-width:360px;margin:0 auto;gap:12px}.sobre-mosaic .m1{border-radius:120px 120px 4px 4px}.sobre-mosaic .m2{margin-top:38px}.sobre-mosaic .m3{border-radius:4px 4px 4px 64px}}
+/* Foto de Felipe a pantalla completa con su nombre; debajo, el manifiesto. */
+.felipe-foto{position:relative;height:var(--vh-fijo,100svh);min-height:560px;overflow:hidden;background:#2b2a16;display:flex;align-items:center}
+.felipe-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.felipe-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.58) 0%,rgba(20,18,16,.34) 30%,rgba(20,18,16,0) 54%)}
+.felipe-nombre{position:relative;z-index:1;width:100%;padding-bottom:9vh;color:var(--crema)}
+.felipe-nombre h2{margin:0;font-size:clamp(56px,6.6vw,116px);line-height:.98;color:var(--crema)}
+.felipe-nombre h2 .acc{display:block;color:var(--crema-rosa)}
+.felipe-nombre .farex-badge{margin:22px 0 0;color:var(--crema)}
+.sobre-retrato{display:block;justify-self:end;width:min(100%,460px)}
+.sobre-retrato img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:var(--shadow)}
+@media(max-width:900px){.sobre-retrato{justify-self:center}}
+@media(max-aspect-ratio:1/1){
+  .felipe-foto{align-items:flex-end}
+  .felipe-foto img{object-position:58% 50%}
+  .felipe-foto::after{background:linear-gradient(180deg,rgba(20,18,16,0) 56%,rgba(20,18,16,.6) 80%,rgba(20,18,16,.7) 100%)}
+  .felipe-nombre{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .felipe-nombre h2{font-size:clamp(46px,13.4vw,96px)}
+  .felipe-nombre .farex-badge{margin-top:14px}
+}
 
 /* CABECERA DE SECCION (la usa .colecciones)
    Aqui vivia ademas una cuadricula completa de tarjetas .nov-* (~50 lineas)
@@ -2107,12 +2118,22 @@ p.hc-title{margin-bottom:0}
   </div>
 </section>
 
-<section class="sobre" id="sobre">
+<section id="sobre" aria-labelledby="sobreT">
+<div class="felipe-foto">
+  <picture>
+    <source media="(max-aspect-ratio:1/1)" type="image/webp" srcset="img/felipe-hero/jardin-800.webp 800w, img/felipe-hero/jardin-1200.webp 1200w, img/felipe-hero/jardin-1600.webp 1600w" sizes="145vw">
+    <source type="image/webp" srcset="img/felipe-hero/jardin-pc-1440.webp 1440w, img/felipe-hero/jardin-pc-2400.webp 2400w" sizes="100vw">
+    <img src="img/felipe-hero/jardin.jpg" width="800" height="1198" alt="Felipe Vergel sentado en un jardín, con uno de sus platos de vidrio lleno de frutas y verduras" loading="lazy" decoding="async">
+  </picture>
+  <div class="container felipe-nombre">
+    <h2 class="h-display" id="sobreT">Felipe <span class="acc h-serif">Vergel Acevedo</span></h2>
+    <div class="farex-badge">Artista Revelación · FAREX 2025</div>
+  </div>
+</div>
+<div class="sobre">
   <div class="container sobre-grid">
     <div class="sobre-text">
       <span class="eyebrow">Manifiesto</span>
-      <h2 class="h-display">Felipe <span class="acc h-serif">Vergel Acevedo</span></h2>
-      <div class="farex-badge">Artista Revelación · FAREX 2025</div>
       <p>El cristal transformó mi mirada y se convirtió en mi forma de creación. Cada obra conecta materia, luz y emoción, abrazando lo imperfecto como parte esencial de la belleza.</p>
       <p>Formado en Artes Plásticas en la Universidad Jorge Tadeo Lozano y en talleres italianos, trabajo la vitrofusión: fragmentos de vidrio fundidos a fuego intenso que hacen de cada pieza algo irrepetible.</p>
       <div class="sobre-stats">
@@ -2120,11 +2141,9 @@ p.hc-title{margin-bottom:0}
         <div><b>100<em>%</em></b><span>hecho a mano</span></div>
       </div>
     </div>
-    <div class="sobre-mosaic" id="sobreMosaic">
-      <div class="m m1"></div><div class="m m2"></div>
-      <div class="m m3"></div>
-    </div>
+    <a class="sobre-retrato" href="#catalogo" aria-label="Ver las piezas de Felipe"><picture><source type="image/webp" srcset="img/felipe-hero/sofa-800.webp 800w, img/felipe-hero/sofa-1200.webp 1200w" sizes="(max-width:900px) 92vw, 460px"><img src="img/felipe-hero/sofa.jpg" width="800" height="1198" alt="Felipe Vergel sentado en un sofá, detrás de uno de sus floreros de vidrio con flores naranja y moradas" loading="lazy" decoding="async"></picture></a>
   </div>
+</div>
 </section>
 
 <!-- CÍRCULO: suscripción inline (estilo editorial) -->
@@ -2877,29 +2896,6 @@ function guardarSesion(){try{sessionStorage.setItem("fv_sesion",JSON.stringify(f
   guardarSesion();
 })();
 
-// SOBRE MOSAIC
-(function(){
-  const slots=$$("#sobreMosaic .m");
-  if(!fvSesion.mosaic||fvSesion.mosaic.length<slots.length){
-    fvSesion.mosaic=[...FELIPE_IMGS].sort(()=>Math.random()-.5).slice(0,slots.length);
-    guardarSesion();
-  }
-  slots.forEach((el,i)=>{const img=new Image();img.src=fvImg(fvSesion.mosaic[i]||FELIPE_IMGS[i]);img.alt="Felipe Vergel";el.appendChild(img)});
-  // Fix Clarity #6: las fotos del mosaico (DIV.m > IMG) no tenian ningun
-  // manejador de clic -> 13+12+8 dead clicks. El panel .m tampoco era
-  // clicable como un todo, asi que no habia a donde "propagar" el clic;
-  // se agrega el mismo destino que ya usan otras llamadas a la accion de
-  // la pagina (ver "Descubrir piezas completas"): llevar al catalogo.
-  slots.forEach(el=>{
-    el.setAttribute("role","link");
-    el.setAttribute("tabindex","0");
-    el.setAttribute("aria-label","Ver piezas del catálogo");
-    const irAlCatalogo=()=>document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
-    el.addEventListener("click",irAlCatalogo);
-    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();irAlCatalogo()}});
-  });
-})();
-
 // AGOTADO
 let soldOut={};
 try{const s=localStorage.getItem("fv_sold_out");if(s)soldOut=JSON.parse(s)}catch(e){}
@@ -3374,7 +3370,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeC
 (function(){
   if(!("IntersectionObserver" in window))return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const els=document.querySelectorAll(".sobre-text,.sobre-mosaic,.proceso-head,.proceso-step,.nov-head,.nov-card,.cat-head,.contacto-head,.contacto-canal,.contacto-cierre");
+  const els=document.querySelectorAll(".sobre-text,.sobre-retrato,.proceso-head,.proceso-step,.nov-head,.nov-card,.cat-head,.contacto-head,.contacto-canal,.contacto-cierre");
   const io=new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
