@@ -1,7 +1,7 @@
 // Guarda SOLO el cascarón de la app (la lista de abajo). Las respuestas de la API, los pedidos,
 // los clientes y las fotos nunca pasan por la caché: lo que no está en la lista ni se toca.
 // Aparte, los programas que leen la guía (/taller/lector/, 6 MB) se guardan la primera vez que se usan, no al instalar.
-const CACHE = 'taller-cascaron-3';
+const CACHE = 'taller-cascaron-4';
 const LECTOR = 'lector-guia-1'; // si cambia un archivo de /taller/lector/, sube este número
 const CASCARON = ['/taller/', '/taller/taller.css', '/tokens.css', '/taller/catalogo.json', '/taller/manifest.webmanifest',
   '/taller/js/app.js', '/taller/js/base.js', '/taller/js/api.js', '/taller/js/pedidos.js', '/taller/js/venta.js', '/taller/js/envio.js', '/taller/js/guia.js', '/taller/js/guia-texto.js', '/taller/js/guia-foto.js', '/taller/js/dinero.js', '/taller/js/avisos.js',

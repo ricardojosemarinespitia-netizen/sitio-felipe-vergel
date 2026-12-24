@@ -130,8 +130,8 @@ function papel(c) {
   if (!area || area < g.length * .05 || area > g.length * .9 || mejor.n < area * .5) return null;
   const k = c.width / w; return { x: Math.max(0, mejor.x0 - 2) * k, y: Math.max(0, mejor.y0 - 2) * k, w: Math.min(w, mejor.x1 - mejor.x0 + 4) * k, h: Math.min(h, mejor.y1 - mejor.y0 + 4) * k };
 }
-function recortar(c, r, lado) {
-  const k = Math.min(1.8, lado / Math.max(r.w, r.h)), x = lienzo(r.w * k, r.h * k), p = pincel(x);
+function recortar(c, r, lado, max = 1.8) {
+  const k = Math.min(max, lado / Math.max(r.w, r.h)), x = lienzo(r.w * k, r.h * k), p = pincel(x);
   p.fillStyle = '#777'; p.fillRect(0, 0, x.width, x.height); p.imageSmoothingQuality = 'high'; p.drawImage(c, r.x, r.y, r.w, r.h, 0, 0, x.width, x.height); return x;
 }
 /** Grados que le faltan a la hoja para quedar derecha (de -15 a 15): con los renglones a nivel, las filas quedan muy claras o muy oscuras. */
@@ -162,11 +162,13 @@ export async function leerGuia(c, { hoy, alAvanzar = () => {} }) {
   let hecho = .15, mejor = null, giro = linea ? -linea.angulo : 0; const inicio = giro;
   const leer = async (x, peso) => { const desde = hecho; avance = v => alAvanzar(Math.min(.95, desde + v * peso)); const p = await leerTexto(x); avance = () => {}; hecho = Math.min(.95, desde + peso); return p; };
   /** Lee la foto girada: solo el papel, o toda si `entera`. */
-  const probar = async (grados, lado, peso, entera) => {
+  const probar = async (grados, lado, peso, entera, aumento = 3) => {
     let g = girar(c, grados, 3200), r = papel(g); const hoja = r ? recortar(g, r, 1200) : g, dif = torcida(hoja); if (hoja !== g) soltar(hoja);
     if (Math.abs(dif) >= .5) { soltar(g); grados += dif; g = girar(c, grados, 3200); r = papel(g); }
     if (entera) r = null;
-    const x = r ? recortar(g, r, lado) : girar(g, 0, lado); soltar(g); emparejar(x);
+    // Un pantallazo o un recorte pequeño se agranda: con letra de 9 puntos no se distingue casi nada.
+    const chica = Math.max(c.width, c.height) < 1300 ? aumento : 0;
+    const x = r ? recortar(g, r, lado, chica || 1.8) : chica ? recortar(g, { x: 0, y: 0, w: g.width, h: g.height }, lado, chica) : girar(g, 0, lado); soltar(g); emparejar(x);
     return { x, recorte: !!r, giro: grados, palabras: await leer(x, peso) };
   };
   const evaluar = async t => {
@@ -177,6 +179,8 @@ export async function leerGuia(c, { hoy, alAvanzar = () => {} }) {
       g.segura = (await leerTexto(z)).map(p => p.t).join('').replace(/\D/g, '').endsWith(g.guia); soltar(z);
     }
     soltar(t.x); delete g.releer; const n = claras(t.palabras);
+    // Dos lecturas de la misma guía se completan entre sí.
+    if (mejor && g.guia && g.guia === mejor.guia) for (const [a, z] of [[g, mejor], [mejor, g]]) for (const k of ['destinatario', 'ciudad', 'direccion', 'fecha']) if (!a[k]) a[k] = z[k];
     if (!mejor || llenos(g) > llenos(mejor) || (llenos(g) === llenos(mejor) && n > mejor.n)) mejor = { ...g, giro: t.giro, n, recorte: t.recorte };
   };
   // ¿Hacia dónde está el texto? El código de barras da la inclinación; falta saber si está de cabeza.
@@ -188,6 +192,7 @@ export async function leerGuia(c, { hoy, alAvanzar = () => {} }) {
   }
   const recorte = t.recorte; await evaluar(t);
   if (mejor.parece && recorte && llenos(mejor) < 8 && hayTiempo()) await evaluar(await probar(giro, 2000, .2, true)); // el recorte pudo dejar algo por fuera
+  if (mejor.parece && mejor.empresa && llenos(mejor) < 8 && hayTiempo()) await evaluar(await probar(giro, recorte ? 2900 : 2600, .2, false, 2.3)); // a otro tamaño se leen otras cosas
   alAvanzar(1);
   const { n, ...g } = mejor;
   return { ...g, ...cal, consejo, codigos: codigos.length, palabrasClaras: n };
