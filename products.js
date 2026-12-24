@@ -1,7 +1,7 @@
 // MANTENIMIENTO: con activo:true el publico ve /mantenimiento.html. Para probar
 // la web real se entra con ?prueba=si (dura hasta cerrar la pestana). Quien viene
 // de pagar (?id=, ?pago=) nunca se desvia. Al prenderlo o apagarlo, subir ?v=.
-window.FV_MANTENIMIENTO={activo:true};
+window.FV_MANTENIMIENTO={activo:false};
 (function(){
   if(typeof location==="undefined")return; // generadores de Node
   try{
@@ -1517,19 +1517,6 @@ const PRODUCTS=[
       "img/centro-mesa-esfera/centro-mesa-esfera-03.jpg"
     ],
     "colorImages": {"Azul": 0, "Verde agua": 1}
-  },
-  {
-    "id": "portavasos-prueba",
-    "sku": "PRUEBA-01",
-    "cat": "portavasos",
-    "name": "Portavasos de prueba",
-    "hidden": true,
-    "price": 2000,
-    "size": "Solo para probar pagos",
-    "materials": "No se despacha",
-    "colors": ["Azul"],
-    "uses": "Pieza interna para comprobar los pagos. No es una venta real.",
-    "images": ["img/portavasos-cuadrados/portavasos-cuadrados-01.jpg?v=3"]
   }
 ];
 
