@@ -2,8 +2,8 @@
 module.exports = function ({ piezas, pesos, foto, escribe, WEB }) {
   const sitio = require('./sitio'), hf = require('./hero-fotos');
   require('./categorias').filter(c => c.slides).forEach(c => {
-    const lista = piezas.filter(p => p.cat === c.cat).sort((a, b) => a.price - b.price);
-    const min = lista[0].price, url = `${WEB}/${c.url}/`;
+    const lista = piezas.filter(p => p.cat === c.cat).sort((a, b) => b.price - a.price);
+    const min = lista[lista.length - 1].price, url = `${WEB}/${c.url}/`;
     const slides = c.slides.map(([f, id, rotulo]) => { const p = lista.find(x => x.id === id); if (!p) throw new Error('Falta ' + id); return { base: '/img/cat-hero/' + f, pieza: p, rotulo, precio: pesos(p.price) }; });
     const wa = 'https://wa.me/573116214726?text=' + encodeURIComponent(`Hola Felipe! Estoy viendo ${c.nombre.toLowerCase()} en tu página y quiero comprar.`);
     const desc = `${c.h1} en vitrofusión en Floridablanca. ${c.texto} Desde ${pesos(min)}. Envío a toda Colombia.`;

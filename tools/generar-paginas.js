@@ -33,20 +33,20 @@ for (const p of piezas) {
 
 // Página de lámparas (misma estructura de la principal: ver sitio.js)
 const sitio = require('./sitio');
-const lamparas = piezas.filter(p => p.cat === 'lamparas').sort((a, b) => a.price - b.price);
-const desc = `Lámparas colgantes de vidrio hechas a mano en vitrofusión en Floridablanca, para comedor, cocina y sala. Desde ${pesos(lamparas[0].price)}. Envío a toda Colombia.`;
+const lamparas = piezas.filter(p => p.cat === 'lamparas').sort((a, b) => b.price - a.price); // siempre de mayor a menor precio;
+const desc = `Lámparas colgantes de vidrio hechas a mano en vitrofusión en Floridablanca, para comedor, cocina y sala. Desde ${pesos(lamparas[lamparas.length - 1].price)}. Envío a toda Colombia.`;
 const lista = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: lamparas.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${WEB}/pieza/${p.id}/`, name: p.name })) };
 const wa = 'https://wa.me/573116214726?text=' + encodeURIComponent('Hola Felipe! Estoy viendo las lámparas de vidrio de tu página y quiero comprar una.');
 const hf = require('./hero-fotos');
 const lamp = id => lamparas.find(p => p.id === id);
 const heroLamparas = hf.html({ aria: 'Lámparas destacadas', h1: 'Lámparas colgantes de vidrio hechas a mano', boton: 'Ver lámparas',
   wa: 'https://wa.me/573116214726?text=' + encodeURIComponent('Hola Felipe! Estoy viendo las lámparas de vidrio de tu página y quiero comprar una.'),
-  datos: `Desde ${pesos(lamparas[0].price)} · Se envía en 8 días hábiles · Gratis en el área metropolitana de Bucaramanga`,
+  datos: `Desde ${pesos(lamparas[lamparas.length - 1].price)} · Se envía en 8 días hábiles · Gratis en el área metropolitana de Bucaramanga`,
   slides: [['triada', lamp('lampara-triada'), 'Triada'], ['coral', lamp('lampara-caribe-coral'), 'Coral'], ['brisa', lamp('lampara-caribe-brisa'), 'Brisa']]
     .map(([f, pieza, rotulo]) => ({ base: '/img/lamparas-hero/' + f, pieza, rotulo, precio: pesos(pieza.price) })) });
 escribe('lamparas-de-vidrio/index.html', sitio.pagina({
   titulo: 'Lámparas de vidrio hechas a mano en Colombia | Felipe Vergel', desc, url: `${WEB}/lamparas-de-vidrio/`, imagen: foto('img/lamparas-hero/triada-pc.webp'), ld: lista, css: hf.css,
-  cuerpo: heroLamparas + '\n' + sitio.seccion({ id: 'piezas', eyebrow: 'Iluminación de autor', titulo: 'Lámparas <em>colgantes</em>', texto: 'Cada lámpara se hace una por una en vitrofusión, en Floridablanca. Casquillo E27. Desde ' + pesos(lamparas[0].price) + '.', piezas: lamparas, alt: 'lámpara colgante de vidrio' }) + '\n' + sitio.envios,
+  cuerpo: heroLamparas + '\n' + sitio.seccion({ id: 'piezas', eyebrow: 'Iluminación de autor', titulo: 'Lámparas <em>colgantes</em>', texto: 'Cada lámpara se hace una por una en vitrofusión, en Floridablanca. Casquillo E27. Desde ' + pesos(lamparas[lamparas.length - 1].price) + '.', piezas: lamparas, alt: 'lámpara colgante de vidrio' }) + '\n' + sitio.envios,
   js: `${hf.js}
 <script>
 if(typeof fbq==='function')fbq('track','ViewContent',{content_ids:${JSON.stringify(lamparas.map(p => p.sku || p.id))},content_type:'product',content_category:'lamparas',currency:'COP'});

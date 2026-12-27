@@ -3425,7 +3425,7 @@ document.addEventListener("click",function(e){
   // Nueva colección: solo estas 4 piezas se muestran en la home (el resto sigue en el catálogo).
   var DESTACADOS=["bandeja-folia-hoja-xl","centro-mesa-esfera","candelabro-manta"];
   var porId={};PRODUCTS.forEach(function(p){if(!p.hidden)porId[p.id]=p});
-  var destacados=DESTACADOS.map(function(id){return porId[id]}).filter(Boolean);
+  var destacados=DESTACADOS.map(function(id){return porId[id]}).filter(Boolean).sort(function(a,b){return b.price-a.price});
   // "desde": el precio que de verdad se cobra (final de la campana si esta activa).
   var minimo=function(l){return Math.min.apply(null,l.map(function(p){return fvPrecio(p).final}))};
   var vendidos={};try{vendidos=JSON.parse(localStorage.getItem("fv_sold_out")||"{}")||{}}catch(e){}
@@ -3458,7 +3458,7 @@ document.addEventListener("click",function(e){
   }
   var actual="destacados";
   function pintar(){
-    var lista=actual==="destacados"?destacados:todos.filter(function(p){var f=formaDe(p);return f&&f[0]===actual}).sort(function(a,b){return a.price-b.price});
+    var lista=actual==="destacados"?destacados:todos.filter(function(p){var f=formaDe(p);return f&&f[0]===actual}).sort(function(a,b){return b.price-a.price});
     // Forma con un solo modelo: se muestran sus fotos (colores y vistas) para no dejar la fila vacia.
     if(lista.length===1){
       var p=lista[0],ci=p.colorImages||{},porImg={};

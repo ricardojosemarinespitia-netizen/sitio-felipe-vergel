@@ -1228,6 +1228,7 @@ if(!product){
   rest.forEach(p=>{if(pick.length<4&&!cats.has(p.cat)){pick.push(p);cats.add(p.cat)}});
   rest.forEach(p=>{if(pick.length<4&&!pick.includes(p))pick.push(p)});
   if(!pick.length)return;
+  pick.sort((a,b)=>b.price-a.price);
   const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   document.getElementById("relGrid").innerHTML=pick.map(p=>`<li><a class="rel-card" href="product.html?id=${encodeURIComponent(p.id)}">
     <div class="rel-img"><img src="${esc(fvImg(p.images[0]))}" alt="${esc(p.name)}" width="800" height="1200" loading="lazy" decoding="async"></div>
