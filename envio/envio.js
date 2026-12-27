@@ -116,7 +116,7 @@
     if (primero) return $(primero).focus();
     ocupado = true; $("enviar").setAttribute("aria-busy", "true"); $("enviar").textContent = "Enviando…";
     var ciudad = /^bogot/i.test(v.departamento) ? "Bogotá, D.C." : v.municipio + ", " + v.departamento;
-    pedir({ accion: "enviar", nombre: v.nombre, documento: v.documento, celular: v.celular, correo: v.correo, direccion: v.direccion, ciudad: ciudad }, function (r) {
+    pedir({ accion: "enviar", nombre: v.nombre, documento: v.documento, celular: v.celular, correo: v.correo, direccion: v.direccion, ciudad: ciudad, meta: $("medir").checked }, function (r) {
       ocupado = false; $("enviar").removeAttribute("aria-busy"); $("enviar").textContent = GUARDAR;
       if (r.estado === 200) { $("forma").reset(); municipios(); return aviso("Listo, recibimos tus datos", r.correo ? "Te enviamos la confirmación a " + v.correo + ". Si algo quedó mal, desde ese correo lo puedes editar." : "Gracias. Ya sabemos a dónde enviar tu pedido y puedes cerrar esta página."); }
       if (cerrado(r)) return;

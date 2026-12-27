@@ -38,10 +38,11 @@ input:focus,select:focus{outline:2px solid var(--cobre-dark);outline-offset:1px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:var(--e-2) var(--e-4);border-radius:var(--radius-sm);background:var(--verde);color:#fff;font:500 17px/1.2 'Jost',-apple-system,sans-serif;text-align:center}
 .btn:active{background:#7F3A23}.btn[aria-busy=true]{opacity:.6}
 .btn-2{margin-top:var(--e-3);border:1px solid var(--cobre-dark);background:none;color:var(--verde-dark)}.btn-2:active{background:var(--crema-2)}
+.medir{display:flex;gap:10px;align-items:flex-start;margin:var(--e-4) 0;font-size:16px;line-height:1.5;color:var(--tinta-soft);cursor:pointer}.medir input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--cobre-dark)}
 .privado{margin:var(--e-4) 0 0;font-size:16px;color:var(--tinta-soft);text-align:center}
 </style>
 <script src="/colombia.js" defer></script>
-<script src="/envio/envio.js?v=3" defer></script>
+<script src="/envio/envio.js?v=4" defer></script>
 </head>
 <body>
 <main>
@@ -66,9 +67,10 @@ input:focus,select:focus{outline:2px solid var(--cobre-dark);outline-offset:1px}
     <div class="campo"><label for="departamento">Departamento</label><select id="departamento" aria-describedby="departamentoE"><option value="">Elige tu departamento</option></select><p class="error" id="departamentoE" hidden></p></div>
     <div class="campo"><label for="municipio">Municipio</label><select id="municipio" aria-describedby="municipioE" disabled><option value="">Primero elige el departamento</option></select><p class="error" id="municipioE" hidden></p></div>
     <div class="campo"><label for="direccion">Dirección</label><input id="direccion" name="address" type="text" autocomplete="street-address" maxlength="200" aria-describedby="direccionA direccionE"><p class="ayuda" id="direccionA">Con barrio, torre y apartamento si los tiene.</p><p class="error" id="direccionE" hidden></p></div>
+    <label class="medir"><input type="checkbox" id="medir"> <span>Opcional: autorizo usar mi correo y celular, cifrados, para medir en Meta (Facebook e Instagram) si los anuncios funcionan.</span></label>
     <p class="error" id="errorGeneral" role="alert" hidden></p>
     <button class="btn" type="submit" id="enviar">Enviar mis datos</button>
-    <p class="privado">Usamos estos datos solo para entregarte tu pedido.</p>
+    <p class="privado">Usamos tus datos para entregarte tu pedido. <a href="/privacidad/" target="_blank" rel="noopener" style="color:inherit">Cómo los usamos</a></p>
   </form>
   <noscript><p>Para llenar tus datos, abre este enlace en Chrome o Safari, o escríbenos por WhatsApp al 311 621 4726.</p></noscript>
 </main>

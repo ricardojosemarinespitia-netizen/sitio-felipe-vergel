@@ -997,6 +997,11 @@ $("#btnPay").onclick=async()=>{
     paymentMethod:paymentMethod==="pse"?"pse":"whatsapp",
     formaPago:paymentMethod==="transferencia"?"transferencia":""
   };
+  // Solo si autorizó medir su compra en Meta (casilla opcional de la página de datos).
+  if(info.medir===true){
+    const ck=n=>(document.cookie.match("(?:^|; )"+n+"=([^;]*)")||[])[1]||"";
+    pedido.meta={ua:navigator.userAgent.slice(0,500),fbp:ck("_fbp").slice(0,100),fbc:ck("_fbc").slice(0,600)};
+  }
   // Guardar como PENDIENTE (no confirmado hasta que Wompi apruebe el pago)
   try{localStorage.setItem("fv_pending_order",JSON.stringify(pedido))}catch(e){}
   // Persistir el pedido en el servidor (Netlify) para que el WEBHOOK de Wompi pueda

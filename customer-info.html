@@ -471,6 +471,9 @@ input.error{border-color:#d32f2f;background:#fff5f5}
         <label class="check-line" style="margin-top:6px">
           <input type="checkbox" id="news"> Quiero recibir novedades, eventos y nuevas piezas por correo.
         </label>
+        <label class="check-line" style="margin-top:6px">
+          <input type="checkbox" id="medir"> Opcional: autorizo usar mi correo y celular, cifrados, para medir en Meta (Facebook e Instagram) si los anuncios funcionan.
+        </label>
       </section>
 
       <section class="ci-section">
@@ -616,7 +619,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 <footer class="ci-footer">
   <div class="secure">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    <span>Información protegida · No compartimos tus datos</span>
+    <span>Información protegida · <a href="privacidad/" target="_blank" rel="noopener" style="color:inherit">Cómo usamos tus datos</a></span>
   </div>
   <div>© <span id="year"></span> Felipe Vergel · Arte en Vidrio · Floridablanca, Colombia</div>
 </footer>
@@ -896,6 +899,7 @@ try{
       window._fillMunicipios(saved.city||"");
     }
     if(saved.news)$("#news").checked=true;
+    if(saved.medir)$("#medir").checked=true;
     if(saved.waNotif===false)$("#waNotif").checked=false;
     if(saved.deliveryMethod==="bucaramanga")selectDelivery("bucaramanga");
     // El código vuelve con los datos, y se verifica otra vez.
@@ -954,7 +958,7 @@ $("#ciForm").addEventListener("input",()=>{clearTimeout(_borrador);_borrador=set
   try{
     const d=JSON.parse(localStorage.getItem("fv_customer_info")||"{}")||{};
     ["email","phone","firstName","lastName","docId","address","addressDetail","city","department","zipCode","notes"].forEach(k=>{const el=$("#"+k);if(el)d[k]=el.value.trim()});
-    d.waNotif=$("#waNotif").checked;d.deliveryMethod=deliveryMethod;d.borrador=true;
+    d.waNotif=$("#waNotif").checked;d.medir=$("#medir").checked;d.deliveryMethod=deliveryMethod;d.borrador=true;
     localStorage.setItem("fv_customer_info",JSON.stringify(d));
   }catch(e){}
 },400)});
@@ -1004,6 +1008,7 @@ $("#ciForm").addEventListener("submit",e=>{
     zipCode:$("#zipCode").value.trim(),
     notes:$("#notes").value.trim(),
     news:$("#news").checked,
+    medir:$("#medir").checked,
     waNotif:$("#waNotif").checked,
     deliveryMethod,
     cart,
