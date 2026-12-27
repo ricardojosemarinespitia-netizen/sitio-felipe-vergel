@@ -438,18 +438,31 @@ input.error{border-color:#d32f2f;background:#fff5f5}
     <form class="ci-form" id="ciForm" novalidate>
       <section class="ci-section">
         <h3>Contacto</h3>
-        <p class="ci-section-sub">Para confirmar tu orden y enviarte actualizaciones.</p>
+        <p class="ci-section-sub">Para confirmar tu pedido y avisarte cuando salga.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="firstName">Nombre</label>
+            <input type="text" id="firstName" placeholder="Nombre" autocomplete="given-name" required>
+            <div class="field-err" id="err-firstName">El nombre es requerido</div>
+          </div>
+          <div class="field">
+            <label for="lastName">Apellido</label>
+            <input type="text" id="lastName" placeholder="Apellido" autocomplete="family-name" required>
+            <div class="field-err" id="err-lastName">El apellido es requerido</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">WhatsApp</label>
+          <input type="tel" id="phone" name="phone" placeholder="Ej: 311 621 4726" autocomplete="tel" required>
+          <div class="field-err" id="err-phone">Escribe tu número completo (mínimo 10 dígitos)</div>
+        </div>
 
         <div class="field">
           <label for="email">Correo electrónico</label>
           <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" required>
           <div class="field-err" id="err-email">Ingresa un correo electrónico válido</div>
-        </div>
-
-        <div class="field">
-          <label for="phone">Teléfono</label>
-          <input type="tel" id="phone" name="phone" placeholder="Ej: 311 621 4726" autocomplete="tel" required>
-          <div class="field-err" id="err-phone">Ingresa un teléfono válido (mínimo 10 dígitos)</div>
         </div>
 
         <label class="check-line" style="margin-top:4px">
@@ -478,20 +491,7 @@ input.error{border-color:#d32f2f;background:#fff5f5}
 
       <section class="ci-section" id="addressSection">
         <h3>Datos de envío</h3>
-        <p class="ci-section-sub">Información del destinatario y dirección de entrega.</p>
-
-        <div class="row">
-          <div class="field">
-            <label for="firstName">Nombre</label>
-            <input type="text" id="firstName" placeholder="Nombre" autocomplete="given-name" required>
-            <div class="field-err" id="err-firstName">El nombre es requerido</div>
-          </div>
-          <div class="field">
-            <label for="lastName">Apellido</label>
-            <input type="text" id="lastName" placeholder="Apellido" autocomplete="family-name" required>
-            <div class="field-err" id="err-lastName">El apellido es requerido</div>
-          </div>
-        </div>
+        <p class="ci-section-sub">La cédula la pide la transportadora.</p>
 
         <div class="field">
           <label for="docId">Cédula / NIT (sin código de verificación)</label>
@@ -908,8 +908,8 @@ function selectDelivery(method){
   deliveryMethod=method;
   $$(".delivery-opt").forEach(el=>el.classList.toggle("active",el.dataset.method===method));
   $("#addressSection").querySelector(".ci-section-sub").textContent=method==="bucaramanga"
-    ?"Información del destinatario y dirección de entrega en la zona metropolitana."
-    :"Información del destinatario y dirección de entrega.";
+    ?"Dirección en la zona metropolitana. La cédula la pide la transportadora."
+    :"La cédula la pide la transportadora.";
   if(typeof renderSummary==="function")renderSummary();
 }
 $("#optDomicilio").onclick=()=>selectDelivery("domicilio");

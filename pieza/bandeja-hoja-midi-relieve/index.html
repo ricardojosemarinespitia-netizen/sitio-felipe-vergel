@@ -481,8 +481,39 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 .hm-sub a:hover,.hm-sub button:hover{color:var(--verde)}
 @media(prefers-reduced-motion:reduce){.hm-scrim,.hm-panel,.hm-back svg{transition-duration:.01ms!important}}
 .p-sticky{display:none}
+/* Envío, plazo y garantía junto al precio: nadie se entera del envío en el último paso. */
+.p-datos{list-style:none;margin:14px 0 0;padding:14px 16px;border:1px solid var(--linea);border-radius:var(--radius);background:#fff;font-size:var(--t-sm);line-height:1.45;color:var(--tinta)}
+.p-datos li+li{margin-top:8px}
+.p-datos strong{font-weight:500;color:var(--verde-dark)}
+.p-datos a{color:var(--cobre-dark);text-underline-offset:3px}
+/* Panel al agregar al carrito */
+.pan{width:min(460px,100%);max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:24px;border:0;border-radius:6px;background:var(--crema);color:var(--tinta);font-family:inherit;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.pan::backdrop{background:rgba(43,33,27,.55)}
+.pan h2{margin:0 44px 14px 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;line-height:1.1;color:var(--verde-dark)}
+.pan-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--tinta-soft);cursor:pointer}
+.pan-l{list-style:none;margin:0;padding:0;max-height:38vh;overflow:auto;border-top:1px solid var(--linea)}
+.pan-l li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.pan-l img{width:60px;height:72px;object-fit:cover;border-radius:4px}
+.pan-l b{display:block;font-weight:500;line-height:1.25;color:var(--verde-dark)}
+.pan-l small{font-size:var(--t-sm);color:var(--tinta-soft)}
+.pan-q{display:inline-flex;align-items:center;margin-top:6px;border:1px solid var(--linea);border-radius:999px;background:#fff}
+.pan-q button{width:40px;height:40px;border:0;background:none;font-size:20px;line-height:1;color:var(--verde-dark);cursor:pointer}
+.pan-q span{min-width:22px;text-align:center;font-weight:500}
+.pan-t{margin:14px 0 18px;font-size:var(--t-md)}
+.pan-t div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.pan-t .tot{padding-top:10px;font-size:20px;font-weight:500;color:var(--verde-dark)}
+.pan-t p{margin:2px 0 0;font-size:var(--t-sm);color:var(--tinta-soft);line-height:1.4}
+.pan .btn{min-height:52px;padding:14px 18px}.pan .btn+.btn{margin-top:10px}
+.pan-pagar{background:var(--verde);color:#fff;text-decoration:none}.pan-pagar:hover{background:var(--verde-dark)}
+.pan-seguir{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;font:inherit;color:var(--tinta-soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* Un toque de más sobre «Agregar» no cae en los botones del panel que acaba de salir. */
+.pan.quieto .btn,.pan.quieto button{pointer-events:none}
+@media(max-width:920px){.pan{margin:auto 0 0;width:100%;border-radius:14px 14px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}}
 @media(max-width:640px){
   .p-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#FAF4ED;border-top:1px solid rgba(87,41,50,.18);box-shadow:0 -6px 18px -8px rgba(43,33,27,.25)}
+  .p-sticky{gap:10px}
+  .p-sticky .st-wa{flex:0 0 54px;padding:0;display:flex;align-items:center;justify-content:center;background:#0e7c3a}.p-sticky .st-wa svg{width:24px;height:24px}
+  .p-sticky:not(.off)~.wa-float{display:none}.p-sticky:not(.off)~.call-float{bottom:78px}
   .p-sticky button{flex:1;min-height:50px;border-radius:999px;border:0;background:#572932;color:#fff;font:inherit;font-weight:500;font-size:16px;letter-spacing:calc(.02em*var(--aire,1));cursor:pointer}
   .p-sticky.off{display:none}
   .p-wrap{padding-bottom:110px}
@@ -599,6 +630,11 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
       <button type="button" data-pago="transferencia" aria-pressed="false"><span>Transferencia <em id="pPagoPct"></em></span><strong id="pPagoTransf"></strong></button>
     </div>
     <p class="p-cuotas" id="pCuotas" hidden><strong>4&nbsp;cuotas con 0&nbsp;% de interés</strong><small>Compra y Paga Después, sujeto a aprobación del banco.</small></p>
+    <ul class="p-datos" id="pDatos">
+      <li><strong id="pEnvio">Envío a todo el país.</strong> Gratis en Bucaramanga, Floridablanca, Girón y Piedecuesta.</li>
+      <li><strong>Hecha a mano para ti:</strong> la enviamos en 8 días hábiles.</li>
+      <li><strong>¿Llega dañada?</strong> Felipe la repone o te devuelve el dinero. <a href="devoluciones/">Ver garantía</a></li>
+    </ul>
     <p class="p-primera bf-no" id="pPrimera"><strong>10&nbsp;% de descuento</strong> en tu primera compra. <button type="button" data-circulo>Pide tu código</button></p>
 
     <div class="p-divider"></div>
@@ -672,7 +708,15 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
   <ul class="rel-grid" id="relGrid"></ul>
 </section>
 
-<div class="p-sticky" id="pSticky"><button type="button" id="btnAddSticky">Agregar al carrito</button></div>
+<div class="p-sticky off" id="pSticky"><button type="button" id="btnAddSticky">Agregar al carrito</button><button type="button" class="st-wa" id="btnWaSticky" aria-label="Comprar por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z"/></svg></button></div>
+<dialog class="pan" id="pan" aria-labelledby="panTit">
+  <h2 id="panTit">Está en tu carrito</h2><button type="button" class="pan-x" id="panX" aria-label="Cerrar">&times;</button>
+  <ul class="pan-l" id="panL"></ul>
+  <div class="pan-t"><div><span id="panSubL">Piezas</span><span id="panSub"></span></div><div><span>Envío</span><span id="panEnv"></span></div><div class="tot"><span>Total</span><span id="panTot"></span></div><p>Envío gratis en Bucaramanga, Floridablanca, Girón y Piedecuesta: se descuenta en el siguiente paso.</p></div>
+  <a class="btn pan-pagar" id="panPagar" href="customer-info.html">Continuar con la compra</a>
+  <a class="btn btn-wa" id="panWa" href="https://wa.me/573116214726" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24z"/></svg>Comprar por WhatsApp</a>
+  <button type="button" class="pan-seguir" id="panSeguir">Seguir mirando</button>
+</dialog>
 <div class="toast" id="toast">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
   <span id="toastMsg">Agregado al carrito</span>
@@ -835,6 +879,8 @@ if(!product){
     }
     a.href="https://wa.me/573116214726?text="+encodeURIComponent(msg);
     pintarTotalCantidad(cant);
+    if(typeof fvEnvio==="function")$("#pEnvio").textContent=`Envío a todo el país: ${fmt(fvEnvio(unidad()*cant,"domicilio"))}${cant>1?` por las ${cant} piezas`:""}.`;
+    $("#pDatos").hidden=agotado;
     const st=$("#btnAddSticky");
     const transf=pago==="transferencia"&&!agotado;
     $(".p-actions-buy").classList.toggle("con-transf",transf);
@@ -1102,15 +1148,19 @@ if(!product){
   $("#cartBtn").addEventListener("click",function(e){
     if(!getCart().length){e.preventDefault();location.href="index.html#carrito"}
   });
-  function addToCart(){
+  // Los toques seguidos cuentan como uno: antes cada toque sumaba otra pieza.
+  let ultimoToque=0;
+  function addToCart(directo){
     if(soldOut[product.id])return;
+    if(Date.now()-ultimoToque<1500)return;
+    ultimoToque=Date.now();
     const cart=getCart();
     const key=product.id+"::"+curColor;
     const existing=cart.find(i=>i.key===key);
     if(existing)existing.qty+=qty;
     else cart.push({key,id:product.id,sku:product.sku||"",name:product.name,color:curColor,qty,price:pr.final,precioLista:pr.lista,img:fvFotoColor(product,curColor)});
     saveCart(cart);
-    showToast(`Agregado: ${qty}× ${product.name} (${curColor})`);
+    if(directo!==true&&!abrirPanel())showToast(`Agregado: ${qty}× ${product.name} (${curColor})`);
     try{var v=pr.final*qty;gtag('event','conversion',{send_to:'AW-18585551346/LzwZCMfsjc0dEPKDpJ5F',value:v,currency:'COP'});gtag('event','add_to_cart',{currency:'COP',value:v,items:[{item_id:product.sku||product.id,item_name:product.name,price:pr.final,quantity:qty}]})}catch(e){}
     // Meta Pixel: AddToCart
     if(typeof fbq==="function"){
@@ -1125,11 +1175,38 @@ if(!product){
   }
   updateCartCount();
 
+  // Panel al agregar: piezas, envío y total a la vista, y a un toque de pagar o escribir.
+  function pintarPanel(){
+    const c=getCart(),e=t=>String(t==null?"":t).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
+    if(!c.length){$("#pan").close();return}
+    const R=fvResumen(c,"domicilio",null,pago);
+    $("#panL").innerHTML=c.map((i,n)=>`<li><img src="${e(i.img)}" alt="" width="60" height="72"><div><b>${e(i.name)}</b><small>${e(i.color)}</small><br><span class="pan-q"><button type="button" data-n="${n}" data-d="-1" aria-label="Quitar una ${e(i.name)}">−</button><span>${i.qty}</span><button type="button" data-n="${n}" data-d="1" aria-label="Agregar otra ${e(i.name)}">+</button></span></div><span>${fmt(i.price*i.qty)}</span></li>`).join("");
+    $("#panSubL").textContent=R.descuentoTransf?`Piezas, con ${window.FV_TRANSF.pct} % menos por transferencia`:"Piezas";
+    $("#panSub").textContent=fmt(R.subtotal-R.descuento);
+    $("#panEnv").textContent=fmt(R.envio);
+    $("#panTot").textContent=fmt(R.total);
+    $("#panWa").href="https://wa.me/573116214726?text="+encodeURIComponent(`Hola Felipe! Vengo de tu página web y quiero comprar:\n\n${c.map(i=>`• ${i.qty}× ${i.name} — ${i.color} — ${fmt(i.price*i.qty)}`).join("\n")}\n\nEnvío: ${fmt(R.envio)} (gratis en Bucaramanga y su área)\n*Total: ${fmt(R.total)}*${R.descuentoTransf?" por transferencia":""}`);
+  }
+  function abrirPanel(){
+    const p=$("#pan");
+    if(!p||!p.showModal||typeof fvResumen!=="function")return false;
+    try{pintarPanel();if(!p.open)p.showModal()}catch(e){return false}
+    p.classList.add("quieto");setTimeout(()=>p.classList.remove("quieto"),700);
+    return true;
+  }
+  $("#panL").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-n]");if(!b)return;
+    const c=getCart(),i=c[+b.dataset.n];if(!i)return;
+    i.qty+=+b.dataset.d;if(i.qty<1)c.splice(+b.dataset.n,1);
+    saveCart(c);pintarPanel();
+  });
+  $("#panX").onclick=$("#panSeguir").onclick=()=>$("#pan").close();
+  $("#pan").addEventListener("click",e=>{if(e.target===$("#pan")&&!$("#pan").classList.contains("quieto"))$("#pan").close()});
   $("#btnAdd").onclick=addToCart;
   $("#btnBuyNow").onclick=()=>{
     // Si esta pieza y color ya estan en el carrito no se suma otra: solo se va a pagar.
     const cart=getCart(),ya=cart.find(i=>i.key===product.id+"::"+curColor);
-    if(ya){ya.qty=Math.max(ya.qty,qty);saveCart(cart)}else addToCart();
+    if(ya){ya.qty=Math.max(ya.qty,qty);saveCart(cart)}else addToCart(true);
     setTimeout(()=>window.location.href="customer-info.html",400);
   };
 
@@ -1241,7 +1318,11 @@ document.addEventListener("click",function(e){
 <script>
 (function(){var s=document.getElementById("pSticky"),b=document.getElementById("btnAddSticky"),a=document.getElementById("btnAdd");if(!s||!b||!a)return;
 b.addEventListener("click",function(){(document.querySelector(".p-actions-buy.con-transf")?document.getElementById("btnBuyNow"):a).click()});
-function sync(){s.classList.toggle("off",a.disabled)}sync();
+document.getElementById("btnWaSticky").addEventListener("click",function(){document.getElementById("btnWa").click()});
+// Sale solo después de pasar la foto: sobre la foto se tocaba sin querer.
+var g=document.querySelector(".p-gallery-main"),foto=!!(g&&window.IntersectionObserver);
+function sync(){s.classList.toggle("off",a.disabled||foto)}sync();
+if(foto)new IntersectionObserver(function(e){foto=e[e.length-1].isIntersecting;sync()}).observe(g);
 new MutationObserver(sync).observe(a,{attributes:true,attributeFilter:["disabled"]});})();
 </script>
 </body>
