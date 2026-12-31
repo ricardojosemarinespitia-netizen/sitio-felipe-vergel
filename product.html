@@ -521,7 +521,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y4o20z3ffx");
 </script>
-<script src="/compra.js?v=2" defer></script>
+<script src="/compra.js?v=3" defer></script>
 </head>
 <body>
 
@@ -735,7 +735,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
   </svg>
 </a>
 
-<script src="products.js?v=20261230b"></script>
+<script src="products.js?v=20261230c"></script>
 <script>
 var curImg=0; // galeria: global, para que nunca quede sin definir (Clarity)
 const $=(s,c=document)=>c.querySelector(s);
@@ -807,7 +807,7 @@ if(!product){
   function pintarPago(){
     if(!hayTransf)return;
     $("#pPrice").innerHTML=pago==="transferencia"
-      ?`<s><span class="bf-sr">${fvWompi()?"Precio con tarjeta o PSE":"Precio de lista"}: </span>${fmt(pr.final)}</s><span class="bf-sr">Precio por transferencia: </span>${fmt(prT)}`
+      ?`<s><span class="bf-sr">${fvEnLinea()?"Precio con tarjeta o PSE":"Precio de lista"}: </span>${fmt(pr.final)}</s><span class="bf-sr">Precio por transferencia: </span>${fmt(prT)}`
       :fmt(pr.final);
     $$("#pPago button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pago===pago)));
   }
@@ -816,9 +816,9 @@ if(!product){
     $("#pCuotas").hidden=!fvWompi()||pr.final<100000; // mínimo de Compra y Paga Después
     $("#pPagoTransf").textContent=fmt(prT);
     $("#pPagoPct").textContent="−"+window.FV_TRANSF.pct+" %";
-    // Sin Wompi queda una sola forma: en vez de botones, una linea que explica el precio.
-    $("#pPago").hidden=!fvWompi();
-    $("#pSoloTransf").hidden=fvWompi();
+    // Sin pago en linea queda una sola forma: en vez de botones, una linea que explica el precio.
+    $("#pPago").hidden=!fvEnLinea();
+    $("#pSoloTransf").hidden=fvEnLinea();
     $("#pSoloTransfPct").textContent=window.FV_TRANSF.pct+"\u00a0% menos por transferencia";
     $$("#pPago button").forEach(b=>b.onclick=()=>{pago=b.dataset.pago;fvGuardarPago(pago);pintarPago();refrescarWa()});
     pintarPago();

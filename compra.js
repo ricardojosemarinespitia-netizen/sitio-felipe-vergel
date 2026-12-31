@@ -2,7 +2,17 @@
 // Con PSE el pago suele volver PENDING: se guarda la transacción (sin datos del
 // cliente) y se vuelve a consultar a Wompi en la misma visita o al regresar.
 (function(){
-  var KEY="fv_pend_tx", VIDA=72*3600*1000, API="https://production.wompi.co/v1/transactions/";
+  var KEY="fv_pend_tx", VIDA=72*3600*1000, API="https://production.wompi.co/v1/transactions/",
+      BOLD=(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://exquisite-pasca-848b8b.netlify.app")+"/.netlify/functions/bold-estado?ref=";
+  // Estado de un pago: APPROVED, PENDING, DECLINED o "" si no se pudo saber. Los de Bold van como "bold:REF".
+  function estado(tx,signal){
+    var b=/^bold:/.test(tx);
+    return fetch(b?BOLD+encodeURIComponent(tx.slice(5)):API+encodeURIComponent(tx),{signal:signal}).then(function(r){return r.json()}).then(function(j){
+      if(!b)return (j&&j.data&&j.data.status)||"";
+      var s=(j&&j.estado)||"";
+      return /^(REJECTED|FAILED|VOIDED)$/.test(s)?"DECLINED":/^(PROCESSING|NO_TRANSACTION_FOUND)$/.test(s)?"PENDING":s;
+    });
+  }
   function leer(){try{var l=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(l)?l.filter(function(x){return Date.now()-x.ts<VIDA}):[]}catch(e){return []}}
   function escribir(l){try{l.length?localStorage.setItem(KEY,JSON.stringify(l)):localStorage.removeItem(KEY)}catch(e){}}
   function unaVez(k){try{if(localStorage.getItem(k))return false;localStorage.setItem(k,"1")}catch(e){}return true}
@@ -33,8 +43,7 @@
     var l=leer(); if(!l.length||enCurso)return;
     enCurso=true;
     Promise.all(l.map(function(x){
-      return fetch(API+encodeURIComponent(x.tx)).then(function(r){return r.json()}).then(function(j){
-        var s=j&&j.data&&j.data.status;
+      return estado(x.tx).then(function(s){
         if(!s||s==="PENDING")return;
         // Relee antes de quitar: otra pestaña pudo resolverlo primero.
         escribir(leer().filter(function(y){return y.tx!==x.tx}));
@@ -46,7 +55,7 @@
   function vigilar(){ // cada 15 s durante 10 minutos, mientras la página siga abierta
     var n=0,t=setInterval(function(){if(++n>40||!leer().length)return clearInterval(t);revisar()},15000);
   }
-  window.FVCompra={disparar:disparar,guardar:guardar,revisar:revisar,vigilar:vigilar,alAprobar:function(f){alAprobar=f},alRechazar:function(f){alRechazar=f}};
+  window.FVCompra={estado:estado,disparar:disparar,guardar:guardar,revisar:revisar,vigilar:vigilar,alAprobar:function(f){alAprobar=f},alRechazar:function(f){alRechazar=f}};
   window.addEventListener("load",function(){setTimeout(function(){revisar();if(leer().length)vigilar()},1500)});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)revisar()});
 })();

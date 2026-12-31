@@ -1689,15 +1689,19 @@ function fvColorBoton(c,activo){const t=window.FV_TONOS[c]||"#f1ede7,#cfc8bd",f=
 // Para reactivarlo: activo:true, subir products.js?v= en los html y correr tools/generar-paginas.js.
 window.FV_WOMPI={activo:false};
 function fvWompi(){return !!(window.FV_WOMPI&&window.FV_WOMPI.activo)}
-// data-wompi="si" se ve solo con Wompi activo; data-wompi="no", solo sin el.
+// INTERRUPTOR DE BOLD (tarjeta, PSE y Nequi). Si los dos estan activos, cobra Bold.
+window.FV_BOLD={activo:true};
+function fvBold(){return !!(window.FV_BOLD&&window.FV_BOLD.activo)}
+function fvEnLinea(){return fvBold()||fvWompi()}
+// data-wompi="si" se ve con pago en linea (Bold o Wompi); "no", sin el; "solo", unicamente con Wompi.
 (function(){
   if(typeof document==="undefined"||!document.documentElement)return;
-  function pintar(){document.querySelectorAll("[data-wompi]").forEach(function(e){e.hidden=(e.getAttribute("data-wompi")==="si")!==fvWompi()})}
+  function pintar(){document.querySelectorAll("[data-wompi]").forEach(function(e){var v=e.getAttribute("data-wompi");e.hidden=v==="solo"?!fvWompi():(v==="si")!==fvEnLinea()})}
   pintar();document.addEventListener("DOMContentLoaded",pintar);
 })();
 window.FV_TRANSF={activo:true,pct:4,llave:"@felipe737",qr:"/img/pago/qr-breb.png"};
-function fvPagoGuardado(){if(!fvWompi())return window.FV_TRANSF.activo?"transferencia":"";try{return localStorage.getItem("fv_forma_pago")==="transferencia"&&window.FV_TRANSF.activo?"transferencia":""}catch(e){return ""}}
-function fvGuardarPago(m){if(!fvWompi())return;try{m==="transferencia"?localStorage.setItem("fv_forma_pago",m):localStorage.removeItem("fv_forma_pago")}catch(e){}}
+function fvPagoGuardado(){if(!fvEnLinea())return window.FV_TRANSF.activo?"transferencia":"";try{return localStorage.getItem("fv_forma_pago")==="transferencia"&&window.FV_TRANSF.activo?"transferencia":""}catch(e){return ""}}
+function fvGuardarPago(m){if(!fvEnLinea())return;try{m==="transferencia"?localStorage.setItem("fv_forma_pago",m):localStorage.removeItem("fv_forma_pago")}catch(e){}}
 // Precio de UNA pieza por transferencia (sin rebaja si ya hay Black Friday).
 function fvPrecioTransf(pr){return window.FV_TRANSF.activo&&!pr.activo?pr.final-Math.round(pr.final*window.FV_TRANSF.pct/100):pr.final}
 function fvTipoCodigo(code){

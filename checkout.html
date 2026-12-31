@@ -37,7 +37,7 @@ window.fvImg=(function(){
      GitHub Pages no permite cabeceras propias, asi que la CSP viaja como
      <meta http-equiv>. Por eso no lleva frame-ancestors ni report-uri: esas
      directivas solo funcionan como cabecera HTTP real (ver _headers). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; script-src-elem 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://*.googleusercontent.com https://www.facebook.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://accounts.google.com https://www.google.com https://www.google.com.co https://googleads.g.doubleclick.net https://www.googleadservices.com https://ad.doubleclick.net; connect-src 'self' https://www.clarity.ms https://*.clarity.ms https://www.facebook.com https://connect.facebook.net https://fonts.googleapis.com https://fonts.gstatic.com https://www.googleapis.com https://accounts.google.com https://production.wompi.co https://exquisite-pasca-848b8b.netlify.app https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://analytics.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://stats.g.doubleclick.net https://ad.doubleclick.net; frame-src https://accounts.google.com https://checkout.wompi.co https://td.doubleclick.net https://www.googletagmanager.com; form-action 'self' https://checkout.wompi.co; manifest-src 'self'; worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://checkout.bold.co https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; script-src-elem 'self' 'unsafe-inline' https://checkout.bold.co https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://www.googletagmanager.com https://accounts.google.com https://apis.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://*.googleusercontent.com https://www.facebook.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://accounts.google.com https://www.google.com https://www.google.com.co https://googleads.g.doubleclick.net https://www.googleadservices.com https://ad.doubleclick.net; connect-src 'self' https://www.clarity.ms https://*.clarity.ms https://www.facebook.com https://connect.facebook.net https://fonts.googleapis.com https://fonts.gstatic.com https://www.googleapis.com https://accounts.google.com https://production.wompi.co https://exquisite-pasca-848b8b.netlify.app https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://analytics.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://stats.g.doubleclick.net https://ad.doubleclick.net; frame-src https://accounts.google.com https://checkout.wompi.co https://td.doubleclick.net https://www.googletagmanager.com; form-action 'self' https://checkout.wompi.co; manifest-src 'self'; worker-src 'self' blob:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E2SG3MESQW"></script>
@@ -360,7 +360,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y4o20z3ffx");
 </script>
-<script src="/compra.js?v=2"></script>
+<script src="/compra.js?v=3"></script>
 </head>
 <body>
 
@@ -464,7 +464,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
             </div>
             <div class="pay-info">
               <h4>Tarjeta o PSE</h4>
-              <p>Pago seguro vía Wompi. Procesamiento inmediato.</p>
+              <p id="optPSETxt">Pago seguro vía Wompi. Procesamiento inmediato.</p>
               <p id="cuotasBanco" hidden><strong style="font-weight:500;color:var(--cobre-dark)">4&nbsp;cuotas con 0&nbsp;% de interés</strong>: en Wompi toca «Paga con crédito» y luego «Compra y Paga Después Bancolombia». Sujeto a aprobación del banco.</p>
             </div>
             <div class="pay-check"></div>
@@ -656,7 +656,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
   </svg>
 </a>
 
-<script src="products.js?v=20261230b"></script>
+<script src="products.js?v=20261230c"></script>
 <script>
 const WOMPI_KEY="pub_prod_Nic5INHYDJiWHxDscG9g8OcPYElRjPYi";
 /* ============================================================
@@ -770,14 +770,15 @@ cart=fvNormalizarCarrito(cart);
 const COD_INFO=(info&&info.discountCode)?{code:String(info.discountCode).toUpperCase(),tipo:info.discountTipo||fvTipoCodigo(info.discountCode)}:null;
 
 // REDIRECT IF MISSING DATA
-if((!info||!cart.length)&&!/[?&]id=/.test(location.search)){ // al volver de Wompi puede ser otro navegador: se muestra el resultado
+if((!info||!cart.length)&&!/[?&](id|bold-order-id)=/.test(location.search)){ // al volver de Wompi puede ser otro navegador: se muestra el resultado
   alert("Faltan datos del pedido. Te redirigimos para completar tu información.");
   window.location.href=cart.length?"customer-info.html":"index.html";
 }
 
 // SHOW METHOD
-const CON_WOMPI=typeof fvWompi==="function"&&fvWompi(); // interruptor en products.js
-let paymentMethod=CON_WOMPI?"pse":"whatsapp";
+const CON_BOLD=typeof fvBold==="function"&&fvBold(),EN_LINEA=CON_BOLD||(typeof fvWompi==="function"&&fvWompi()); // interruptores en products.js
+if(CON_BOLD)$("#optPSETxt").textContent="Tarjeta, PSE o Nequi. Pago seguro con Bold.";
+let paymentMethod=EN_LINEA?"pse":"whatsapp";
 $("#optPSE").onclick=()=>setMethod("pse");
 $("#optWA").onclick=()=>setMethod("whatsapp");
 $("#optTransf").onclick=()=>setMethod("transferencia");
@@ -839,7 +840,7 @@ function renderSummary(){
   const discountAmt=R.descuento;
   const shipping=R.envio;
   const total=R.total;
-  $("#cuotasBanco").hidden=total<100000;
+  $("#cuotasBanco").hidden=CON_BOLD||total<100000;
   const tot={lista:R.subtotalLista,final:R.subtotal,ahorro:R.descuentoBF};
   window._checkoutBF=tot;
   window._checkoutCodigoPago=R.codigoPago;
@@ -893,19 +894,31 @@ if(window.FV_TRANSF&&window.FV_TRANSF.activo&&info&&cart.length){
   $("#optTransfTxt").textContent=aplica?`Total ${fmt(T.total)}. Pagas con llave Bre-B o QR desde la app de tu banco.`:"Pagas con llave Bre-B o QR. Tu pedido ya tiene otro descuento, no se suman.";
   $("#optTransf").hidden=false;
   if(fvPagoGuardado())setMethod("transferencia");
-}else if(!CON_WOMPI)setMethod("whatsapp");
+}else if(!EN_LINEA)setMethod("whatsapp");
 
 // Meta Pixel: AddPaymentInfo (solo si hay pedido válido y no venimos de vuelta de Wompi)
 // Antes era InitiateCheckout: se movio a customer-info.html (ahi es donde
 // realmente arranca el checkout). Aqui, con datos de envio ya confirmados
 // y a punto de pagar, el evento correcto es AddPaymentInfo.
-if(typeof fbq==="function" && info && cart.length && !new URLSearchParams(location.search).get("id")){
+if(typeof fbq==="function" && info && cart.length && !/[?&](id|bold-order-id)=/.test(location.search)){
   fbq('track','AddPaymentInfo',{
     content_ids:cart.map(i=>i.sku||i.id),
     content_type:'product',
     num_items:cart.reduce((s,i)=>s+i.qty,0),
     value:window._checkoutTotal||0,
     currency:'COP'
+  });
+}
+
+// Bold: su libreria oficial arma la direccion de pago. Se carga solo al pagar.
+function cargarBold(){
+  if(window.BoldCheckout)return Promise.resolve();
+  return new Promise((ok,mal)=>{
+    const s=document.createElement("script"),t=setTimeout(()=>mal(new Error("tarda")),8000);
+    s.src="https://checkout.bold.co/library/boldPaymentButton.js";
+    s.onload=()=>{clearTimeout(t);window.BoldCheckout?ok():mal(new Error("vacia"))};
+    s.onerror=()=>{clearTimeout(t);s.remove();mal(new Error("no carga"))};
+    document.head.appendChild(s);
   });
 }
 
@@ -1041,13 +1054,13 @@ $("#btnPay").onclick=async()=>{
     // Abrimos la ventana ANTES del await para que Safari no la bloquee como popup
     // Dentro de Instagram/Facebook las ventanas nuevas no responden: se paga en la misma pestaña.
     const enApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger|; wv\)/i.test(navigator.userAgent);
-    const wompiWin=enApp?null:window.open("","_blank");
+    const wompiWin=enApp||CON_BOLD?null:window.open("","_blank");
     // Si el guardado falla, guardarPendiente ya lo deja avisado en consola y
     // marcado en localStorage. NO se bloquea el pago: perder la venta seria
     // peor que perder el registro, que aun se rescata desde el panel de Wompi
     // con la referencia.
     let amountCents=String(total*100);
-    let signature=null;
+    let signature=null,llaveBold="";
     // ---- CAMINO SEGURO: el servidor recalcula el monto y lo firma ----
     // Mandamos solo ids y cantidades. El precio lo pone el catálogo del servidor.
     // Tope de 4 s: esta petición ocurre con la ventana emergente de Wompi ya
@@ -1065,13 +1078,14 @@ $("#btnPay").onclick=async()=>{
           ref,
           items:cart.map(i=>({id:i.id,qty:i.qty})),
           deliveryMethod:info.deliveryMethod||"domicilio",
-          discountCode:pedido.discountCode||""
+          discountCode:pedido.discountCode||"",
+          ...(CON_BOLD?{pasarela:"bold"}:{})
         })
       });
       if(rf.ok){
         const jf=await rf.json();
         if(jf&&jf.ok&&jf.signature&&jf.amountInCents>0){
-          signature=jf.signature;
+          signature=jf.signature;llaveBold=jf.llave||"";
           amountCents=String(jf.amountInCents);
           const totalSrv=jf.amountInCents/100;
           // Si el servidor calculó otro total (carrito con precio viejo, código
@@ -1123,6 +1137,24 @@ $("#btnPay").onclick=async()=>{
       if(wompiWin){try{wompiWin.close()}catch(e){}}
       alert("No pudimos iniciar el pago seguro en este momento. Por favor vuelve a intentarlo en unos segundos o escríbenos por WhatsApp y lo resolvemos.");
       $("#btnPay").disabled=false;
+      return;
+    }
+    if(CON_BOLD){
+      // Se paga en la misma pestaña: Bold devuelve al cliente aqui con ?bold-order-id=...
+      try{
+        if(!llaveBold)throw new Error("sin llave");
+        await cargarBold();
+        const aqui=location.origin+location.pathname;
+        new window.BoldCheckout({
+          orderId:ref,currency:"COP",amount:String(Number(amountCents)/100),apiKey:llaveBold,integritySignature:signature,
+          description:"Pedido Felipe Vergel",redirectionUrl:aqui,originUrl:aqui,
+          customerData:JSON.stringify({email:info.email,fullName})
+        }).open();
+      }catch(e){
+        console.error("Bold:",e);
+        alert("No pudimos abrir el pago seguro en este momento. Inténtalo de nuevo en unos segundos o escríbenos por WhatsApp.");
+      }
+      setTimeout(()=>{$("#btnPay").disabled=false},3000);
       return;
     }
     const wompiURL="https://checkout.wompi.co/p/?"+new URLSearchParams({
@@ -1261,15 +1293,16 @@ async function guardarPedido(order){
   return null;
 }
 
-// Verificar el resultado real del pago al volver de Wompi
-// Consultamos la API pública de Wompi con el transaction id que Wompi añade.
+// Verificar el resultado real del pago al volver de Wompi (?id=) o de Bold (?bold-order-id=).
+// El "approved" que trae la URL de Bold no cuenta: se pregunta a la pasarela.
 (async function(){
   const p=new URLSearchParams(location.search);
-  const wompiId=p.get("id");
-  if(!wompiId)return; // no viene de Wompi → carga normal
+  const boldRef=p.get("bold-order-id")||"";
+  const wompiId=boldRef?"bold:"+boldRef:p.get("id");
+  if(!wompiId)return; // no viene de pagar → carga normal
   $("#checkoutView").style.display="none";
   $("#waitingView").style.display="block";
-  let status=null,refPago="";
+  let status=null,refPago=boldRef;
   // Consulta con timeout (6s) + 1 reintento. Sin esto, si la API de Wompi
   // tarda o se cuelga una vez, el cliente se queda mirando "Verificando tu
   // pago..." sin limite: el fetch original no tenia ni AbortController ni
@@ -1278,6 +1311,7 @@ async function guardarPedido(order){
     const ctl=new AbortController();
     const to=setTimeout(()=>ctl.abort(),6000);
     try{
+      if(boldRef)return {data:{status:await window.FVCompra.estado(wompiId,ctl.signal),reference:boldRef}};
       const r=await fetch("https://production.wompi.co/v1/transactions/"+encodeURIComponent(wompiId),{signal:ctl.signal});
       return await r.json();
     }catch(e){
@@ -1303,7 +1337,7 @@ async function guardarPedido(order){
     if(pedido && !sessionStorage.getItem("fv_done_"+pedido.ref)){
       sessionStorage.setItem("fv_done_"+pedido.ref,"1"); // evita doble registro si recarga
       // El registro y los correos los hace SOLO wompi-webhook, cuando Wompi aprueba.
-      if(window.FVPerfil) window.FVPerfil.addOrder({ref:pedido.ref,fecha:new Date().toISOString(),items:pedido.cart.map(i=>({name:i.name,qty:i.qty,price:i.price})),total:pedido.total,metodo:"Wompi PSE",estado:status==="APPROVED"?"APROBADO":"PENDIENTE"});
+      if(window.FVPerfil) window.FVPerfil.addOrder({ref:pedido.ref,fecha:new Date().toISOString(),items:pedido.cart.map(i=>({name:i.name,qty:i.qty,price:i.price})),total:pedido.total,metodo:"Pago en línea",estado:status==="APPROVED"?"APROBADO":"PENDIENTE"});
     }
     $("#waitingView").style.display="none";
     if(status==="APPROVED"){

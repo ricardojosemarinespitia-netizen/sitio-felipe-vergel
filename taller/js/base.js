@@ -28,7 +28,7 @@ export function icono(n) {
 // «revisar» no está en el contrato pero el servidor lo devuelve: venta importada del Excel sin estado escrito.
 export const ESTADOS = { revisar: 'Sin clasificar', por_verificar: 'Por verificar', pagado: 'Pagado', en_produccion: 'En producción', despachado: 'Despachado', entregado: 'Entregado', cancelado: 'Cancelado' };
 export const CANALES = { web: 'Página web', whatsapp: 'WhatsApp', instagram: 'Instagram', feria: 'Feria', directo: 'Directo', otro: 'Otro' };
-export const MEDIOS = { bancolombia: 'Bancolombia', llave: 'Llave', nequi: 'Nequi', wompi: 'Wompi', efectivo: 'Efectivo', otro: 'Otro' };
+export const MEDIOS = { bancolombia: 'Bancolombia', llave: 'Llave', nequi: 'Nequi', bold: 'Bold', wompi: 'Wompi', efectivo: 'Efectivo', otro: 'Otro' };
 
 export const pesos = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(Number(n) || 0)).toLocaleString('es-CO');
 export const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
