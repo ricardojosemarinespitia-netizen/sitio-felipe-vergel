@@ -221,6 +221,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 /* Forma de pago: al tocar Transferencia el precio cambia solo (4 % menos). */
 .p-price s{font-size:.62em;color:var(--tinta-soft);margin-right:.5em;letter-spacing:calc(.02em*var(--aire,1))}
 .p-pago{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.p-pago[hidden]{display:none}
 .p-pago button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border:1px solid var(--linea);border-radius:2px;background:#fff;color:var(--tinta);font:inherit;text-align:left;cursor:pointer;transition:border-color var(--d-2) var(--c-autor),box-shadow var(--d-2) var(--c-autor)}
 .p-pago button span{font-size:var(--t-xs);color:var(--tinta-soft)}
 .p-pago button strong{font-size:var(--t-md);font-weight:500;font-variant-numeric:tabular-nums}
@@ -623,6 +624,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
       <button type="button" data-pago="transferencia" aria-pressed="false"><span>Transferencia <em id="pPagoPct"></em></span><strong id="pPagoTransf"></strong></button>
     </div>
     <p class="p-cuotas" id="pCuotas" hidden><strong>4&nbsp;cuotas con 0&nbsp;% de interés</strong><small>Compra y Paga Después, sujeto a aprobación del banco.</small></p>
+    <p class="p-cuotas" id="pSoloTransf" hidden><strong id="pSoloTransfPct"></strong><small>Pagas con llave Bre-B o QR desde la app de tu banco.</small></p>
     <ul class="p-datos" id="pDatos">
       <li><strong id="pEnvio">Envío a todo el país.</strong> Gratis en Bucaramanga, Floridablanca, Girón y Piedecuesta.</li>
       <li><strong>Hecha a mano para ti:</strong> la enviamos en 8 días hábiles.</li>
@@ -733,7 +735,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
   </svg>
 </a>
 
-<script src="products.js?v=20261230a"></script>
+<script src="products.js?v=20261230b"></script>
 <script>
 var curImg=0; // galeria: global, para que nunca quede sin definir (Clarity)
 const $=(s,c=document)=>c.querySelector(s);
@@ -805,16 +807,19 @@ if(!product){
   function pintarPago(){
     if(!hayTransf)return;
     $("#pPrice").innerHTML=pago==="transferencia"
-      ?`<s><span class="bf-sr">Precio con tarjeta o PSE: </span>${fmt(pr.final)}</s><span class="bf-sr">Precio por transferencia: </span>${fmt(prT)}`
+      ?`<s><span class="bf-sr">${fvWompi()?"Precio con tarjeta o PSE":"Precio de lista"}: </span>${fmt(pr.final)}</s><span class="bf-sr">Precio por transferencia: </span>${fmt(prT)}`
       :fmt(pr.final);
     $$("#pPago button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pago===pago)));
   }
   if(hayTransf){
     $("#pPagoTarjeta").textContent=fmt(pr.final);
-    $("#pCuotas").hidden=pr.final<100000; // mínimo de Compra y Paga Después
+    $("#pCuotas").hidden=!fvWompi()||pr.final<100000; // mínimo de Compra y Paga Después
     $("#pPagoTransf").textContent=fmt(prT);
     $("#pPagoPct").textContent="−"+window.FV_TRANSF.pct+" %";
-    $("#pPago").hidden=false;
+    // Sin Wompi queda una sola forma: en vez de botones, una linea que explica el precio.
+    $("#pPago").hidden=!fvWompi();
+    $("#pSoloTransf").hidden=fvWompi();
+    $("#pSoloTransfPct").textContent=window.FV_TRANSF.pct+"\u00a0% menos por transferencia";
     $$("#pPago button").forEach(b=>b.onclick=()=>{pago=b.dataset.pago;fvGuardarPago(pago);pintarPago();refrescarWa()});
     pintarPago();
   }

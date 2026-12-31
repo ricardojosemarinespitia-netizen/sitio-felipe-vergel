@@ -1684,9 +1684,20 @@ window.FV_VIP={pct:20};
 // Círculos de color: tonos tomados de las fotos del vidrio; los mezclados llevan un recorte de la foto real. Un color nuevo sin tono aquí sale gris claro; su nombre siempre se lee arriba.
 window.FV_TONOS={"Transparente":"/img/tonos/transparente.webp","Azul":"/img/tonos/azul.webp","Azul rey":"/img/tonos/azul-rey.webp","Gris":"/img/tonos/gris.webp","Verde":"/img/tonos/verde.webp","Verde agua":"/img/tonos/verde-agua.webp","Ámbar":"/img/tonos/ambar.webp","Turquesa":"/img/tonos/turquesa.webp","Celeste":"/img/tonos/celeste.webp","Amarillo":"/img/tonos/amarillo.webp","Dorado":"/img/tonos/dorado.webp","Rosa":"/img/tonos/rosa.webp","Rosado":"/img/tonos/rosado.webp","Oro Rosa":"/img/tonos/oro-rosa.webp","Cobre":"/img/tonos/cobre.webp","Gris y dorado":"/img/tonos/gris-dorado.webp","Verde y amarillo degradé":"/img/tonos/verde-amarillo.webp","Transparente degradé verde":"/img/tonos/transparente-verde.webp","Transparente degradé verde-amarillo-turquesa":"/img/tonos/verde-amarillo-turquesa.webp","Aguamarina degradé verde-amarillo":"/img/tonos/aguamarina.webp"};
 function fvColorBoton(c,activo){const t=window.FV_TONOS[c]||"#f1ede7,#cfc8bd",f=t[0]==="/"?`url(${t}) center/cover`:`linear-gradient(135deg,${t})`;return `<button type="button" class="color-pick${activo?" active":""}" data-c="${c}" aria-label="${c}" aria-pressed="${!!activo}" title="${c}"><i style="background:${f}"></i></button>`}
+// INTERRUPTOR DE WOMPI (tarjeta, PSE, Nequi y cuotas). En false la web no lo ofrece y queda la
+// transferencia ya elegida, mas WhatsApp; el regreso de pagos ya hechos sigue funcionando.
+// Para reactivarlo: activo:true, subir products.js?v= en los html y correr tools/generar-paginas.js.
+window.FV_WOMPI={activo:false};
+function fvWompi(){return !!(window.FV_WOMPI&&window.FV_WOMPI.activo)}
+// data-wompi="si" se ve solo con Wompi activo; data-wompi="no", solo sin el.
+(function(){
+  if(typeof document==="undefined"||!document.documentElement)return;
+  function pintar(){document.querySelectorAll("[data-wompi]").forEach(function(e){e.hidden=(e.getAttribute("data-wompi")==="si")!==fvWompi()})}
+  pintar();document.addEventListener("DOMContentLoaded",pintar);
+})();
 window.FV_TRANSF={activo:true,pct:4,llave:"@felipe737",qr:"/img/pago/qr-breb.png"};
-function fvPagoGuardado(){try{return localStorage.getItem("fv_forma_pago")==="transferencia"&&window.FV_TRANSF.activo?"transferencia":""}catch(e){return ""}}
-function fvGuardarPago(m){try{m==="transferencia"?localStorage.setItem("fv_forma_pago",m):localStorage.removeItem("fv_forma_pago")}catch(e){}}
+function fvPagoGuardado(){if(!fvWompi())return window.FV_TRANSF.activo?"transferencia":"";try{return localStorage.getItem("fv_forma_pago")==="transferencia"&&window.FV_TRANSF.activo?"transferencia":""}catch(e){return ""}}
+function fvGuardarPago(m){if(!fvWompi())return;try{m==="transferencia"?localStorage.setItem("fv_forma_pago",m):localStorage.removeItem("fv_forma_pago")}catch(e){}}
 // Precio de UNA pieza por transferencia (sin rebaja si ya hay Black Friday).
 function fvPrecioTransf(pr){return window.FV_TRANSF.activo&&!pr.activo?pr.final-Math.round(pr.final*window.FV_TRANSF.pct/100):pr.final}
 function fvTipoCodigo(code){
