@@ -740,7 +740,7 @@ h1,h2,h3,.h-serif{font-feature-settings:"kern","liga","dlig";text-wrap:balance}
   </svg>
 </a>
 
-<script src="products.js?v=20261224g"></script>
+<script src="products.js?v=20261230a"></script>
 <script>
 var curImg=0; // galeria: global, para que nunca quede sin definir (Clarity)
 const $=(s,c=document)=>c.querySelector(s);
@@ -879,7 +879,7 @@ if(!product){
     }
     a.href="https://wa.me/573116214726?text="+encodeURIComponent(msg);
     pintarTotalCantidad(cant);
-    if(typeof fvEnvio==="function")$("#pEnvio").textContent=`Envío a todo el país: ${fmt(fvEnvio(unidad()*cant,"domicilio"))}${cant>1?` por las ${cant} piezas`:""}.`;
+    if(typeof fvEnvio==="function")$("#pEnvio").textContent=`Envío a todo el país: ${fmt(fvEnvio([{id:product.id,qty:cant}],"domicilio"))}${cant>1?` por las ${cant} piezas`:""}.`;
     $("#pDatos").hidden=agotado;
     const st=$("#btnAddSticky");
     const transf=pago==="transferencia"&&!agotado;

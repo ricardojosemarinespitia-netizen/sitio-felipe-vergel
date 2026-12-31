@@ -1624,14 +1624,33 @@ function fvTotalesCarrito(cart){
   (cart||[]).forEach(function(i){var q=Number(i.qty)||0;final+=(Number(i.price)||0)*q;lista+=(Number(i.precioLista!=null?i.precioLista:i.price)||0)*q});
   return {lista:lista,final:final,ahorro:lista-final};
 }
-// Envio: 25 % hasta $180.000, 15 % hasta $310.000, 10 % despues, sobre el
-// subtotal YA con descuento. Bucaramanga metropolitana: gratis. Copia EXACTA
-// de calcularEnvio() del servidor.
-function fvEnvio(subtotal,metodo){
+// Envio por VOLUMEN (30-dic-2026): cada pieza tiene un tamano (0 pequena,
+// 1 mediana, 2 grande, 3 extragrande). Se cobra completa la mas grande y un
+// valor menor por cada pieza adicional. Bucaramanga metropolitana: gratis.
+// Pieza nueva: agregar su id aqui Y en lib/catalogo-precios.js (servidor); sin id cuenta como grande.
+window.FV_ENVIO={
+  tarifa:[20000,30000,45000,85000],
+  extra:[5000,12000,20000,85000],
+  piezas:[
+    // PEQUEÑA
+    "lampara-caribe-brisa lampara-caribe-coral mini-lampara-caribe-marea florero-triptico florero-diptico mini-florero micro-vaso vaso-florero vaso-ondas mini-vaso-ondas solitario-circular solitario-guitarra solitario-teja porta-plantas-individual plato-postre plato-ensalada portavasos-cuadrados candelabro-arco candelabro-manta",
+    // MEDIANA
+    "lampara-caribe-marea aplique-caribe-marea bandeja-maxi-rect-ondas bandeja-hoja-midi-relieve centro-mesa-redondo-mosaico florero-alto-irregular florero-irregular-boca-ancha porta-plantas-doble porta-plantas-triple porta-matera porta-pasabocas-doble plato-cena pedestal-repostero centro-mesa-huella",
+    // GRANDE
+    "bandeja-hoja-maxi-irregular bandeja-hoja-jaspeada-xl centro-mesa-ovalado-franjas centro-mesa-ovalado-mosaico centro-mesa-conico-mosaico centro-mesa-conico-degrade centro-mesa-ovalado-hojas centro-mesa-conico-hojas centro-mesa-cuadrado-mosaico centro-mesa-ovalado-liso centro-mesa-conico-franjas centro-mesa-conico centro-mesa-marea centro-mesa-folia bandeja-vetas bandeja-folia-hoja centro-mesa-huella-xl batea-pliegues bandeja-folia-hoja-xl centro-mesa-esfera",
+    // EXTRAGRANDE
+    "lampara-triada"
+  ]
+};
+function fvTamano(id){for(var t=0;t<4;t++)if((" "+window.FV_ENVIO.piezas[t]+" ").indexOf(" "+id+" ")>=0)return t;return 2}
+function fvEnvio(items,metodo){
   if(metodo==="bucaramanga")return 0;
-  if(subtotal<=180000)return Math.round(subtotal*0.25);
-  if(subtotal<=310000)return Math.round(subtotal*0.15);
-  return Math.round(subtotal*0.10);
+  var mayor=-1,suma=0;
+  (items||[]).forEach(function(i){
+    var q=Math.floor(Number(i&&i.qty));if(!(q>=1))q=1;if(q>20)q=20;
+    var t=fvTamano(i&&i.id);if(t>mayor)mayor=t;suma+=window.FV_ENVIO.extra[t]*q;
+  });
+  return mayor<0?0:suma-window.FV_ENVIO.extra[mayor]+window.FV_ENVIO.tarifa[mayor];
 }
 // Importe de una linea del carrito: lista tachada encima del final, alineados
 // a la derecha. Sin campana (o pieza sin rebaja) devuelve solo el importe.
@@ -1655,7 +1674,7 @@ function fvLineaHTML(i){
 //   - FV10 con Black Friday: precios BF, sin descuento extra (el 15 % publico es
 //                            mayor; el codigo NO se gasta: no se manda al pago)
 //   - sin codigo:            precios BF si la campana esta activa
-//  envio sobre (subtotal - descuento). codigoPago = codigo que se manda a
+//  envio por volumen de las piezas. codigoPago = codigo que se manda a
 //  wompi-sign (solo el que de verdad da el descuento).
 // ============================================================================
 window.FV_VIP={pct:20};
@@ -1700,7 +1719,7 @@ function fvResumen(cart,metodo,cod,pago){
     r.descuento+=r.descuentoTransf;
     if(r.tipo==="ninguno")r.tipo="transferencia";
   }
-  r.envio=fvEnvio(r.subtotal-r.descuento,metodo==="bucaramanga"?"bucaramanga":"domicilio");
+  r.envio=fvEnvio(cart,metodo==="bucaramanga"?"bucaramanga":"domicilio");
   r.total=r.subtotal-r.descuento+r.envio;
   return r;
 }

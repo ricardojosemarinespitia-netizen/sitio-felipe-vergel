@@ -656,7 +656,7 @@ h1,h2,h3{font-feature-settings:"kern","liga","dlig"}
   </svg>
 </a>
 
-<script src="products.js?v=20261224g"></script>
+<script src="products.js?v=20261230a"></script>
 <script>
 const WOMPI_KEY="pub_prod_Nic5INHYDJiWHxDscG9g8OcPYElRjPYi";
 /* ============================================================
@@ -758,9 +758,9 @@ if(typeof fvNormalizarCarrito!=="function"){
 if(typeof fvResumen!=="function"){
   // Sin products.js: lista + un solo código. El servidor recalcula igual y el
   // checkout no abre Wompi si cobraría más de lo mostrado.
-  window.fvEnvio=(s,m)=>m==="bucaramanga"?0:s<=180000?Math.round(s*.25):s<=310000?Math.round(s*.15):Math.round(s*.10);
+  window.fvEnvio=(c,m)=>{const n=(c||[]).reduce((s,i)=>s+(Number(i.qty)||1),0);return m==="bucaramanga"||!n?0:45000+20000*(n-1)}; // sin products.js: como piezas grandes
   window.fvTipoCodigo=c=>/^FV20-[A-Z0-9]{7}$/.test(String(c||""))?"vip":/^FV10-[A-Z0-9]{7}$/.test(String(c||""))?"circulo":/^FV15-[A-Z0-9]{7}$/.test(String(c||""))?"club":"";
-  window.fvResumen=(c,m,cod)=>{const t=fvTotalesCarrito(c);const tipo=cod&&cod.code?cod.tipo:"";const pct=tipo==="vip"?.2:tipo==="circulo"?.1:tipo==="club"?.15:0;const d=Math.round(t.lista*pct);const e=fvEnvio(t.lista-d,m);
+  window.fvResumen=(c,m,cod)=>{const t=fvTotalesCarrito(c);const tipo=cod&&cod.code?cod.tipo:"";const pct=tipo==="vip"?.2:tipo==="circulo"?.1:tipo==="club"?.15:0;const d=Math.round(t.lista*pct);const e=fvEnvio(c,m);
     return{subtotalLista:t.lista,descuentoBF:0,subtotal:t.lista,descuento:d,envio:e,total:t.lista-d+e,tipo:pct?tipo:"ninguno",pctCodigo:pct*100,codigoPago:pct?cod.code:null,codigoIgualQueBF:false,bfActivo:false}};
 }
 // Black Friday: price = precio final, precioLista = lista, por id.
@@ -823,14 +823,6 @@ if(info){
   `).join("");
 }
 
-// Cálculo de envío (rangos privados, no se muestra el % al cliente)
-// Zona metropolitana de Bucaramanga: envío gratis
-function calcShipping(subtotal,method){
-  if(method==="bucaramanga")return 0;
-  if(subtotal<=180000)return Math.round(subtotal*0.25);
-  if(subtotal<=310000)return Math.round(subtotal*0.15);
-  return Math.round(subtotal*0.10);
-}
 
 // RENDER SUMMARY
 function renderSummary(){
@@ -1440,7 +1432,7 @@ document.addEventListener("click",function(e){
   if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
 })();
 </script>
-<script src="envio-politicas.js?v=1"></script>
+<script src="envio-politicas.js?v=2"></script>
 <script>
 // Círculo: si el pedido no trae código, se puede pedir aquí. Al usarlo se guarda en el pedido y se recalcula todo.
 if(!COD_INFO&&cart.length&&info){
